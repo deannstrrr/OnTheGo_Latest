@@ -186,7 +186,9 @@ internal fun buildRouteOptions(
     val eligibleOrder = rankJourneys(useful.map { it.second }, ranking, maxWalkingMetres).map { it.id }
     val overOrder = rankJourneys(useful.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
     val byId = adjusted.associate { it.first.id to it.first }
-    val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> option.legs.filter { it.mode != TravelMode.WALK }.map { it.mode } }
+    // Preserve different named services even if they use the same vehicle type.
+    fun serviceKey(option: RouteOption) = option.mode to option.title
+    val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> serviceKey(option) }
     val recommendable = eligible.filter { !it.experimental && it.navigable }
     val best = recommendable.firstOrNull()?.id
     val fastest = recommendable.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
@@ -200,7 +202,7 @@ internal fun buildRouteOptions(
             if (option.id == cheapest) badges += RouteBadge.CHEAPEST
         }
         option.copy(badges = badges)
-    } + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { it.legs.filter { l -> l.mode != TravelMode.WALK }.map { l -> l.mode } == candidate.legs.filter { l -> l.mode != TravelMode.WALK }.map { l -> l.mode } } }.distinctBy { option -> option.legs.filter { it.mode != TravelMode.WALK }.map { it.mode } }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
+    } + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { serviceKey(it) == serviceKey(candidate) } }.distinctBy { option -> serviceKey(option) }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
 }
 
 fun distanceLabel(metres: Double): String =
