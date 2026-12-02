@@ -139,6 +139,11 @@ fun RouteOption.mapPins(campusName: String): List<MapPin> = buildList {
         val at = b.points.firstOrNull() ?: a.points.lastOrNull()
         if (at != null) add(MapPin(at, PinKind.STOP, b.title.substringBefore(":"), colorFor(if (b.mode == com.onthego.qc.data.commute.TravelMode.WALK) a.mode else b.mode)))
     }
+    val roadModes = setOf(com.onthego.qc.data.commute.TravelMode.JEEPNEY, com.onthego.qc.data.commute.TravelMode.MODERN_PUV, com.onthego.qc.data.commute.TravelMode.UV_EXPRESS)
+    legs.filter { it.mode in roadModes }.forEach { leg ->
+        leg.points.firstOrNull()?.let { add(MapPin(it, PinKind.STOP, "Approximate boarding zone (100 m radius)", colorFor(leg.mode), 100.0)) }
+        leg.points.lastOrNull()?.let { add(MapPin(it, PinKind.STOP, "Approximate alighting zone (100 m radius)", colorFor(leg.mode), 100.0)) }
+    }
     legs.lastOrNull()?.points?.lastOrNull()?.let { add(MapPin(it, PinKind.DESTINATION, campusName)) }
 }
 
