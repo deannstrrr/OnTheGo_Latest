@@ -254,7 +254,8 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                 val result = attempt {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
                     // Historical inventory stays outside the runtime network.
-                    roadOptions(network, origin, end, target.title) { a, b -> searchWalk(a, b) }
+                    val railRefs = getApplication<Application>().assets.open("rail_reference.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
+                    roadOptions(network, origin, end, target.title, railRefs) { a, b -> searchWalk(a, b) }
                 }
                 search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
             }
