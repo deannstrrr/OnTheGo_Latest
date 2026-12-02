@@ -1,99 +1,45 @@
-# OnTheGo routing backend
+# OnTheGo 1.0 Android project
 
-The Android app no longer asks users for an openrouteservice (ORS) API key. All walking-route
-requests go through a Supabase Edge Function that holds the key as a server secret.
+Plan a commute to **CIIT Interweave** or **CIIT Glitch Tower** in Kamuning, Quezon City. The map and route cards show travel time, walking distance, estimated fare, and the named locations where you change vehicles. Set your walking limit and choose Fastest, Cheapest, or Least walking.
 
+## Install in Android Studio
+
+1. Extract the project ZIP to a new folder. In Android Studio, choose **Open** and select the project folder containing `settings.gradle.kts`.
+2. Install Android SDK Platform 35 in SDK Manager if prompted. Select JDK 17 in **Settings → Build, Execution, Deployment → Build Tools → Gradle** and sync with the included Gradle wrapper.
+3. Configure the existing Supabase project for this build using the instructions below.
+4. Select the **app** run configuration, connect an Android device (Android 8.0 or newer), or start an emulator. Click **Run**.
+5. Allow precise location for navigation, choose a campus, and tap **Find routes**. On an emulator, set a starting location in Quezon City. Use an internet connection for map tiles, address lookup, and walking paths.
+
+## Connect the existing backend once per build
+
+Open the project's git-ignored `local.properties`. Keep the Android SDK setting and add the Supabase HTTPS project origin and its **publishable client key**.
+
+```properties
+onthego.backendUrl=https://YOUR_PROJECT_REF.supabase.co
+onthego.publishableKey=sb_publishable_YOUR_PUBLIC_KEY
 ```
-Android app ──(anonymous session JWT)──▶ Edge Function `walk-route` ──(ORS key)──▶ openrouteservice
-                                              │
-                                              ├─ verifies the session
-                                              ├─ validates input (Metro Manila box, ≤ 8 km legs)
-                                              ├─ per-device + global quotas (Postgres, atomic)
-                                              └─ 15-minute response cache (hashed keys)
-```
 
-## Why this design
+A legacy Supabase key with the `anon` role is also accepted. Build automation can inject these two values as Gradle `-P` properties. The app opens an anonymous session automatically. Commuters have no API-key field or account setup. Builds without the two settings can open the app, but routing requests require a configured build.
 
-| Concern | How it's handled |
-|---|---|
-| Key never on the device | `ORS_API_KEY` lives only in Supabase secrets. The APK contains the Supabase **publishable** key, which is designed to be public. It can't read tables or call the quota functions (they are `service_role` only). |
-| Who may call | Each install signs in **anonymously** (no email, password or personal data). The function rejects requests without a valid session. Anonymous sign-ups are rate-limited per IP by Supabase Auth (30/hour in `config.toml`). |
-| Usage restrictions | Coordinates must be inside Greater Metro Manila; each leg ≤ 8 km straight-line; body ≤ 1 KB; POST only. |
-| Quotas | `routing_private.limits` (editable without redeploying): per device 25/min, 120/hour, 300/day; global 36/min, 1,800/day, just under the ORS Standard plan (40/min, 2,000/day). A denied request is rolled back, so it doesn't use up quota. |
-| Billing controls | The ORS Standard plan is free and hard-capped (it returns 403 at the daily limit, never an overage bill). Keep the Supabase project on the Free plan or enable the **Spend Cap** on Pro. Kill switch: `update routing_private.limits set max_hits = 0 where scope = 'global';` |
-| Privacy | Coordinates are never logged. Cache keys are SHA-256 hashes; cached rows expire after `ROUTE_CACHE_SECONDS` (default 900, set 0 to disable). Usage rows are deleted after 2 days. |
-| Fail closed | If the quota check errors, the function refuses rather than calling ORS. |
+Keep the OpenRouteService key in Supabase secrets, and keep the Supabase server credentials on the server. If the existing project needs provisioning, use the [backend setup and smoke test](backend/README.md). After building, check that Settings reports that route search is ready.
 
-## Setup (about 15 minutes)
+## Routing coverage and limits
 
-You need the [Supabase CLI](https://supabase.com/docs/guides/cli) and a free ORS key from
-<https://account.heigit.org>. CIIT is an academic institution, so it may also qualify for the ORS
-Collaborative plan (10,000/day, 60/min). If approved, raise the global limits to match.
+- Q City Bus planning uses published stop orders for all eight numbered corridors. All eight have direction-specific stop sequences. The app can propose a continuous ride or one short transfer between Q City Buses or between a Q City Bus and MRT/LRT. Route 4 uses the Gate 2 parking stop during the city's November 12–December 31, 2026 advisory.
+- MRT-3, LRT-1 and LRT-2 cover their full lines (North Avenue–Taft, FPJ–Dr. Santos, Recto–Antipolo), with transfers at Cubao, EDSA/Taft and Doroteo Jose/Recto for longer trips. Fares include the current 50% MRT-3/LRT-2 discount; LRT-1/LRT-2 fares are estimated from the published formulas. See [PHASE9.1.md](PHASE9.1.md). T210 and 303 remain experimental corridors with estimated fares, wait and approximate boarding zones. Their current operations are unconfirmed. The [data review](data-research/VERSION_1_COVERAGE.md) explains what remains in the historical inventory.
+- Walking geometry comes from the existing Supabase routing proxy. Guidance runs in a foreground service with voice prompts, so it keeps working with the screen off. It detects boarding and alighting, counts down stops, and re-plans automatically after a wrong turn, a missed drop-off or a wrong-direction ride. Each ride starts at an explicit waiting point with direction and curb-side guidance. Experimental vehicle scenarios still provide manual guidance only.
+- Stop coordinates returned by Android Geocoder are approximate. A 100 m zone is a planning aid. Use the designated loading area and verify the vehicle direction before boarding.
+- Road ETAs use a labeled time-of-day congestion estimate. This build has no live traffic or vehicle-arrival provider. Schematic transit lines show order and approximate distance. Current service, local detours, and holiday schedules depend on operator advisories.
+- Citywide coverage remains incomplete. Most historical jeepney services, modern PUVs, regular buses and UV Express services still lack adequate route or boarding evidence for this build. Transfers involving other road operators remain limited.
+
+## Validation
+
+From the extracted project folder:
 
 ```bash
-cd backend
-supabase login
-supabase link --project-ref <your-project-ref>
-
-# 1. Database: quotas + cache
-supabase db push
-
-# 2. Auth: enable anonymous sign-ins (or Dashboard → Authentication → Sign In / Providers → Anonymous)
-supabase config push
-
-# 3. Secret: paste your ORS key here yourself. Never commit it.
-supabase secrets set ORS_API_KEY=<your-ors-key>
-
-# 4. Deploy the function (it verifies sessions itself)
-supabase functions deploy walk-route --no-verify-jwt
+./gradlew :app:assembleDebug :app:testDebugUnitTest
+python3 tests/validate_research.py
+node --experimental-strip-types --test backend/tests/handler.test.ts backend/tests/sync.test.ts
 ```
 
-Then point the app at the project. In the Android project root, create `local.properties`
-(already git-ignored by Android Studio) and add:
-
-```
-onthego.backendUrl=https://<your-project-ref>.supabase.co
-onthego.publishableKey=<Project Settings → API Keys → publishable key (sb_publishable_…) or legacy anon key>
-```
-
-Rebuild the app. **Settings → Route search is ready** confirms the configuration.
-
-## Reference photos from Google Drive
-
-Street-sign and jeepney-sign photos are synced from a shared Drive folder by the `sync-reference-images`
-function. Setup steps and the folder names: **[DRIVE_PHOTOS.md](DRIVE_PHOTOS.md)**.
-
-## Smoke test with curl
-
-```bash
-URL=https://<ref>.supabase.co; KEY=<publishable key>
-TOKEN=$(curl -s -X POST "$URL/auth/v1/signup" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' | jq -r .access_token)
-curl -s -X POST "$URL/functions/v1/walk-route" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" -d '{"from":{"lat":14.6300,"lon":121.0400},"to":{"lat":14.6357,"lon":121.0395}}' | jq '{distanceMetres, durationSeconds, cached}'
-```
-
-## Monitoring
-
-```sql
-select * from routing_private.usage_today;            -- counters per bucket
-select name, max_hits from routing_private.limits;     -- current limits
-```
-
-Function logs: Dashboard → Edge Functions → walk-route → Logs.
-
-## Tests
-
-```bash
-node --experimental-strip-types --test backend/tests/handler.test.ts backend/tests/sync.test.ts   # 17 tests
-# SQL against real Postgres (PGlite):
-npm i @electric-sql/pglite && node backend/tests/migration.test.mjs backend/supabase/migrations/20261201000000_routing_proxy.sql
-node backend/tests/reference-images-migration.test.mjs backend/supabase/migrations/20261201000000_routing_proxy.sql backend/supabase/migrations/20261201010000_reference_images.sql
-```
-
-## Hardening for a public Play Store release
-
-Anonymous sessions stop casual abuse and the quotas protect the key, but a determined attacker
-could script many sign-ups from rotating IPs and use up the shared daily quota (an outage, not a bill).
-Before a wide public release, add **Play Integrity** attestation: the app requests an integrity token,
-and the function verifies it with Google's `decodeIntegrityToken` API before serving. This needs a Google
-Cloud project linked in Play Console, so it was left out of this phase.
+Windows users can run `gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. The Android unit task runs route ranking, rail, directional bus transfer, GPS-deviation and packaged data checks. The [GitHub Actions history](https://github.com/deannstrrr/OnTheGo_Latest/actions/workflows/android-validation.yml?query=branch%3Aphase9-routing) records Android build results. Check location permission, address lookup, map display, the configured backend, and actual boarding points on a device before distributing the build.
