@@ -198,7 +198,7 @@ private fun ComparisonRow(mode: TravelMode, result: ModeResult<*>, option: Route
         ModeIcon(mode, size = 36.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(option?.title ?: when (mode) { TravelMode.WALK -> "Walk"; TravelMode.RAIL -> "Train"; TravelMode.BUS -> "Q City Bus" }, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(option?.title ?: when (mode) { TravelMode.WALK -> "Walk"; TravelMode.RAIL -> "Train"; TravelMode.BUS -> "Q City Bus"; else -> mode.label }, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (option != null) Text("${option.minutes} min • ${fareLabel(option.fareCentavos)}", style = MaterialTheme.typography.labelLarge)
             }
             when {
@@ -207,7 +207,7 @@ private fun ComparisonRow(mode: TravelMode, result: ModeResult<*>, option: Route
                 }
                 result is ModeResult.Loading -> SkeletonBlock(Modifier.fillMaxWidth().height(8.dp))
                 result is ModeResult.Unavailable -> Text(result.reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                else -> Text("Not available for this trip.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> Text("No practical reviewed route for this trip.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
