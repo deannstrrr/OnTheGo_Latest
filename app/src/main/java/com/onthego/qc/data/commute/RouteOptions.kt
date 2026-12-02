@@ -169,8 +169,20 @@ internal fun buildRouteOptions(
         }
     }
     val practical = adjusted.filter { (option, estimate) ->
-        option.mode == TravelMode.WALK || direct == null ||
-            estimate.seconds < direct.seconds || estimate.walkingMetres < direct.metres
+        if (option.mode == TravelMode.WALK || direct == null) true
+        else {
+            val saved = direct.metres - estimate.walkingMetres
+            val extra = estimate.seconds - direct.seconds
+            val rides = option.legs.count { it.mode != TravelMode.WALK }
+            // Respect meaningful walking savings, not token savings or extreme detours.
+            val meaningful = saved >= maxOf(250.0, direct.metres * 0.15)
+            val withinTradeoff = extra <= minOf(1200.0, maxOf(300.0, saved / 0.8))
+            val accessibility = direct.metres > maxWalkingMetres &&
+                estimate.walkingMetres <= maxWalkingMetres && saved >= 250.0 &&
+                extra <= 1800.0
+            extra <= 0.0 || (meaningful && withinTradeoff &&
+                (rides < 2 || saved >= 500.0)) || accessibility
+        }
     }
     // Drop transfer detours when a simpler transit option is no worse on all three measures.
     val useful = practical.filter { (option, estimate) ->
