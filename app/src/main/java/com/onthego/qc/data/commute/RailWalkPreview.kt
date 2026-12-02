@@ -31,5 +31,12 @@ fun buildRailWalkPreview(origin: GeoPoint, campus: GeoPoint, refs: RoutingNetwor
     return results
 }
 
-fun rankRailPreviews(results: List<RailWalkPreview>, ranking: Ranking): RailWalkPreview? =
-    if (ranking == Ranking.CHEAPEST) results.minWithOrNull(compareBy<RailWalkPreview> { it.fare }.thenBy { it.minutes }) else results.minWithOrNull(compareBy<RailWalkPreview> { it.minutes }.thenBy { it.fare })
+fun rankRailPreviews(results: List<RailWalkPreview>, ranking: Ranking): RailWalkPreview? {
+    val fastest = compareBy<RailWalkPreview> { it.minutes }.thenBy { it.fare }
+    val order = when (ranking) {
+        Ranking.FASTEST -> fastest
+        Ranking.CHEAPEST -> compareBy<RailWalkPreview> { it.fare }.then(fastest)
+        Ranking.LEAST_WALKING -> compareBy<RailWalkPreview> { it.access.metres + it.exit.metres }.then(fastest)
+    }
+    return results.minWithOrNull(order)
+}

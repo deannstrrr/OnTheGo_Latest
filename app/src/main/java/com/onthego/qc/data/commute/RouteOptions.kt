@@ -147,10 +147,10 @@ internal fun buildRouteOptions(
                 "Bus stop positions come from address lookup and are approximate.",
                 "Assumes a 10-minute wait, 18 km/h baseline speed, 30 seconds per stop and approximate corridor distance (20% allowance); not measured road distance or live arrivals.",
                 "Free under the Q City Bus program. Check the city's latest service advisory.",
-                "Manual commute guidance is available; automatic navigation is not supported.",
+                "Confirm when you board or alight. Walking guidance can update from GPS.",
             ),
-            navigable = false,
-            badges = setOf(RouteBadge.EXPERIMENTAL),
+            navigable = true,
+            badges = emptySet(),
         )
         raw += option to b.estimate
     }

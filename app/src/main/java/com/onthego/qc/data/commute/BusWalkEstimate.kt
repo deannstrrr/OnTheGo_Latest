@@ -83,15 +83,6 @@ internal fun buildBusTransferOptions(
     val transfers = busTransfers(BusPoint(origin.latitude, origin.longitude), BusPoint(end.latitude, end.longitude), lookup.directions(), points)
     fun stop(c: BusCandidate, index: Int) = points.getValue(c.route.directionKey to index).let { GeoPoint(it.lat, it.lon) }
     fun walking(title: String, path: WalkResult) = RouteLeg(TravelMode.WALK, title, distanceLabel(path.metres), path.points, path.metres, path.seconds)
-    fun ride(c: BusCandidate): RouteLeg {
-        val path = (c.from..c.to).mapNotNull { points[c.route.directionKey to it] }.map { GeoPoint(it.lat, it.lon) }
-        return RouteLeg(
-            TravelMode.BUS,
-            "Q City Bus ${c.route.number} toward ${c.route.stops.last()}: board at ${c.route.stops[c.from]}; alight at ${c.route.stops[c.to]}",
-            "Estimated 10 min wait", path, requireNotNull(c.rideMetres), busScenario(c, 0.0, 0.0, 0.0).seconds,
-            schematic = true, waitSeconds = 600.0,
-        )
-    }
     return transfers.mapNotNull { (a, b, _) ->
         val paths = try {
             val access = walk(origin, stop(a, a.from))
@@ -109,8 +100,8 @@ internal fun buildBusTransferOptions(
         }
         val (access, transfer, exit) = paths
         val legs = listOf(
-            walking("Walk to ${a.route.stops[a.from]} (approx. 100 m zone)", access), ride(a),
-            walking("Transfer at ${b.route.stops[b.from]} (approx. 100 m zone)", transfer), ride(b),
+            walking("Walk to ${a.route.stops[a.from]} (approx. 100 m zone)", access), busRide(a, points),
+            walking("Transfer at ${b.route.stops[b.from]} (approx. 100 m zone)", transfer), busRide(b, points),
             walking("Walk to $campus", exit),
         )
         RouteOption(
@@ -118,7 +109,17 @@ internal fun buildBusTransferOptions(
             TravelMode.BUS, "Q City Bus ${a.route.number} + ${b.route.number}",
             kotlin.math.ceil(legs.sumOf { it.seconds } / 60).toInt(), 0, access.metres + transfer.metres + exit.metres,
             legs, listOf("Free Q City Bus rides. Stop locations are approximate. Check the city advisory, designated boarding areas and current departures."),
-            false, setOf(RouteBadge.EXPERIMENTAL),
+            true, emptySet(),
         )
     }
+}
+
+internal fun busRide(c: BusCandidate, points: Map<Pair<Int, Int>, BusPoint>): RouteLeg {
+    val path = (c.from..c.to).mapNotNull { points[c.route.directionKey to it] }.map { GeoPoint(it.lat, it.lon) }
+    return RouteLeg(
+        TravelMode.BUS,
+        "Q City Bus ${c.route.number} toward ${c.route.stops.last()}: board at ${c.route.stops[c.from]}; alight at ${c.route.stops[c.to]}",
+        "Estimated 10 min wait", path, requireNotNull(c.rideMetres), busScenario(c, 0.0, 0.0, 0.0).seconds,
+        schematic = true, waitSeconds = 600.0,
+    )
 }

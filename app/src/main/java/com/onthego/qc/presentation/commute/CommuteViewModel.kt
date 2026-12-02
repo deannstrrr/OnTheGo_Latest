@@ -20,6 +20,7 @@ import com.onthego.qc.data.commute.TravelMode
 import com.onthego.qc.data.commute.buildBusTransferOptions
 import com.onthego.qc.data.commute.buildBusWalkEstimate
 import com.onthego.qc.data.commute.buildRailWalkPreview
+import com.onthego.qc.data.commute.railBusOptions
 import com.onthego.qc.data.commute.roadOptions
 import com.onthego.qc.data.commute.buildRouteOptions
 import com.onthego.qc.data.location.LocationFix
@@ -276,6 +277,12 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                     buildBusTransferOptions(busLookup, origin, end, target.title, walkCache::get)
                 }
                 if (transfers is ModeResult.Ready) search = search?.copy(busTransfers = transfers.value)
+                val mixed = attempt {
+                    val refs = getApplication<Application>().assets.open("rail_reference.tsv").bufferedReader()
+                        .use { RoutingNetwork.parse(it.readText()) }
+                    railBusOptions(origin, end, target.title, refs, busLookup.directions(), busLookup.points(), walkCache::get)
+                }
+                if (mixed is ModeResult.Ready) search = search?.let { it.copy(busTransfers = it.busTransfers + mixed.value) }
             }
         }
     }

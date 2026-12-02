@@ -1,6 +1,9 @@
 package com.onthego.qc
 
 import com.onthego.qc.data.commute.outsideWalkingPath
+import com.onthego.qc.data.commute.railBusOptions
+import com.onthego.qc.data.commute.TravelMode
+import com.onthego.qc.data.remote.WalkResult
 import com.onthego.qc.domain.model.*
 import java.io.File
 import org.junit.Test
@@ -32,6 +35,24 @@ class ReleaseChecks {
         check(result.second.from == 0 && result.second.to == 1)
         check(result.gapMetres == 0.0)
         check(busTransfers(campus, origin, listOf(first, second), points).isEmpty())
+    }
+
+    @Test fun busAndRailTransferUsesPublishedDirectionAndRailFare() {
+        val origin = GeoPoint(14.700, 121.04)
+        val board = NetworkNode("north", "MRT-3 North Avenue", 14.6524, 121.0321)
+        val middle = NetworkNode("quezon", "MRT-3 Quezon Avenue", 14.6425, 121.0387)
+        val alight = NetworkNode("kamuning", "MRT-3 GMA-Kamuning", 14.6351, 121.0433)
+        val campus = GeoPoint(14.635, 121.041)
+        val route = BusReference(5, listOf("Origin stop", "North Avenue stop"), "")
+        val points = mapOf((5 to 0) to BusPoint(14.699, 121.04), (5 to 1) to BusPoint(14.6525, 121.0321))
+        val options = railBusOptions(origin, campus, "CIIT", RoutingNetwork(listOf(board, middle, alight), emptyList()), listOf(route), points) { a, b ->
+            val metres = a.distanceToAsDouble(b)
+            WalkResult(metres, metres / 1.3, listOf(a, b))
+        }
+        val option = options.single()
+        check(option.legs.map { it.mode } == listOf(TravelMode.WALK, TravelMode.BUS, TravelMode.WALK, TravelMode.RAIL, TravelMode.WALK))
+        check(option.fareCentavos == RailLine.MRT3.fare(0, 2))
+        check(option.navigable)
     }
 
     @Test fun walkingDeviationUsesSegmentsAndAccuracy() {

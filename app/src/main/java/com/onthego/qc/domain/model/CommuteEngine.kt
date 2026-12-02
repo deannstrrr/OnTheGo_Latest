@@ -2,7 +2,7 @@ package com.onthego.qc.domain.model
 
 import java.util.PriorityQueue
 
-enum class Ranking { FASTEST, CHEAPEST }
+enum class Ranking { FASTEST, CHEAPEST, LEAST_WALKING }
 data class Leg(val from: String, val to: String, val mode: String, val service: String, val minutes: Int, val metres: Int, val verified: Boolean, val available: Boolean, val fareCentavos: Int? = null)
 data class Journey(val legs: List<Leg>) {
     // Incremental verified fare per edge; walking is free. Unknown is not zero.
@@ -16,6 +16,7 @@ object CommuteEngine {
     fun plan(edges: List<Leg>, origin: String, destination: String, ranking: Ranking): List<Journey> {
         val graph = edges.filter { it.verified && it.available && it.minutes > 0 && it.metres >= 0 && (it.fareCentavos == null || it.fareCentavos >= 0) && (ranking != Ranking.CHEAPEST || it.mode == "WALK" || it.fareCentavos != null) }.groupBy { it.from }
         fun score(j: Journey): Long = when (ranking) {
+            Ranking.LEAST_WALKING -> j.walking.toLong()
             Ranking.FASTEST -> j.minutes.toLong()
             Ranking.CHEAPEST -> j.fareCentavos ?: Long.MAX_VALUE
         }

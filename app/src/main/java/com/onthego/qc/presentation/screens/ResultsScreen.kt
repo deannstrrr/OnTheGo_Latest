@@ -63,7 +63,7 @@ import com.onthego.qc.presentation.commute.SearchState
 import com.onthego.qc.presentation.commute.userMessage
 
 val WalkingLimits = listOf("1000" to "1 km", "2000" to "2 km", "4000" to "4 km", "unlimited" to "Any")
-val RankingOptions = listOf(Ranking.FASTEST to "Fastest", Ranking.CHEAPEST to "Cheapest")
+val RankingOptions = listOf(Ranking.FASTEST to "Fastest", Ranking.CHEAPEST to "Cheapest", Ranking.LEAST_WALKING to "Least walking")
 
 @Composable
 fun ResultsScreen(

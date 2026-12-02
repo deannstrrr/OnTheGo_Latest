@@ -13,5 +13,6 @@ fun main() {
  check(bus.adjustedSeconds(50)==800.0)
  check(rail.adjustedSeconds(50)==900.0)
  check(rankJourneys(listOf(bus,rail),Ranking.FASTEST,2000.0,100).first()==rail)
- println("9 journey policy checks passed")
+ check(rankJourneys(listOf(bus,rail),Ranking.LEAST_WALKING,2000.0,100).first()==bus)
+ println("10 journey policy checks passed")
 }
