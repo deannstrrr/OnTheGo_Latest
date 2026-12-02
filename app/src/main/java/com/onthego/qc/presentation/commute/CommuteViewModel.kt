@@ -244,7 +244,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
                     roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
                 }
-                search = search?.copy(road = result)
+                search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
             }
             launch {
                 val result = attempt { walkCache.get(origin, end) }
@@ -285,7 +285,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
 
     fun saveSelected(option: RouteOption): Boolean {
         val target = search?.campus ?: return false
-        if (option.mode == TravelMode.BUS) return false
+        if (!option.navigable) return false
         library.add("saved", option.toRecord(target))
         return true
     }
