@@ -1,0 +1,69 @@
+"stop_id","stop_code","stop_name","stop_desc","stop_lat","stop_lon","zone_id","stop_url","location_type","parent_station","wheelchair_boarding"
+"LTFRB_1000",,"General Hospital, Commonwealth Avenue, Quezon City",,14.6671,121.073,,,0,,0
+"LTFRB_1001",,"Loyola Memorial Chapel, Commonwealth Avenue, Quezon City",,14.6658,121.071,,,0,,0
+"LTFRB_1002",,"Commonwealth Avenue, Quezon City",,14.6647,121.07,,,0,,0
+"LTFRB_1003",,"St Peter Chapels, Commonwealth Avenue, Quezon City",,14.6631,121.067,,,0,,0
+"LTFRB_1004",,"Commonwealth Avenue / Central Avenue Intersection, Quezon City",,14.6617,121.065,,,0,,0
+"LTFRB_1005",,"Social Science Institute, Commonwealth Avenue, Quezon City",,14.6605,121.063,,,0,,0
+"LTFRB_1006",,"Commonwealth Avenue, Quezon City",,14.6589,121.061,,,0,,0
+"LTFRB_1007",,"University of The Phillippines - Ayala Land Technohub, Commonwealth Avenue, Quezon City",,14.6575,121.059,,,0,,0
+"LTFRB_1008",,"University of The Phillippines - Ayala Land Technohub, Commonwealth Avenue, Quezon City",,14.6563,121.057,,,0,,0
+"LTFRB_1009",,"Commonwealth Avenue / University Avenue Intersection, Quezon City",,14.6547,121.055,,,0,,0
+"LTFRB_1010",,"Philippine Coconut Authority, Commonwealth Avenue, Quezon City",,14.6536,121.053,,,0,,0
+"LTFRB_1011",,"Elliptical Rd / Commonwealth Avenue Intersection, Quezon City",,14.6527,121.052,,,0,,0
+"LTFRB_1012",,"Agricultural Training Institute, Elliptical Rd, Quezon City",,14.6543,121.049,,,0,,0
+"LTFRB_1013",,"Bureau of Soil And Water Management, Elliptical Rd, Quezon City",,14.6535,121.047,,,0,,0
+"LTFRB_1014",,"Elliptical Rd / North Avenue Intersection, Quezon City",,14.6514,121.047,,,0,,0
+"LTFRB_2084",,"Eulogio Rodriguez Sr. Ave / Hillcrest Intersection, Quezon City, Manila",,14.6247,121.042,,,0,,0
+"LTFRB_2085",,"Eulogio Rodriguez Sr. Ave, Quezon City, Manila",,14.6235,121.045,,,0,,0
+"LTFRB_2095",,"Aurora Blvd / N Domingo Intersection, Quezon City, Manila",,14.6198,121.046,,,0,,0
+"LTFRB_2111",,"Judge Damien Jimenez / Kamuning Rd, Quezon City, Manila",,14.6286,121.039,,,0,,0
+"LTFRB_2112",,"Judge Damien Jimenez, Quezon City, Manila",,14.6263,121.039,,,0,,0
+"LTFRB_2113",,"Scout Ybardolaza / Scout Fernandez Intersection, Quezon City, Manila",,14.6317,121.039,,,0,,0
+"LTFRB_2114",,"Scout Ybardolaza / Timog Ave Intersection, Quezon City, Manila",,14.634,121.04,,,0,,0
+"LTFRB_2115",,"Timog Ave, Quezon City, Manila",,14.6332,121.042,,,0,,0
+"LTFRB_2116",,"Epifanio de los Santos Avenue / East Avenue Intersection, Quezon City, Manila",,14.6329,121.045,,,0,,0
+"LTFRB_2140",,"Mayor Ignacio Santos Diaz / N.Domingo Intersection, San Juan, Manila",,14.6177,121.045,,,0,,0
+"LTFRB_2141",,"Natib, Quezon City, Manila",,14.6185,121.047,,,0,,0
+"LTFRB_2142",,"P. A. Bernardo, Quezon City, Manila",,14.6191,121.049,,,0,,0
+"LTFRB_2246",,"Kalayaan Ave / Elliptical Rd Intersection, Quezon City, Manila",,14.6487,121.051,,,0,,0
+"LTFRB_2247",,"National Kidney and Transplant Institute, East Ave, Quezon City, Manila",,14.6467,121.048,,,0,,0
+"LTFRB_2248",,"East Ave, Quezon City, Manila",,14.6444,121.048,,,0,,0
+"LTFRB_2249",,"East Ave, Quezon City, Manila",,14.6422,121.047,,,0,,0
+"LTFRB_2250",,"East Ave, Quezon City, Manila",,14.6399,121.047,,,0,,0
+"LTFRB_2251",,"East Ave / NIA Road Intersection, Quezon City, Manila",,14.6374,121.046,,,0,,0
+"LTFRB_2252",,"East Ave, Quezon City, Manila",,14.635,121.046,,,0,,0
+"LTFRB_2253",,"Matapang / Mapang-akit St Intersection, Quezon City, Manila",,14.6402,121.05,,,0,,0
+"LTFRB_2254",,"Mapang-akit St, Quezon City, Manila",,14.638,121.049,,,0,,0
+"LTFRB_2255",,"V. Luna Ave, Quezon City, Manila",,14.6371,121.05,,,0,,0
+"LTFRB_2256",,"V. Luna Hospital, V. Luna Ave, Quezon City, Manila",,14.6366,121.053,,,0,,0
+"LTFRB_2277",,"Seattle, Quezon City, Manila",,14.6208,121.043,,,0,,0
+"LTFRB_4439",,"Ermin Garcia Ave / Judege Damian Jimenez, Quezon City, Manila",,14.6255,121.04,,,0,,0
+"LTFRB_4442",,"Eulogio Rodriguez Sr. Ave / Don Alfredo Egea, Quezon City, Manila",,14.6244,121.043,,,0,,0
+"LTFRB_4443",,"Emaculate Conception Cathedral Parish, Vancouver / Lantana St, Quezon City, Manila",,14.6222,121.044,,,0,,0
+"LTFRB_4444",,"Lantana St / Monte de Piedad St, Quexon City, Manila",,14.6207,121.046,,,0,,0
+"LTFRB_837",,"Commonwealth Avenue, Quezon City",,14.7065,121.07,,,0,,0
+"LTFRB_838",,"Commonwealth Avenue / Pearl Intersection, Quezon City",,14.7055,121.074,,,0,,0
+"LTFRB_839",,"Commonwealth Avenue / Winston Intersection, Quezon City",,14.7052,121.078,,,0,,0
+"LTFRB_840",,"Commonwealth Avenue / Dona Carmen Intersection, Quezon City",,14.7051,121.082,,,0,,0
+"LTFRB_841",,"Commonwealth Avenue, Quezon City",,14.7027291235,121.085729599,,,0,,0
+"LTFRB_842",,"Commonwealth Avenue / IBP Road Intersection, Quezon City",,14.6997,121.087,,,0,,0
+"LTFRB_848",,"Regalado / Pontiac Intersection, Quezon City",,14.7044,121.069,,,0,,0
+"LTFRB_849",,"Regalado / Coronet Intersection, Quezon City",,14.7022,121.068,,,0,,0
+"LTFRB_850",,"Regalado / Dahlia Intersection, Quezon City",,14.6999,121.068,,,0,,0
+"LTFRB_851",,"Fairlane / Dahlia Intersection, Quezon City",,14.6999,121.067,,,0,,0
+"LTFRB_985",,"Batasan Road / Commonwealth Avenue Intersection, Quezon City",,14.6868,121.087,,,0,,0
+"LTFRB_986",,"Commonwealth Avenue, Quezon City",,14.689,121.087,,,0,,0
+"LTFRB_987",,"Commonwealth Avenue / Kalayaan A Intersection, Quezon City",,14.6913,121.087,,,0,,0
+"LTFRB_988",,"Commonwealth Avenue, Quezon City",,14.6939,121.087,,,0,,0
+"LTFRB_989",,"Commonwealth Avenue, Quezon City",,14.6961,121.087,,,0,,0
+"LTFRB_990",,"Commonwealth Avenue, Quezon City",,14.6982,121.087,,,0,,0
+"LTFRB_991",,"Commonwealth Avenue / Llang-Llang, Quezon City",,14.685,121.086,,,0,,0
+"LTFRB_992",,"Commonwealth Avenue, Quezon City",,14.6829,121.086,,,0,,0
+"LTFRB_993",,"Our Lady of Mercy School, 14.680409, 121.084434",,14.6804,121.084,,,0,,0
+"LTFRB_994",,"Commonwealth Avenue / Capitol Homes Drive Intersection, Quezon City",,14.6776,121.083,,,0,,0
+"LTFRB_995",,"Mary The Queen College, Commonwealth Avenue, Quezon City",,14.6755,121.082,,,0,,0
+"LTFRB_996",,"Commonwealth Avenue, Quezon City",,14.6731,121.08,,,0,,0
+"LTFRB_997",,"Commonwealth Avenue, Quezon City",,14.6714,121.079,,,0,,0
+"LTFRB_998",,"Commonwealth Avenue / D Laura Intersection, Quezon City",,14.6698,121.077,,,0,,0
+"LTFRB_999",,"Commonwealth Avenue, Quezon City",,14.6684,121.075,,,0,,0
