@@ -244,8 +244,9 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                 val result = attempt {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
                     val reviewed = roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
-                    if (reviewed.any { it.mode == TravelMode.JEEPNEY }) reviewed else
-                        reviewed + listOfNotNull(publishedJeepney(getApplication<Application>(), origin, end, target.title) { a, b -> walkCache.get(a,b) })
+                    reviewed + listOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV).filter { mode -> reviewed.none { it.mode == mode } }.mapNotNull { mode ->
+                        publishedJeepney(getApplication<Application>(), origin, end, target.title, { a, b -> walkCache.get(a,b) }, mode)
+                    }
                 }
                 search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
             }
