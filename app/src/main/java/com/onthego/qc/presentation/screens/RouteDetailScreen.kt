@@ -78,6 +78,7 @@ fun RouteDetailContent(
     val campusName = vm.search?.campus?.title.orEmpty()
     var saved by remember(option.id) { mutableStateOf(false) }
     var notesOpen by remember(option.id) { mutableStateOf(false) }
+    var manualStep by remember(option.id) { mutableStateOf(0) }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         val mapHeight = (maxHeight * 0.4f).coerceIn(200.dp, 420.dp)
         Column(Modifier.fillMaxSize()) {
@@ -116,6 +117,19 @@ fun RouteDetailContent(
                 }
                 if (option.mode == TravelMode.BUS) {
                     Banner("Bus stop positions are approximate. Step-by-step guidance and saving aren't available for bus routes yet.", tone = Tone.Warning, title = "Experimental estimate")
+                }
+                if (option.experimental && option.legs.isNotEmpty()) {
+                    Banner("Follow these steps manually. Confirm the service, direction and designated loading area before boarding. Vehicle paths and arrival times are estimates.", tone = Tone.Warning, title = "Manual commute guide")
+                    val step = option.legs[manualStep.coerceIn(0, option.legs.lastIndex)]
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                        Text("Step ${manualStep + 1} of ${option.legs.size}", style = MaterialTheme.typography.labelLarge)
+                        Text(step.title, style = MaterialTheme.typography.titleMedium)
+                        Text(step.detail, style = MaterialTheme.typography.bodyMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                            androidx.compose.material3.OutlinedButton(onClick = { manualStep-- }, enabled = manualStep > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
+                            androidx.compose.material3.Button(onClick = { manualStep++ }, enabled = manualStep < option.legs.lastIndex, modifier = Modifier.weight(1f)) { Text("Next step") }
+                        }
+                    }
                 }
                 LegTimeline(option, campusName)
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -160,7 +174,7 @@ fun RouteDetailContent(
                     }
                 }
                 PrimaryButton(
-                    text = if (option.navigable) "Start" else "Guidance unavailable",
+                    text = if (option.navigable) "Start" else "Manual guide above",
                     onClick = { vm.startNavigation(option); onStartNavigation() },
                     enabled = option.navigable,
                     icon = Icons.Default.Navigation,
