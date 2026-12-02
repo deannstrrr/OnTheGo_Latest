@@ -149,7 +149,7 @@ fun RouteDetailContent(
                 horizontalArrangement = Arrangement.spacedBy(Space.md),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val canSave = option.mode != TravelMode.BUS
+                val canSave = option.navigable
                 if (saved) {
                     FilledIconButton(onClick = {}, modifier = Modifier.size(54.dp), colors = IconButtonDefaults.filledIconButtonColors()) {
                         Icon(Icons.Default.Bookmark, "Saved")
