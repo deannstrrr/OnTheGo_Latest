@@ -30,10 +30,10 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         val wait = 300.0
         RouteOption(mode.name, mode, edge.service, kotlin.math.ceil((access.seconds + ride + wait + exit.seconds)/60).toInt(),
             requireNotNull(edge.fareCentavos), access.metres + exit.metres,
-            listOf(RouteLeg(TravelMode.WALK, "Walk to $board", distanceLabel(access.metres), access.points, access.metres, access.seconds),
-                RouteLeg(mode, "Board ${edge.service} at $board; alight at $alight", "Estimated 5 min wait", listOf(start, finish), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
+            listOf(RouteLeg(TravelMode.WALK, "Walk toward $board (approx. 100 m radius)", distanceLabel(access.metres), access.points, access.metres, access.seconds),
+                RouteLeg(mode, "Look for ${edge.service} near $board; ask to alight near $alight", "Estimated 5 min wait", listOf(start, finish), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
                 RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds)),
-            listOf("Reviewed service segment; estimated fare and wait. Map shows stop-to-stop line, not road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
+            listOf("Corroborated corridor, not confirmed current operation. Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map shows stop-to-stop line, not road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
         }
         options.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.walkingMetres }.thenBy { it.fareCentavos })
     }
