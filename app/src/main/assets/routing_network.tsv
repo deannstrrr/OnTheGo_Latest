@@ -1,3 +1,50 @@
-# NODE\tid\tlabel\tlatitude\tlongitude
-# EDGE\tfrom\tto\tmode\tservice\tminutes\tmetres\tfareCentavos-or-?\tverified\tavailable\tsource
-# No validated production links supplied yet. Tabs are required for data rows.
+# Corroborated corridor only; available means enabled for experimental estimates, not confirmed live operation. Fare PHP15 assumed. See data-research/t210_stop_candidates.csv and T210_REVIEW.md.
+NODE	t210_2110	Teodoro Gener / Kamuning	14.628	121.036
+NODE	t210_2111	Judge Jimenez / Kamuning	14.6286	121.039
+NODE	t210_2118	Scout Rallos / Kamuning	14.6304	121.045
+NODE	t210_2119	Colonel Salgado / Kamias	14.6311	121.047
+NODE	t210_2120	Maliksi / Kamias	14.6319	121.05
+NODE	t210_2121	K-I / Kamias	14.6325	121.052
+NODE	t210_2122	Kalayaan / Kamias	14.6332	121.054
+EDGE	t210_2110	t210_2111	JEEPNEY	T210 toward Project 2 & 3	3	396	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2110	t210_2118	JEEPNEY	T210 toward Project 2 & 3	7	1207	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2110	t210_2119	JEEPNEY	T210 toward Project 2 & 3	9	1482	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2110	t210_2120	JEEPNEY	T210 toward Project 2 & 3	11	1883	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2110	t210_2121	JEEPNEY	T210 toward Project 2 & 3	13	2154	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2110	t210_2122	JEEPNEY	T210 toward Project 2 & 3	14	2428	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2110	JEEPNEY	T210 toward Pantranco	3	396	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2118	JEEPNEY	T210 toward Project 2 & 3	5	812	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2119	JEEPNEY	T210 toward Project 2 & 3	7	1086	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2120	JEEPNEY	T210 toward Project 2 & 3	9	1488	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2121	JEEPNEY	T210 toward Project 2 & 3	10	1758	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2111	t210_2122	JEEPNEY	T210 toward Project 2 & 3	12	2033	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2110	JEEPNEY	T210 toward Pantranco	7	1207	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2111	JEEPNEY	T210 toward Pantranco	5	812	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2119	JEEPNEY	T210 toward Project 2 & 3	2	275	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2120	JEEPNEY	T210 toward Project 2 & 3	4	677	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2121	JEEPNEY	T210 toward Project 2 & 3	6	947	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2118	t210_2122	JEEPNEY	T210 toward Project 2 & 3	8	1222	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2110	JEEPNEY	T210 toward Pantranco	9	1482	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2111	JEEPNEY	T210 toward Pantranco	7	1086	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2118	JEEPNEY	T210 toward Pantranco	2	275	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2120	JEEPNEY	T210 toward Project 2 & 3	3	402	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2121	JEEPNEY	T210 toward Project 2 & 3	4	673	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2119	t210_2122	JEEPNEY	T210 toward Project 2 & 3	6	947	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2110	JEEPNEY	T210 toward Pantranco	11	1883	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2111	JEEPNEY	T210 toward Pantranco	9	1488	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2118	JEEPNEY	T210 toward Pantranco	4	677	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2119	JEEPNEY	T210 toward Pantranco	3	402	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2121	JEEPNEY	T210 toward Project 2 & 3	2	271	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2120	t210_2122	JEEPNEY	T210 toward Project 2 & 3	4	545	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2110	JEEPNEY	T210 toward Pantranco	13	2154	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2111	JEEPNEY	T210 toward Pantranco	10	1758	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2118	JEEPNEY	T210 toward Pantranco	6	947	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2119	JEEPNEY	T210 toward Pantranco	4	673	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2120	JEEPNEY	T210 toward Pantranco	2	271	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2121	t210_2122	JEEPNEY	T210 toward Project 2 & 3	2	275	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2110	JEEPNEY	T210 toward Pantranco	14	2428	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2111	JEEPNEY	T210 toward Pantranco	12	2033	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2118	JEEPNEY	T210 toward Pantranco	8	1222	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2119	JEEPNEY	T210 toward Pantranco	6	947	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2120	JEEPNEY	T210 toward Pantranco	4	545	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+EDGE	t210_2122	t210_2121	JEEPNEY	T210 toward Pantranco	2	275	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
