@@ -164,12 +164,14 @@ internal fun buildRouteOptions(
     val overOrder = rankJourneys(practical.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
     val byId = raw.associate { it.first.id to it.first }
     val eligible = eligibleOrder.mapNotNull { byId[it] }
-    val fastest = eligible.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
-    val cheapest = eligible.minWithOrNull(compareBy<RouteOption> { it.fareCentavos }.thenBy { it.minutes })?.id
+    val recommendable = eligible.filter { !it.experimental && it.navigable }
+    val best = recommendable.firstOrNull()?.id
+    val fastest = recommendable.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
+    val cheapest = recommendable.minWithOrNull(compareBy<RouteOption> { it.fareCentavos }.thenBy { it.minutes })?.id
 
-    return eligible.mapIndexed { index, option ->
+    return eligible.sortedBy { it.experimental || !it.navigable }.map { option ->
         val badges = option.badges.toMutableSet()
-        if (index == 0) badges += RouteBadge.BEST
+        if (option.id == best) badges += RouteBadge.BEST
         else {
             if (option.id == fastest) badges += RouteBadge.FASTEST
             if (option.id == cheapest) badges += RouteBadge.CHEAPEST
