@@ -20,6 +20,7 @@ import com.onthego.qc.data.commute.TravelMode
 import com.onthego.qc.data.commute.buildBusWalkEstimate
 import com.onthego.qc.data.commute.buildRailWalkPreview
 import com.onthego.qc.data.commute.roadOptions
+import com.onthego.qc.data.commute.publishedJeepney
 import com.onthego.qc.data.commute.buildRouteOptions
 import com.onthego.qc.data.location.LocationFix
 import com.onthego.qc.data.location.hasLocationPermission
@@ -242,7 +243,9 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             launch {
                 val result = attempt {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
-                    roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
+                    val reviewed = roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
+                    if (reviewed.any { it.mode == TravelMode.JEEPNEY }) reviewed else
+                        reviewed + listOfNotNull(publishedJeepney(getApplication<Application>(), origin, end, target.title) { a, b -> walkCache.get(a,b) })
                 }
                 search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
             }
