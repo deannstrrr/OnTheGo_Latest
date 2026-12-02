@@ -27,8 +27,24 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         listOf("hist_725430_LTFRB_850", "hist_725430_LTFRB_837", "hist_725430_LTFRB_840", "hist_725430_LTFRB_990", "hist_725430_LTFRB_987", "hist_725430_LTFRB_991", "hist_725430_LTFRB_994", "hist_725430_LTFRB_997", "hist_725430_LTFRB_1000", "hist_725430_LTFRB_1003", "hist_725430_LTFRB_1006", "hist_725430_LTFRB_1009", "hist_725430_LTFRB_1012", "hist_725430_LTFRB_2247", "hist_725430_LTFRB_2250", "hist_725430_LTFRB_2116", "hist_725430_LTFRB_2113", "hist_725430_LTFRB_2111"),
         listOf("hist_726345_LTFRB_1011", "hist_726345_LTFRB_1014", "hist_726345_LTFRB_2249", "hist_726345_LTFRB_2252", "hist_726345_LTFRB_2114", "hist_726345_LTFRB_2111")
     )
+    // Generated node IDs encode trip and original stop sequence.
+    // Require a continuous chain of adjacent enabled edges to avoid bridging
+    // gaps where the historical importer excluded stops outside QC.
+    val historicalGroups = network.nodes.filter { it.id.startsWith("exp_") || it.id.startsWith("east_") }
+        .groupBy { it.id.substringBeforeLast("_") }
+        .mapValues { (_, group) -> group.sortedBy { it.id.substringAfterLast("_").toIntOrNull() ?: Int.MAX_VALUE }.map { it.id } }
+    val enabledPairs = network.edges.filter { it.verified && it.available }.map { it.from to it.to }.toHashSet()
+    fun historicalOrder(from: String, to: String): List<String>? {
+        val group = historicalGroups[from.substringBeforeLast("_")] ?: return null
+        val a = group.indexOf(from)
+        val b = group.indexOf(to)
+        if (a < 0 || b <= a) return null
+        val segment = group.subList(a, b + 1)
+        return segment.takeIf { it.zipWithNext().all { pair -> pair in enabledPairs } }
+    }
     fun corridorPoints(from: String, to: String): List<GeoPoint> {
         val order = corridors.firstOrNull { from in it && to in it }
+            ?: historicalOrder(from, to)
         val ids = if (order == null) listOf(from, to) else {
             val a = order.indexOf(from)
             val b = order.indexOf(to)
