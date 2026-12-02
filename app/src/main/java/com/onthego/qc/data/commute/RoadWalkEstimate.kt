@@ -22,6 +22,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         }
         return ids.mapNotNull { nodes[it]?.let { n -> GeoPoint(n.lat, n.lon) } }
     }
+    // Keep separate candidate pools for time, walking and ride coverage.
     val direct = listOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS).flatMap { mode ->
         val candidates = network.edges.filter { it.mode == mode.name && it.verified && it.available && it.fareCentavos != null }
             .mapNotNull edgeLoop@{ edge ->
@@ -32,9 +33,13 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
                 val access = origin.distanceToAsDouble(start)
                 val exit = end.distanceToAsDouble(finish)
                 if (access > 1500 || exit > 1500 || edge.metres <= 0) null
-                else Triple(edge, start, finish) to (access + exit + edge.minutes * 75)
-            }.sortedBy { it.second }.take(3)
-        val options = candidates.mapNotNull { candidate ->
+                else Triple(edge, start, finish) to (access + exit)
+            }
+        val candidatesByTime = candidates.sortedBy { it.second + it.first.first.minutes * 75 }.take(3)
+        val candidatesByWalking = candidates.sortedBy { it.second }.take(3)
+        val candidatesByRide = candidates.sortedByDescending { it.first.first.metres }.take(2)
+        val shortlist = (candidatesByTime + candidatesByWalking + candidatesByRide).distinctBy { it.first.first }
+        val options = shortlist.mapNotNull { candidate ->
         try {
         val (edge, start, finish) = candidate.first
         val access = walk(origin, start)
