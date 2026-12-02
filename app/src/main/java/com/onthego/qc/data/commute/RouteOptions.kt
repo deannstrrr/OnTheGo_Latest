@@ -191,7 +191,36 @@ internal fun buildRouteOptions(
     val byId = adjusted.associate { it.first.id to it.first }
     // Preserve different named services even if they use the same vehicle type.
     fun serviceKey(option: RouteOption) = option.mode to option.title
-    val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> serviceKey(option) }
+    // Collapse near-equivalent single-ride journeys even when historical
+    // service names differ. Keep distinct modes, directions and corridors.
+    fun equivalent(a: RouteOption, b: RouteOption): Boolean {
+        val x = a.legs.filter { it.mode != TravelMode.WALK }.singleOrNull() ?: return false
+        val y = b.legs.filter { it.mode != TravelMode.WALK }.singleOrNull() ?: return false
+        if (x.mode != y.mode || x.mode !in setOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS)) return false
+        if (a.experimental != b.experimental || x.points.size < 2 || y.points.size < 2) return false
+        if (x.points.first().distanceToAsDouble(y.points.first()) > 350 ||
+            x.points.last().distanceToAsDouble(y.points.last()) > 250) return false
+        fun samples(points: List<GeoPoint>): List<GeoPoint> = points.zipWithNext().flatMap { (p,q) ->
+            val count = ceil(p.distanceToAsDouble(q)/75.0).toInt().coerceIn(1,300)
+            (0 until count).map { i ->
+                val t = i.toDouble()/count
+                GeoPoint(p.latitude+(q.latitude-p.latitude)*t,p.longitude+(q.longitude-p.longitude)*t)
+            }
+        } + points.last()
+        val xs = samples(x.points)
+        val ys = samples(y.points)
+        fun overlap(p: List<GeoPoint>, q: List<GeoPoint>) =
+            p.count { u -> q.any { v -> u.distanceToAsDouble(v) <= 150 } }.toDouble()/p.size
+        return overlap(xs,ys) >= 0.8 && overlap(ys,xs) >= 0.8
+    }
+    fun collapse(options: List<RouteOption>): List<RouteOption> {
+        val kept = mutableListOf<RouteOption>()
+        for (option in options) {
+            if (kept.none { equivalent(it, option) }) kept.add(option)
+        }
+        return kept
+    }
+    val eligible = collapse(eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> serviceKey(option) })
     val alternatives = if (direct == null) emptyList() else {
         val representedModes = eligible.map { it.mode }.toSet()
         val candidates = adjusted.filter { (option, estimate) ->
@@ -224,7 +253,7 @@ internal fun buildRouteOptions(
             if (option.id == cheapest) badges += RouteBadge.CHEAPEST
         }
         option.copy(badges = badges)
-    } + alternatives + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { serviceKey(it) == serviceKey(candidate) } }.distinctBy { option -> serviceKey(option) }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
+    } + alternatives + collapse(overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { serviceKey(it) == serviceKey(candidate) || equivalent(it, candidate) } }.distinctBy { option -> serviceKey(option) }).map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
 }
 
 fun distanceLabel(metres: Double): String =
