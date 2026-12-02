@@ -152,8 +152,14 @@ internal fun buildRouteOptions(
         raw += option to b.estimate
     }
 
-    val eligibleOrder = rankJourneys(raw.map { it.second }, ranking, maxWalkingMetres).map { it.id }
-    val overOrder = rankJourneys(raw.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
+    // A transit detour that takes longer, costs at least as much and requires
+    // at least as much walking as the direct walk offers no practical benefit.
+    val practical = raw.filter { (option, estimate) ->
+        option.mode == TravelMode.WALK || direct == null ||
+            estimate.seconds < direct.seconds || estimate.walkingMetres < direct.metres
+    }
+    val eligibleOrder = rankJourneys(practical.map { it.second }, ranking, maxWalkingMetres).map { it.id }
+    val overOrder = rankJourneys(practical.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
     val byId = raw.associate { it.first.id to it.first }
     val eligible = eligibleOrder.mapNotNull { byId[it] }
     val fastest = eligible.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
