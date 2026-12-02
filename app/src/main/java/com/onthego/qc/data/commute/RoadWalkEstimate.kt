@@ -8,7 +8,7 @@ import org.osmdroid.util.GeoPoint
 internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoint,
     campus: String, walk: (GeoPoint, GeoPoint) -> WalkResult): List<RouteOption> {
     val nodes = network.nodes.associateBy { it.id }
-    val direct = listOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS).mapNotNull { mode ->
+    val direct = listOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS).flatMap { mode ->
         val candidates = network.edges.filter { it.mode == mode.name && it.verified && it.available && it.fareCentavos != null }
             .mapNotNull edgeLoop@{ edge ->
                 val a = nodes[edge.from] ?: return@edgeLoop null
@@ -29,7 +29,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         val alight = nodes.getValue(edge.to).label
         val ride = edge.minutes * 60.0
         val wait = 300.0
-        RouteOption(mode.name, mode, edge.service, kotlin.math.ceil((access.seconds + ride + wait + exit.seconds)/60).toInt(),
+        RouteOption("${mode.name}_${edge.from}_${edge.to}", mode, edge.service, kotlin.math.ceil((access.seconds + ride + wait + exit.seconds)/60).toInt(),
             requireNotNull(edge.fareCentavos), access.metres + exit.metres,
             listOf(RouteLeg(TravelMode.WALK, "Walk toward $board (approx. 100 m radius)", distanceLabel(access.metres), access.points, access.metres, access.seconds),
                 RouteLeg(mode, "Look for ${edge.service} near $board; ask to alight near $alight", "Estimated 5 min wait", listOf(start, finish), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
@@ -37,7 +37,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
             listOf("Corroborated corridor, not confirmed current operation. Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map shows stop-to-stop line, not road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
         } catch (e: java.io.IOException) { null }
         }
-        options.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.walkingMetres }.thenBy { it.fareCentavos })
+        options
     }
 
     // At most one transfer; shortlist before making walking backend requests.
@@ -47,7 +47,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
     val arrivals = edges.filter { point(it.to)?.distanceToAsDouble(end)?.let { d -> d <= 1500 } == true }
     val transfers = edges.filter { point(it.from)?.distanceToAsDouble(origin)?.let { d -> d <= 1500 } == true }.flatMap { a ->
         arrivals.mapNotNull { b ->
-            if (a.service == b.service || a.from == b.to) return@mapNotNull null
+            if (a.service.substringBefore(" toward ") == b.service.substringBefore(" toward ") || a.from == b.to) return@mapNotNull null
             val gap = point(a.to)!!.distanceToAsDouble(point(b.from)!!)
             if (gap > 350) null else Transfer(a, b, point(a.from)!!.distanceToAsDouble(origin) + gap + point(b.to)!!.distanceToAsDouble(end) + (a.minutes + b.minutes + 5)*75)
         }
