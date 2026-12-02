@@ -147,7 +147,7 @@ internal fun buildRouteOptions(
                 "Bus stop positions come from address lookup and are approximate.",
                 "Assumes a 10-minute wait, 18 km/h baseline speed, 30 seconds per stop and approximate corridor distance (20% allowance); not measured road distance or live arrivals.",
                 "Free under the Q City Bus program. Check the city's latest service advisory.",
-                "Step-by-step guidance is not available for bus routes yet.",
+                "Manual commute guidance is available; automatic navigation is not supported.",
             ),
             navigable = false,
             badges = setOf(RouteBadge.EXPERIMENTAL),
@@ -172,8 +172,19 @@ internal fun buildRouteOptions(
         option.mode == TravelMode.WALK || direct == null ||
             estimate.seconds < direct.seconds || estimate.walkingMetres < direct.metres
     }
-    val eligibleOrder = rankJourneys(practical.map { it.second }, ranking, maxWalkingMetres).map { it.id }
-    val overOrder = rankJourneys(practical.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
+    // Drop transfer detours when a simpler transit option is no worse on all three measures.
+    val useful = practical.filter { (option, estimate) ->
+        val rides = option.legs.count { it.mode != TravelMode.WALK }
+        rides < 2 || practical.none { (other, alternative) ->
+            val otherRides = other.legs.count { it.mode != TravelMode.WALK }
+            otherRides in 1 until rides &&
+                alternative.seconds <= estimate.seconds &&
+                alternative.walkingMetres <= estimate.walkingMetres &&
+                other.fareCentavos <= option.fareCentavos
+        }
+    }
+    val eligibleOrder = rankJourneys(useful.map { it.second }, ranking, maxWalkingMetres).map { it.id }
+    val overOrder = rankJourneys(useful.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
     val byId = adjusted.associate { it.first.id to it.first }
     val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> option.legs.filter { it.mode != TravelMode.WALK }.map { it.mode } }
     val recommendable = eligible.filter { !it.experimental && it.navigable }
