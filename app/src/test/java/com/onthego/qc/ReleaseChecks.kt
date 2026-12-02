@@ -10,6 +10,15 @@ import org.junit.Test
 import org.osmdroid.util.GeoPoint
 
 class ReleaseChecks {
+    @Test fun walkingTradeoffsFromReportedTrip() {
+        val walk = 24 * 60.0
+        check(!com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 67 * 60.0, 1400.0))
+        check(!com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 36 * 60.0, 1900.0))
+        check(!com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 31 * 60.0, 1700.0))
+        check(com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 27 * 60.0, 1200.0))
+        check(com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 19 * 60.0, 1800.0))
+    }
+
     @Test fun domainSmokeScripts() {
         listOf(
             "BusAdaptive", "BusGeography", "BusReference", "Engine", "Geography",

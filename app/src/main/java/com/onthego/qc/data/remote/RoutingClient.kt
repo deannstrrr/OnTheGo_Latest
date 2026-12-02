@@ -152,11 +152,14 @@ internal class WalkCache(private val fetch: (GeoPoint, GeoPoint) -> WalkResult) 
 
     fun clear() = synchronized(entries) { entries.clear() }
 
-    fun get(start: GeoPoint, end: GeoPoint): WalkResult {
+    fun get(start: GeoPoint, end: GeoPoint): WalkResult = get(start, end) {}
+
+    fun get(start: GeoPoint, end: GeoPoint, beforeFetch: () -> Unit): WalkResult {
         val id = listOf(start.latitude, start.longitude, end.latitude, end.longitude)
         synchronized(entries) {
             entries[id]?.takeIf { clock() - it.time < 15 * 60 * 1000L }?.let { return it.result }
         }
+        beforeFetch()
         val result = fetch(start, end)
         synchronized(entries) {
             if (entries.size >= 64) entries.remove(entries.keys.first())

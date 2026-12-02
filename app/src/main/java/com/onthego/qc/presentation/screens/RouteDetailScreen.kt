@@ -134,8 +134,8 @@ fun RouteDetailContent(
                     Stat("Fare", fareLabel(option.fareCentavos))
                     Stat("Walking", distanceLabel(option.walkingMetres))
                 }
-                if (option.mode == TravelMode.BUS) {
-                    Banner("Bus stop positions are approximate. Step-by-step guidance and saving aren't available for bus routes yet.", tone = Tone.Warning, title = "Experimental estimate")
+                if (option.legs.any { it.mode == TravelMode.BUS }) {
+                    Banner("Bus stops are approximate. Confirm the designated loading area and tap Step done after boarding or alighting.", tone = Tone.Info, title = "Bus guidance")
                 }
                 if (option.experimental && option.legs.isNotEmpty()) {
                     Banner("Follow these steps manually. Confirm the service, direction and designated loading area before boarding. Vehicle paths and arrival times are estimates.", tone = Tone.Warning, title = "Manual commute guide")

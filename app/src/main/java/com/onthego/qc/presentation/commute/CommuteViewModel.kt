@@ -242,29 +242,33 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                 search = SearchState(target, ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason))
                 return@launch
             }
+            // One search can examine many vehicle options. Keep it below the proxy's
+            // 25-requests-per-minute device quota and reserve the direct walk first.
+            val remaining = java.util.concurrent.atomic.AtomicInteger(20)
+            fun searchWalk(a: GeoPoint, b: GeoPoint) = walkCache.get(a, b) {
+                if (remaining.getAndDecrement() <= 0) throw RoutingProblem.NoRoute
+            }
+            val walk = attempt { searchWalk(origin, end) }
+            search = search?.copy(walk = walk)
             launch {
                 val result = attempt {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
                     // Historical inventory stays outside the runtime network.
-                    roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
+                    roadOptions(network, origin, end, target.title) { a, b -> searchWalk(a, b) }
                 }
                 search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
             }
             launch {
-                val result = attempt { walkCache.get(origin, end) }
-                search = search?.copy(walk = result)
-            }
-            launch {
                 val result = attempt {
                     val refs = getApplication<Application>().assets.open("rail_reference.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
-                    buildRailWalkPreview(origin, end, refs) { a, b -> walkCache.get(a, b) }
+                    buildRailWalkPreview(origin, end, refs) { a, b -> searchWalk(a, b) }
                 }
                 search = search?.copy(rail = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No train stations within walking distance of both ends.") else result)
             }
             launch {
                 val result = attempt {
                     val discovery = busLookup.discover(origin, end)
-                    buildBusWalkEstimate(discovery, origin, end) { a, b -> walkCache.get(a, b) }
+                    buildBusWalkEstimate(discovery, origin, end) { a, b -> searchWalk(a, b) }
                 }
                 val bus: ModeResult<BusWalkEstimate> = when (result) {
                     is ModeResult.Ready -> result.value?.let { ModeResult.Ready(it) }
@@ -274,13 +278,13 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 search = search?.copy(bus = bus)
                 val transfers = attempt {
-                    buildBusTransferOptions(busLookup, origin, end, target.title, walkCache::get)
+                    buildBusTransferOptions(busLookup, origin, end, target.title, ::searchWalk)
                 }
                 if (transfers is ModeResult.Ready) search = search?.copy(busTransfers = transfers.value)
                 val mixed = attempt {
                     val refs = getApplication<Application>().assets.open("rail_reference.tsv").bufferedReader()
                         .use { RoutingNetwork.parse(it.readText()) }
-                    railBusOptions(origin, end, target.title, refs, busLookup.directions(), busLookup.points(), walkCache::get)
+                    railBusOptions(origin, end, target.title, refs, busLookup.directions(), busLookup.points(), ::searchWalk)
                 }
                 if (mixed is ModeResult.Ready) search = search?.let { it.copy(busTransfers = it.busTransfers + mixed.value) }
             }

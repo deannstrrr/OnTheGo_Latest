@@ -169,20 +169,10 @@ internal fun buildRouteOptions(
         }
     }
     val practical = adjusted.filter { (option, estimate) ->
-        if (option.mode == TravelMode.WALK || direct == null) true
-        else {
-            val saved = direct.metres - estimate.walkingMetres
-            val extra = estimate.seconds - direct.seconds
-            val rides = option.legs.count { it.mode != TravelMode.WALK }
-            // Respect meaningful walking savings, not token savings or extreme detours.
-            val meaningful = saved >= maxOf(250.0, direct.metres * 0.15)
-            val withinTradeoff = extra <= minOf(1200.0, maxOf(300.0, saved / 0.8))
-            val accessibility = direct.metres > maxWalkingMetres &&
-                estimate.walkingMetres <= maxWalkingMetres && saved >= 250.0 &&
-                extra <= 1800.0
-            extra <= 0.0 || (meaningful && withinTradeoff &&
-                (rides < 2 || saved >= 500.0)) || accessibility
-        }
+        option.mode == TravelMode.WALK || direct == null || worthTakingTransit(
+            direct.seconds, direct.metres, estimate.seconds, estimate.walkingMetres,
+            option.legs.count { it.mode != TravelMode.WALK }, maxWalkingMetres,
+        )
     }
     // Drop transfer detours when a simpler transit option is no worse on all three measures.
     val useful = practical.filter { (option, estimate) ->
@@ -222,3 +212,16 @@ fun distanceLabel(metres: Double): String =
 
 fun fareLabel(centavos: Int): String =
     if (centavos == 0) "Free" else String.format(java.util.Locale.US, "₱%.2f", centavos / 100.0)
+
+internal fun worthTakingTransit(
+    walkSeconds: Double, walkMetres: Double, tripSeconds: Double, tripWalkMetres: Double,
+    rides: Int = 1, maxWalkingMetres: Double = Double.POSITIVE_INFINITY,
+): Boolean {
+    val saved = walkMetres - tripWalkMetres
+    val extra = tripSeconds - walkSeconds
+    val meaningful = saved >= maxOf(250.0, walkMetres * 0.15)
+    val withinTradeoff = extra <= minOf(1200.0, maxOf(300.0, saved / 0.8))
+    val accessibility = walkMetres > maxWalkingMetres && tripWalkMetres <= maxWalkingMetres &&
+        saved >= 250.0 && extra <= 1800.0
+    return extra <= 0.0 || (meaningful && withinTradeoff && (rides < 2 || saved >= 500.0)) || accessibility
+}
