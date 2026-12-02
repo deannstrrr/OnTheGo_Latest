@@ -32,6 +32,14 @@ import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import com.onthego.qc.data.location.readCurrentLocation
+import com.onthego.qc.data.location.LocationFix
+import kotlinx.coroutines.delay
+import org.osmdroid.util.GeoPoint
+import com.onthego.qc.core.designsystem.MapPin
+import com.onthego.qc.core.designsystem.PinKind
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,11 +87,22 @@ fun RouteDetailContent(
     var saved by remember(option.id) { mutableStateOf(false) }
     var notesOpen by remember(option.id) { mutableStateOf(false) }
     var manualStep by remember(option.id) { mutableStateOf(0) }
+    val context = LocalContext.current
+    var guideFix by remember(option.id) { mutableStateOf<LocationFix.Found?>(null) }
+    var tracking by remember(option.id) { mutableStateOf(false) }
+    LaunchedEffect(option.id, tracking) {
+        if (option.experimental && tracking) {
+            while (true) {
+                guideFix = readCurrentLocation(context) as? LocationFix.Found
+                delay(10000)
+            }
+        }
+    }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         val mapHeight = (maxHeight * 0.4f).coerceIn(200.dp, 420.dp)
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(mapHeight)) {
-                OtgMap(option.mapPaths(), option.mapPins(campusName), Modifier.fillMaxSize())
+                OtgMap(option.mapPaths(), option.mapPins(campusName) + listOfNotNull(guideFix?.let { MapPin(it.point, PinKind.USER, "Current location") }), Modifier.fillMaxSize(), cameraKey = option.id)
                 if (showBack) {
                     Surface(
                         onClick = onBack,
@@ -125,6 +144,16 @@ fun RouteDetailContent(
                         Text("Step ${manualStep + 1} of ${option.legs.size}", style = MaterialTheme.typography.labelLarge)
                         Text(step.title, style = MaterialTheme.typography.titleMedium)
                         Text(step.detail, style = MaterialTheme.typography.bodyMedium)
+                        androidx.compose.material3.OutlinedButton(onClick = { tracking = !tracking; if (!tracking) guideFix = null }) { Text(if (tracking) "Stop GPS updates" else "Show my GPS location") }
+                        if (tracking) {
+                            val fix = guideFix
+                            val target = step.points.lastOrNull()
+                            val metres = if (fix != null && target != null) fix.point.distanceToAsDouble(target) else null
+                            Text(if (metres == null) "Waiting for a fresh location…" else "Straight-line distance to step end: ${distanceLabel(metres)}", style = MaterialTheme.typography.bodySmall)
+                            if (metres != null && metres <= 100 && (fix?.accuracyMetres ?: Int.MAX_VALUE) <= 50) {
+                                Text("Near the step endpoint. Confirm your surroundings before advancing.", style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                             androidx.compose.material3.OutlinedButton(onClick = { manualStep-- }, enabled = manualStep > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
                             androidx.compose.material3.Button(onClick = { manualStep++ }, enabled = manualStep < option.legs.lastIndex, modifier = Modifier.weight(1f)) { Text("Next step") }
