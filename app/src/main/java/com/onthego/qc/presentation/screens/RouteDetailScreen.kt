@@ -31,6 +31,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import android.speech.tts.TextToSpeech
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
@@ -90,8 +92,32 @@ fun RouteDetailContent(
     val context = LocalContext.current
     var guideFix by remember(option.id) { mutableStateOf<LocationFix.Found?>(null) }
     var tracking by remember(option.id) { mutableStateOf(false) }
+    var guiding by remember(option.id) { mutableStateOf(false) }
+    var voiceEnabled by remember(option.id) { mutableStateOf(true) }
+    var voiceReady by remember { mutableStateOf(false) }
+    var narrator by remember { mutableStateOf<TextToSpeech?>(null) }
+    var replay by remember(option.id) { mutableStateOf(0) }
+    var completed by remember(option.id) { mutableStateOf(false) }
+    DisposableEffect(context) {
+        val engine = TextToSpeech(context.applicationContext) { status ->
+            voiceReady = status == TextToSpeech.SUCCESS
+        }
+        narrator = engine
+        onDispose { engine.stop(); engine.shutdown(); narrator = null; voiceReady = false }
+    }
+    LaunchedEffect(option.id, guiding, voiceEnabled, voiceReady, manualStep, replay, completed) {
+        val engine = narrator
+        if (!guiding || !voiceEnabled) engine?.stop()
+        else if (voiceReady && engine != null) {
+            val step = option.legs.getOrNull(manualStep)
+            val message = if (completed) "Journey guide complete. Confirm you have arrived at $campusName."
+                else if (step != null) "Step ${manualStep + 1} of ${option.legs.size}. ${step.title}. ${step.detail}."
+                else ""
+            if (message.isNotBlank()) engine.speak(message, TextToSpeech.QUEUE_FLUSH, null, "guide-${manualStep}-${replay}")
+        }
+    }
     LaunchedEffect(option.id, tracking) {
-        if (option.experimental && tracking) {
+        if (tracking) {
             while (true) {
                 guideFix = readCurrentLocation(context) as? LocationFix.Found
                 delay(10000)
@@ -137,13 +163,21 @@ fun RouteDetailContent(
                 if (option.legs.any { it.mode == TravelMode.BUS }) {
                     Banner("Bus stops are approximate. Confirm the designated loading area and tap Step done after boarding or alighting.", tone = Tone.Info, title = "Bus guidance")
                 }
-                if (option.experimental && option.legs.isNotEmpty()) {
+                if (option.legs.isNotEmpty() && (option.experimental || guiding)) {
                     Banner("Follow these steps manually. Confirm the service, direction and designated loading area before boarding. Vehicle paths and arrival times are estimates.", tone = Tone.Warning, title = "Manual commute guide")
                     val step = option.legs[manualStep.coerceIn(0, option.legs.lastIndex)]
                     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                         Text("Step ${manualStep + 1} of ${option.legs.size}", style = MaterialTheme.typography.labelLarge)
                         Text(step.title, style = MaterialTheme.typography.titleMedium)
                         Text(step.detail, style = MaterialTheme.typography.bodyMedium)
+                        if (guiding) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                                androidx.compose.material3.OutlinedButton(onClick = { voiceEnabled = !voiceEnabled }) { Text(if (voiceEnabled) "Mute voice" else "Enable voice") }
+                                androidx.compose.material3.OutlinedButton(onClick = { replay++ }, enabled = voiceEnabled && voiceReady) { Text("Repeat") }
+                            }
+                            if (!voiceReady) Text("Voice engine unavailable or loading. Written guidance remains available.")
+                            if (completed) Text("Journey guide complete.")
+                        }
                         androidx.compose.material3.OutlinedButton(onClick = { tracking = !tracking; if (!tracking) guideFix = null }) { Text(if (tracking) "Stop GPS updates" else "Show my GPS location") }
                         if (tracking) {
                             val fix = guideFix
@@ -155,10 +189,13 @@ fun RouteDetailContent(
                             }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                            androidx.compose.material3.OutlinedButton(onClick = { manualStep-- }, enabled = manualStep > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
-                            androidx.compose.material3.Button(onClick = { manualStep++ }, enabled = manualStep < option.legs.lastIndex, modifier = Modifier.weight(1f)) { Text("Next step") }
+                            androidx.compose.material3.OutlinedButton(onClick = { completed = false; manualStep-- }, enabled = manualStep > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
+                            androidx.compose.material3.Button(onClick = { if (manualStep < option.legs.lastIndex) manualStep++ else completed = true }, enabled = !completed && (guiding || manualStep < option.legs.lastIndex), modifier = Modifier.weight(1f)) { Text(if (manualStep == option.legs.lastIndex) "Finish" else "Next step") }
                         }
                     }
+                }
+                if (option.navigable) {
+                    androidx.compose.material3.OutlinedButton(onClick = { vm.startNavigation(option); onStartNavigation() }) { Text("Open map navigation") }
                 }
                 LegTimeline(option, campusName)
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -203,9 +240,9 @@ fun RouteDetailContent(
                     }
                 }
                 PrimaryButton(
-                    text = if (option.navigable) "Start" else "Manual guide above",
-                    onClick = { vm.startNavigation(option); onStartNavigation() },
-                    enabled = option.navigable,
+                    text = if (guiding) "Stop voice guide" else "Start voice guide",
+                    onClick = { if (guiding) { guiding = false; tracking = false } else { manualStep = 0; completed = false; guiding = true; tracking = true } },
+                    enabled = option.legs.isNotEmpty(),
                     icon = Icons.Default.Navigation,
                     modifier = Modifier.weight(1f),
                 )
