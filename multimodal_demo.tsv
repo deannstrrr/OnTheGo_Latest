@@ -1,0 +1,22 @@
+# Synthetic only; not actual services, stops or fares.
+NODE	origin	Demo origin	14.630000	121.04
+NODE	j	Demo jeepney stop	14.630100	121.04
+NODE	m	Demo MRT station	14.630200	121.04
+NODE	l	Demo LRT station	14.630300	121.04
+NODE	b	Demo bus stop	14.630400	121.04
+NODE	q	Demo Q City Bus stop	14.630500	121.04
+NODE	u	Demo UV stop	14.630600	121.04
+NODE	p	Demo modern PUV stop	14.630700	121.04
+NODE	ciit1	CIIT Interweave	14.630800	121.04
+NODE	ciit2	CIIT Glitch Tower	14.630900	121.04
+EDGE	origin	j	WALK	Demo walk	3	300	0	true	true	https://example.invalid/simulation
+EDGE	j	m	JEEPNEY	Demo jeepney	5	300	1300	true	true	https://example.invalid/simulation
+EDGE	m	l	RAIL	Demo MRT	5	300	1300	true	true	https://example.invalid/simulation
+EDGE	l	b	RAIL	Demo LRT	5	300	1500	true	true	https://example.invalid/simulation
+EDGE	b	ciit1	BUS	Demo bus	5	300	1500	true	true	https://example.invalid/simulation
+EDGE	b	ciit2	BUS	Demo bus	6	300	1500	true	true	https://example.invalid/simulation
+EDGE	origin	q	WALK	Demo walk	5	300	0	true	true	https://example.invalid/simulation
+EDGE	q	u	Q_CITY_BUS	Demo free bus	20	300	0	true	true	https://example.invalid/simulation
+EDGE	u	p	UV_EXPRESS	Demo UV	10	300	2000	true	true	https://example.invalid/simulation
+EDGE	p	ciit1	MODERN_PUV	Demo modern PUV	10	300	1500	true	true	https://example.invalid/simulation
+EDGE	p	ciit2	MODERN_PUV	Demo modern PUV	12	300	1500	true	true	https://example.invalid/simulation

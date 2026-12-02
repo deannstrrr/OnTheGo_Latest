@@ -1,0 +1,24 @@
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const db = new PGlite();
+await db.exec(`create role anon; create role authenticated; create role service_role;
+  create schema storage;
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id serial primary key, bucket_id text, name text);
+  alter table storage.objects enable row level security;
+  grant usage on schema storage to authenticated, anon; grant select on storage.objects to authenticated, anon;`);
+await db.exec(readFileSync(process.argv[2], "utf8"));
+await db.exec(readFileSync(process.argv[3], "utf8"));
+await db.exec(readFileSync(process.argv[3], "utf8")); // idempotent
+await db.exec(`insert into public.reference_images (drive_file_id, kind, place_key, storage_path, mime_type) values ('f','stations','stations/x','stations/x/f.jpg','image/jpeg');
+  insert into storage.objects (bucket_id, name) values ('reference-images','stations/x/f.jpg'), ('other','secret');`);
+assert.equal((await db.query(`select public from storage.buckets where id='reference-images'`)).rows[0].public, false);
+await db.exec(`grant usage on schema public to authenticated, anon; set role authenticated`);
+assert.equal((await db.query(`select count(*)::int c from public.reference_images`)).rows[0].c, 1);
+assert.equal((await db.query(`select count(*)::int c from storage.objects`)).rows[0].c, 1, "only reference-images objects visible");
+await assert.rejects(() => db.query(`select * from public.reference_sync_log`));
+await assert.rejects(() => db.query(`insert into public.reference_images (drive_file_id, kind, place_key, storage_path, mime_type) values ('g','stations','k','p','image/jpeg')`));
+await db.exec(`reset role; set role anon`);
+await assert.rejects(() => db.query(`select * from public.reference_images`));
+console.log("reference image migration checks passed");

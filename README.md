@@ -1,60 +1,99 @@
-# OnTheGo
+# OnTheGo routing backend
 
-OnTheGo is an Android commuter app that compares walking, train and Q City Bus options from your current location to the two CIIT campuses in Kamuning, Quezon City.
+The Android app no longer asks users for an openrouteservice (ORS) API key. All walking-route
+requests go through a Supabase Edge Function that holds the key as a server secret.
 
-**Current phase: 8** — finished-app UI redesign and server-side routing key. See [PHASE8.md](PHASE8.md).
+```
+Android app ──(anonymous session JWT)──▶ Edge Function `walk-route` ──(ORS key)──▶ openrouteservice
+                                              │
+                                              ├─ verifies the session
+                                              ├─ validates input (Metro Manila box, ≤ 8 km legs)
+                                              ├─ per-device + global quotas (Postgres, atomic)
+                                              └─ 15-minute response cache (hashed keys)
+```
 
-## Quick start
+## Why this design
 
-1. Set up the routing backend once: [backend/README.md](backend/README.md). This is a Supabase project with the `walk-route` function and your openrouteservice key stored as a server secret.
-2. Add the backend URL and the publishable key to `local.properties` (see `local.properties.example`).
-3. Open the project in Android Studio (JDK 17), sync Gradle and run `app`.
-4. Optional: connect the team's Google Drive of street-sign and jeepney-sign photos with [backend/DRIVE_PHOTOS.md](backend/DRIVE_PHOTOS.md).
+| Concern | How it's handled |
+|---|---|
+| Key never on the device | `ORS_API_KEY` lives only in Supabase secrets. The APK contains the Supabase **publishable** key, which is designed to be public. It can't read tables or call the quota functions (they are `service_role` only). |
+| Who may call | Each install signs in **anonymously** (no email, password or personal data). The function rejects requests without a valid session. Anonymous sign-ups are rate-limited per IP by Supabase Auth (30/hour in `config.toml`). |
+| Usage restrictions | Coordinates must be inside Greater Metro Manila; each leg ≤ 8 km straight-line; body ≤ 1 KB; POST only. |
+| Quotas | `routing_private.limits` (editable without redeploying): per device 25/min, 120/hour, 300/day; global 36/min, 1,800/day, just under the ORS Standard plan (40/min, 2,000/day). A denied request is rolled back, so it doesn't use up quota. |
+| Billing controls | The ORS Standard plan is free and hard-capped (it returns 403 at the daily limit, never an overage bill). Keep the Supabase project on the Free plan or enable the **Spend Cap** on Pro. Kill switch: `update routing_private.limits set max_hits = 0 where scope = 'global';` |
+| Privacy | Coordinates are never logged. Cache keys are SHA-256 hashes; cached rows expire after `ROUTE_CACHE_SECONDS` (default 900, set 0 to disable). Usage rows are deleted after 2 days. |
+| Fail closed | If the quota check errors, the function refuses rather than calling ORS. |
 
-Users never enter an API key. They install, allow location, pick a campus and tap **Find routes**.
+## Setup (about 15 minutes)
 
----
+You need the [Supabase CLI](https://supabase.com/docs/guides/cli) and a free ORS key from
+<https://account.heigit.org>. CIIT is an academic institution, so it may also qualify for the ORS
+Collaborative plan (10,000/day, 60/min). If approved, raise the global limits to match.
 
-## Phase 2 notes (historical)
+```bash
+cd backend
+supabase login
+supabase link --project-ref <your-project-ref>
 
-OnTheGo is an Android public-transport commuter assistant. This Phase 2 build adds an OpenStreetMap-based interactive map, current-location permission handling, and a fixed destination selector for the two CIIT campuses.
+# 1. Database: quotas + cache
+supabase db push
 
-## Fixed destinations
+# 2. Auth: enable anonymous sign-ins (or Dashboard → Authentication → Sign In / Providers → Anonymous)
+supabase config push
 
-The destination field is intentionally a dropdown with exactly two choices:
+# 3. Secret: paste your ORS key here yourself. Never commit it.
+supabase secrets set ORS_API_KEY=<your-ors-key>
 
-1. **CIIT Interweave** — 94 Kamuning Road, Barangay Kamuning, Quezon City, Philippines.
-2. **CIIT Glitch Tower** — 65 Kamuning Road, Barangay Kamuning, Quezon City, Philippines.
+# 4. Deploy the function (it verifies sessions itself)
+supabase functions deploy walk-route --no-verify-jwt
+```
 
-These addresses are listed on CIIT's official contact page: https://www.ciit.edu.ph/contact-us/ . Free-text destination search and arbitrary map-pin destinations are intentionally not enabled because the product destination is restricted to these two locations.
+Then point the app at the project. In the Android project root, create `local.properties`
+(already git-ignored by Android Studio) and add:
 
-## Phase 2 features
+```
+onthego.backendUrl=https://<your-project-ref>.supabase.co
+onthego.publishableKey=<Project Settings → API Keys → publishable key (sb_publishable_…) or legacy anon key>
+```
 
-- OpenStreetMap tiles through osmdroid; internet access is required to load map tiles.
-- Pan, zoom, and multi-touch map interaction.
-- A dropdown containing only the two CIIT destinations.
-- Address lookup using Android's Geocoder when a destination is selected; a campus marker is shown only when lookup returns a coordinate.
-- Location permission request and a **Locate me** action. The implementation reads the device's last-known location; if Android has no recent fix, turn on Location and try again outdoors.
-- OpenStreetMap attribution is displayed in the app.
+Rebuild the app. **Settings → Route search is ready** confirms the configuration.
 
-## Open in Android Studio
+## Reference photos from Google Drive
 
-1. Extract the ZIP.
-2. In Android Studio choose **Open** and select the inner `OnTheGo` folder containing `settings.gradle.kts`.
-3. Allow Gradle Sync and dependency downloads.
-4. Connect an Android phone with USB debugging enabled, or start an emulator.
-5. Select the `app` run configuration and click **Run**.
+Street-sign and jeepney-sign photos are synced from a shared Drive folder by the `sync-reference-images`
+function. Setup steps and the folder names: **[DRIVE_PHOTOS.md](DRIVE_PHOTOS.md)**.
 
-Use JDK 17. The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile SDK 35, and osmdroid 6.1.20.
+## Smoke test with curl
 
-## Important limitations
+```bash
+URL=https://<ref>.supabase.co; KEY=<publishable key>
+TOKEN=$(curl -s -X POST "$URL/auth/v1/signup" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' | jq -r .access_token)
+curl -s -X POST "$URL/functions/v1/walk-route" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" -d '{"from":{"lat":14.6300,"lon":121.0400},"to":{"lat":14.6357,"lon":121.0395}}' | jq '{distanceMetres, durationSeconds, cached}'
+```
 
-- Map tiles and address geocoding require internet connectivity. Geocoder results depend on the Android device's configured geocoding service and may occasionally fail; the app reports failure rather than inventing a campus coordinate.
-- The map's initial Kamuning camera position is only an initial viewing frame, not a surveyed campus pin. Campus pins are geocoded when selected.
-- The location button reads last-known GPS/network location. It does not yet run continuous foreground location updates.
-- Phase 2 does not include transport routes, fares, live traffic, public-transport routing, or turn-by-turn navigation. Those are later phases and require validated transport datasets and/or provider APIs.
-- OpenStreetMap is used for map display, not as a source of verified jeepney/bus/PUV routes.
+## Monitoring
 
-## Next phases
+```sql
+select * from routing_private.usage_today;            -- counters per bucket
+select name, max_hits from routing_private.limits;     -- current limits
+```
 
-Phase 3 will build the transport stop and route dataset. Phase 4 will connect those verified routes to the two fixed CIIT destinations and calculate multimodal commute options.
+Function logs: Dashboard → Edge Functions → walk-route → Logs.
+
+## Tests
+
+```bash
+node --experimental-strip-types --test backend/tests/handler.test.ts backend/tests/sync.test.ts   # 17 tests
+# SQL against real Postgres (PGlite):
+npm i @electric-sql/pglite && node backend/tests/migration.test.mjs backend/supabase/migrations/20261201000000_routing_proxy.sql
+node backend/tests/reference-images-migration.test.mjs backend/supabase/migrations/20261201000000_routing_proxy.sql backend/supabase/migrations/20261201010000_reference_images.sql
+```
+
+## Hardening for a public Play Store release
+
+Anonymous sessions stop casual abuse and the quotas protect the key, but a determined attacker
+could script many sign-ups from rotating IPs and use up the shared daily quota (an outage, not a bill).
+Before a wide public release, add **Play Integrity** attestation: the app requests an integrity token,
+and the function verifies it with Google's `decodeIntegrityToken` API before serving. This needs a Google
+Cloud project linked in Play Console, so it was left out of this phase.
