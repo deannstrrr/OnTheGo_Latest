@@ -174,6 +174,8 @@ fun SettingsScreen(vm: CommuteViewModel, onOpenLabs: () -> Unit, onOpenPhotos: (
             }
         }
 
+        GuidanceBackgroundCard()
+
         OtgCard(Modifier.fillMaxWidth(), onClick = onOpenPhotos) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.md)) {
                 Icon(Icons.Default.PhotoLibrary, null, tint = MaterialTheme.colorScheme.primary)
@@ -206,5 +208,27 @@ fun SettingsScreen(vm: CommuteViewModel, onOpenLabs: () -> Unit, onOpenPhotos: (
             Text("Estimates only. Always check signs, stations and crossings on the ground.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(Space.lg))
+    }
+}
+
+/** Explains screen-off guidance and links to the battery setting that keeps it reliable. */
+@Composable
+private fun GuidanceBackgroundCard() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var unrestricted by remember { mutableStateOf(com.onthego.qc.guidance.GuidanceSession.batteryUnrestricted(context)) }
+    OtgCard(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Text("Guidance with the screen off", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Voice guidance, GPS and rerouting keep running while your phone is locked or you use other apps. " +
+                    "They can't run when the phone is switched off." +
+                    if (unrestricted) " Battery use is set to Unrestricted. Good." else " For reliable prompts, set OnTheGo's battery use to Unrestricted. Some phones pause apps to save power.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (!unrestricted) TextButton(onClick = {
+                runCatching { context.startActivity(com.onthego.qc.guidance.GuidanceSession.batterySettingsIntent(context)) }
+                unrestricted = com.onthego.qc.guidance.GuidanceSession.batteryUnrestricted(context)
+            }) { Text("Open battery settings") }
+        }
     }
 }

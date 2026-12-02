@@ -32,6 +32,15 @@ import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.onthego.qc.data.guidance.StepKind
+import com.onthego.qc.data.guidance.buildGuideSteps
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,11 +87,23 @@ fun RouteDetailContent(
     val campusName = vm.search?.campus?.title.orEmpty()
     var saved by remember(option.id) { mutableStateOf(false) }
     var notesOpen by remember(option.id) { mutableStateOf(false) }
+    var manualStep by remember(option.id) { mutableStateOf(0) }
+    val context = LocalContext.current
+    // Android 13+: the trip notification (lock screen controls) needs permission. Guidance starts either way.
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        vm.startNavigation(option); onStartNavigation()
+    }
+    fun startGuidance() {
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else { vm.startNavigation(option); onStartNavigation() }
+    }
+    val guideSteps = remember(option.id) { buildGuideSteps(option, campusName) }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         val mapHeight = (maxHeight * 0.4f).coerceIn(200.dp, 420.dp)
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(mapHeight)) {
-                OtgMap(option.mapPaths(), option.mapPins(campusName), Modifier.fillMaxSize())
+                OtgMap(option.mapPaths(), option.mapPins(campusName), Modifier.fillMaxSize(), cameraKey = option.id)
                 if (showBack) {
                     Surface(
                         onClick = onBack,
@@ -114,8 +135,40 @@ fun RouteDetailContent(
                     Stat("Fare", fareLabel(option.fareCentavos))
                     Stat("Walking", distanceLabel(option.walkingMetres))
                 }
-                if (option.mode == TravelMode.BUS) {
-                    Banner("Bus stop positions are approximate. Step-by-step guidance and saving aren't available for bus routes yet.", tone = Tone.Warning, title = "Experimental estimate")
+                if (option.navigable) {
+                    Banner(
+                        "Voice guidance keeps running with your screen off. It tells you where to wait, counts down your stops, and finds a new route if you miss your drop-off or go the wrong way.",
+                        tone = Tone.Info, title = "Hands-free guidance",
+                    )
+                }
+                if (option.legs.any { it.mode == TravelMode.BUS }) {
+                    Banner("Bus stops are approximate (about 100 m). Use the designated loading area; guidance detects boarding from your speed, or tap Step done.", tone = Tone.Info, title = "Bus guidance")
+                }
+                // Waiting points: where to stand for each ride.
+                guideSteps.filter { it.kind == StepKind.WAIT }.forEach { step ->
+                    val wait = step.wait ?: return@forEach
+                    Column(
+                        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceVariant).padding(Space.lg),
+                        verticalArrangement = Arrangement.spacedBy(Space.xs),
+                    ) {
+                        Text("Where to wait: ${step.stops.firstOrNull()?.name ?: "boarding point"}", style = MaterialTheme.typography.titleSmall)
+                        Text("Look for ${wait.lookFor}", style = MaterialTheme.typography.bodyMedium)
+                        Text("Vehicles ${wait.direction}. ${wait.positioning}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Point accurate to about ${wait.radiusMetres.toInt()} m • usual wait about ${wait.waitMinutes} min", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (!option.navigable && option.legs.isNotEmpty()) {
+                    Banner("Follow these steps manually. Confirm the service, direction and designated loading area before boarding. Vehicle paths and arrival times are estimates.", tone = Tone.Warning, title = "Manual commute guide")
+                    val step = option.legs[manualStep.coerceIn(0, option.legs.lastIndex)]
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                        Text("Step ${manualStep + 1} of ${option.legs.size}", style = MaterialTheme.typography.labelLarge)
+                        Text(step.title, style = MaterialTheme.typography.titleMedium)
+                        Text(step.detail, style = MaterialTheme.typography.bodyMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                            androidx.compose.material3.OutlinedButton(onClick = { manualStep-- }, enabled = manualStep > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
+                            androidx.compose.material3.Button(onClick = { manualStep++ }, enabled = manualStep < option.legs.lastIndex, modifier = Modifier.weight(1f)) { Text("Next step") }
+                        }
+                    }
                 }
                 LegTimeline(option, campusName)
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -149,7 +202,7 @@ fun RouteDetailContent(
                 horizontalArrangement = Arrangement.spacedBy(Space.md),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val canSave = option.mode != TravelMode.BUS
+                val canSave = option.navigable
                 if (saved) {
                     FilledIconButton(onClick = {}, modifier = Modifier.size(54.dp), colors = IconButtonDefaults.filledIconButtonColors()) {
                         Icon(Icons.Default.Bookmark, "Saved")
@@ -160,8 +213,8 @@ fun RouteDetailContent(
                     }
                 }
                 PrimaryButton(
-                    text = if (option.navigable) "Start" else "Guidance unavailable",
-                    onClick = { vm.startNavigation(option); onStartNavigation() },
+                    text = if (option.navigable) "Start guidance" else "Manual guide only",
+                    onClick = ::startGuidance,
                     enabled = option.navigable,
                     icon = Icons.Default.Navigation,
                     modifier = Modifier.weight(1f),

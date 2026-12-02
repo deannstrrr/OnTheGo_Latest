@@ -75,6 +75,7 @@ fun TravelMode.style(): ModeStyle {
     return when (this) {
         TravelMode.WALK -> ModeStyle(Icons.AutoMirrored.Filled.DirectionsWalk, ModeColors.Walk, if (dark) ModeColors.Walk.copy(alpha = 0.22f) else ModeColors.WalkContainer, "Walk")
         TravelMode.RAIL -> ModeStyle(Icons.Default.Train, ModeColors.Rail, if (dark) ModeColors.Rail.copy(alpha = 0.28f) else ModeColors.RailContainer, "Train")
+        TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS -> ModeStyle(Icons.Default.DirectionsBus, ModeColors.Bus, ModeColors.Bus.copy(alpha = 0.22f), label)
         TravelMode.BUS -> ModeStyle(Icons.Default.DirectionsBus, ModeColors.Bus, if (dark) ModeColors.Bus.copy(alpha = 0.25f) else ModeColors.BusContainer, "Bus")
     }
 }

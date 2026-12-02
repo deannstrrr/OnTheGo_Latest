@@ -9,17 +9,15 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.onthego.qc.data.campus.Campus
 import com.onthego.qc.data.campus.CampusLocator
-import com.onthego.qc.data.commute.BusLookup
-import com.onthego.qc.data.commute.NavigationLeg
 import com.onthego.qc.data.local.JourneyLibrary
 import com.onthego.qc.data.local.JourneyRecord
 import com.onthego.qc.data.commute.BusWalkEstimate
 import com.onthego.qc.data.commute.RailWalkPreview
 import com.onthego.qc.data.commute.RouteOption
 import com.onthego.qc.data.commute.TravelMode
-import com.onthego.qc.data.commute.buildBusWalkEstimate
-import com.onthego.qc.data.commute.buildRailWalkPreview
-import com.onthego.qc.data.commute.buildRouteOptions
+import com.onthego.qc.data.guidance.buildGuideSteps
+import com.onthego.qc.guidance.GuidanceSession
+import com.onthego.qc.guidance.GuidanceTrip
 import com.onthego.qc.data.location.LocationFix
 import com.onthego.qc.data.location.hasLocationPermission
 import com.onthego.qc.data.location.readCurrentLocation
@@ -27,13 +25,10 @@ import com.onthego.qc.data.reference.ReferenceImageRepository
 import com.onthego.qc.data.reference.ReferenceKeys
 import com.onthego.qc.data.reference.ReferenceLibrary
 import com.onthego.qc.data.remote.AnonymousSession
-import com.onthego.qc.data.remote.RoutingClient
 import com.onthego.qc.data.remote.RoutingConfig
 import com.onthego.qc.data.remote.RoutingProblem
-import com.onthego.qc.data.remote.WalkCache
 import com.onthego.qc.data.remote.WalkResult
 import com.onthego.qc.domain.model.Ranking
-import com.onthego.qc.domain.model.RoutingNetwork
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -67,19 +62,22 @@ data class SearchState(
     val walk: ModeResult<WalkResult> = ModeResult.Loading,
     val rail: ModeResult<List<RailWalkPreview>> = ModeResult.Loading,
     val bus: ModeResult<BusWalkEstimate> = ModeResult.Loading,
+    val road: ModeResult<List<RouteOption>> = ModeResult.Loading,
+    val busTransfers: List<RouteOption> = emptyList(),
 ) {
-    val running: Boolean get() = listOf(walk, rail, bus).any { it is ModeResult.Loading }
+    val running: Boolean get() = listOf(walk, rail, bus, road).any { it is ModeResult.Loading }
     fun of(mode: TravelMode): ModeResult<*> = when (mode) {
         TravelMode.WALK -> walk
         TravelMode.RAIL -> rail
         TravelMode.BUS -> bus
+        TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS -> road
     }
 
     /** A problem that blocks every mode (offline, quota, misconfiguration), if any. */
     val blockingProblem: RoutingProblem?
         get() {
             if (running) return null
-            val problems = listOf(walk, rail, bus).map { (it as? ModeResult.Unavailable)?.problem }
+            val problems = listOf(walk, rail, bus, road).map { (it as? ModeResult.Unavailable)?.problem }
             if (problems.any { it == null }) return null
             return problems.firstOrNull { it is RoutingProblem.NotConfigured || it is RoutingProblem.Offline || it is RoutingProblem.RateLimited || it is RoutingProblem.ServiceBusy }
         }
@@ -96,10 +94,8 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
     private val library = JourneyLibrary(app)
     private val campusLocator = CampusLocator(app)
     private val session = AnonymousSession(app)
-    private val routing = RoutingClient(session)
+    private val planner = CommutePlanner(app, session)
     private val photoRepository = ReferenceImageRepository(app, session)
-    private val walkCache = WalkCache(routing::walk)
-    private val busLookup = BusLookup(app)
     private val prefs = app.getSharedPreferences("app_state", android.content.Context.MODE_PRIVATE)
 
     var onboarded by mutableStateOf(prefs.getBoolean("onboarded", false))
@@ -117,8 +113,6 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
     var search by mutableStateOf<SearchState?>(null)
         private set
     var selectedId by mutableStateOf<String?>(null)
-    var navigation by mutableStateOf<List<NavigationLeg>?>(null)
-        private set
 
     /** Reference photos synced from Google Drive, plus the session token needed to download them. */
     var photos by mutableStateOf(photoRepository.cached() ?: ReferenceLibrary.Empty)
@@ -137,15 +131,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
 
     val options: List<RouteOption> by derivedStateOf {
         val s = search ?: return@derivedStateOf emptyList()
-        buildRouteOptions(
-            s.campus.title,
-            (s.walk as? ModeResult.Ready)?.value,
-            (s.rail as? ModeResult.Ready)?.value.orEmpty(),
-            (s.bus as? ModeResult.Ready)?.value,
-            ranking,
-            maxWalkingMetres,
-            ReferenceKeys.campus(s.campus),
-        )
+        planner.options(s, ranking, maxWalkingMetres)
     }
     val selected: RouteOption? get() = options.firstOrNull { it.id == selectedId }
 
@@ -232,63 +218,36 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             if (end == null) {
                 campusState = CampusState.Failed
                 val reason = "Couldn't find the campus on the map. Check your connection and try again."
-                search = SearchState(target, ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason))
+                search = SearchState(target, ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason))
                 return@launch
             }
-            launch {
-                val result = attempt { walkCache.get(origin, end) }
-                search = search?.copy(walk = result)
-            }
-            launch {
-                val result = attempt {
-                    val refs = getApplication<Application>().assets.open("rail_reference.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
-                    buildRailWalkPreview(origin, end, refs) { a, b -> walkCache.get(a, b) }
-                }
-                search = search?.copy(rail = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No train stations within walking distance of both ends.") else result)
-            }
-            launch {
-                val result = attempt {
-                    val discovery = busLookup.discover(origin, end)
-                    buildBusWalkEstimate(discovery, origin, end) { a, b -> walkCache.get(a, b) }
-                }
-                val bus: ModeResult<BusWalkEstimate> = when (result) {
-                    is ModeResult.Ready -> result.value?.let { ModeResult.Ready(it) }
-                        ?: ModeResult.Unavailable("No Q City Bus stops near both your location and campus.")
-                    is ModeResult.Unavailable -> result
-                    ModeResult.Loading -> ModeResult.Loading
-                }
-                search = search?.copy(bus = bus)
-            }
+            planner.search(origin, target, end, update = { search = it })
         }
-    }
-
-    private suspend fun <T> attempt(block: () -> T): ModeResult<T> = try {
-        ModeResult.Ready(withContext(Dispatchers.IO) { block() })
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: RoutingProblem) {
-        ModeResult.Unavailable(e.userMessage(), e)
-    } catch (e: Exception) {
-        ModeResult.Unavailable("Couldn't check this option right now.")
     }
 
     fun saveSelected(option: RouteOption): Boolean {
         val target = search?.campus ?: return false
-        if (option.mode == TravelMode.BUS) return false
+        if (!option.navigable) return false
         library.add("saved", option.toRecord(target))
         return true
     }
 
+    /** Starts background guidance (works with the screen off) for [option]. */
     fun startNavigation(option: RouteOption) {
         val target = search?.campus ?: return
         if (!option.navigable) return
         library.add("history", option.toRecord(target))
-        navigation = option.legs.map { NavigationLeg(it.title, it.points, it.metres, it.seconds, it.mode == TravelMode.WALK, it.photoKeys) }
+        val end = campusPoint ?: option.legs.lastOrNull()?.points?.lastOrNull() ?: return
+        GuidanceSession.start(
+            getApplication(),
+            buildGuideSteps(option, target.title),
+            GuidanceTrip(target, end, ranking, maxWalkingMetres, option.title),
+        )
         refreshPhotos() // renews the image token for long trips (manifest stays cached)
     }
 
     fun endNavigation() {
-        navigation = null
+        GuidanceSession.end(getApplication())
     }
 
     private fun RouteOption.toRecord(target: Campus) =

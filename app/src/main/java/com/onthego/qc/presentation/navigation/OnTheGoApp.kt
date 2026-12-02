@@ -24,11 +24,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import com.onthego.qc.guidance.GuidanceSession
 import com.onthego.qc.core.designsystem.LocalPhotoSource
 import com.onthego.qc.core.designsystem.PhotoSource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -89,6 +92,12 @@ private fun AppShell(vm: CommuteViewModel) {
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination?.route
     val showChrome = current in topLevel.map { it.route } || current == null
+    // Opened from the trip notification, or relaunched while guidance runs in the background.
+    val openRequest by GuidanceSession.openRequests.collectAsState()
+    val trip by GuidanceSession.state.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(openRequest) {
+        if (openRequest > 0 && GuidanceSession.active && current != Routes.GUIDANCE) nav.navigate(Routes.GUIDANCE) { launchSingleTop = true }
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= WideBreakpoint
@@ -106,7 +115,10 @@ private fun AppShell(vm: CommuteViewModel) {
                         }
                     }
                 }
-                Box(Modifier.weight(1f)) { AppNavHost(nav, vm, wide = true) }
+                Box(Modifier.weight(1f)) {
+                    AppNavHost(nav, vm, wide = true)
+                    if (trip != null && current != Routes.GUIDANCE) TripInProgressBar(trip!!) { nav.navigate(Routes.GUIDANCE) { launchSingleTop = true } }
+                }
             }
         } else {
             Scaffold(
@@ -125,7 +137,10 @@ private fun AppShell(vm: CommuteViewModel) {
                     }
                 },
             ) { padding ->
-                Box(Modifier.padding(padding)) { AppNavHost(nav, vm, wide = false) }
+                Box(Modifier.padding(padding)) {
+                    AppNavHost(nav, vm, wide = false)
+                    if (trip != null && current != Routes.GUIDANCE) TripInProgressBar(trip!!) { nav.navigate(Routes.GUIDANCE) { launchSingleTop = true } }
+                }
             }
         }
     }
@@ -155,17 +170,30 @@ private fun AppNavHost(nav: NavHostController, vm: CommuteViewModel, wide: Boole
             RouteDetailScreen(vm, onBack = { nav.popBackStack() }, onStartNavigation = { nav.navigate(Routes.GUIDANCE) })
         }
         composable(Routes.GUIDANCE) {
-            val legs = vm.navigation
-            if (legs == null) {
-                androidx.compose.runtime.LaunchedEffect(Unit) { nav.popBackStack() }
-            } else {
-                NavigationScreen(legs, vm.search?.campus?.title.orEmpty(), onEnd = { vm.endNavigation(); nav.popBackStack() })
-            }
+            NavigationScreen(onClose = { nav.popBackStack() }, onEnd = { vm.endNavigation(); nav.popBackStack() })
         }
         composable(Routes.TRIPS) { TripsScreen(onPlan = { nav.navigateTopLevel(Routes.HOME) }) }
         composable(Routes.SETTINGS) { SettingsScreen(vm, onOpenLabs = { nav.navigate(Routes.LABS) }, onOpenPhotos = { nav.navigate(Routes.PHOTOS) }) }
         composable(Routes.PHOTOS) { ReferencePhotosScreen(vm, onBack = { nav.popBackStack() }) }
         composable(Routes.LABS) { LabsScreen(vm, onBack = { nav.popBackStack() }, onOpenDirectory = { nav.navigate(Routes.DIRECTORY) }) }
         composable(Routes.DIRECTORY) { TransitScreen(onBack = { nav.popBackStack() }) }
+    }
+}
+
+/** Shown while background guidance runs and the guidance screen is closed. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.TripInProgressBar(trip: com.onthego.qc.guidance.GuidanceUiState, onOpen: () -> Unit) {
+    androidx.compose.material3.Surface(
+        onClick = onOpen,
+        modifier = Modifier.align(androidx.compose.ui.Alignment.TopCenter).statusBarsPadding().padding(12.dp).fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        shadowElevation = 6.dp,
+    ) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Text("Trip to ${trip.trip.campus.title} in progress", style = MaterialTheme.typography.labelLarge)
+            Text(trip.snapshot.step?.instruction ?: "Tap to open guidance", style = MaterialTheme.typography.bodySmall, maxLines = 1)
+        }
     }
 }

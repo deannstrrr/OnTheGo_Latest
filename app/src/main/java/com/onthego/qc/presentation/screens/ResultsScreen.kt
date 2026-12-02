@@ -125,7 +125,8 @@ private fun ResultsTopBar(search: SearchState?, onBack: () -> Unit) {
 @Composable
 private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Modifier, onOpenRoute: (RouteOption) -> Unit) {
     val options = vm.options
-    val eligible = options.filter { it.withinLimit }
+    val eligible = options.filter { it.withinLimit && !it.transitAlternative }
+    val alternatives = options.filter { it.transitAlternative }
     val over = options.filterNot { it.withinLimit }
     LazyColumn(
         modifier,
@@ -150,7 +151,15 @@ private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Mod
         if (search.running && eligible.size < 2) {
             items(2 - eligible.size, key = { "skeleton-$it" }) { RouteCardSkeleton() }
         }
-        if (!search.running && eligible.isEmpty()) {
+        if (alternatives.isNotEmpty()) {
+            item(key = "h-alternatives") {
+                SectionHeader("Public vehicle alternatives", Modifier.padding(top = Space.sm), subtitle = "One ride with less walking and a longer travel time")
+            }
+            items(alternatives, key = { it.id }) { option ->
+                RouteCard(option, onClick = { onOpenRoute(option) }, modifier = Modifier.animateItem(), selected = vm.selectedId == option.id)
+            }
+        }
+        if (!search.running && eligible.isEmpty() && alternatives.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
                     Icons.Default.SearchOff,
@@ -178,7 +187,7 @@ private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Mod
 /** Side-by-side view of every mode: time bar, fare, and why a mode is missing. */
 @Composable
 private fun ComparisonCard(search: SearchState, options: List<RouteOption>) {
-    val byMode = options.associateBy { it.mode }
+    val byMode = options.groupBy { it.mode }.mapValues { (_, ranked) -> ranked.first() }
     val longest = options.maxOfOrNull { it.minutes }?.coerceAtLeast(1) ?: 1
     OtgCard(Modifier.fillMaxWidth().animateContentSize()) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.lg)) {
@@ -198,7 +207,7 @@ private fun ComparisonRow(mode: TravelMode, result: ModeResult<*>, option: Route
         ModeIcon(mode, size = 36.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(option?.title ?: when (mode) { TravelMode.WALK -> "Walk"; TravelMode.RAIL -> "Train"; TravelMode.BUS -> "Q City Bus" }, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(option?.title ?: when (mode) { TravelMode.WALK -> "Walk"; TravelMode.RAIL -> "Train"; TravelMode.BUS -> "Q City Bus"; else -> mode.label }, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (option != null) Text("${option.minutes} min • ${fareLabel(option.fareCentavos)}", style = MaterialTheme.typography.labelLarge)
             }
             when {
@@ -207,7 +216,7 @@ private fun ComparisonRow(mode: TravelMode, result: ModeResult<*>, option: Route
                 }
                 result is ModeResult.Loading -> SkeletonBlock(Modifier.fillMaxWidth().height(8.dp))
                 result is ModeResult.Unavailable -> Text(result.reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                else -> Text("Not available for this trip.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> Text("No practical reviewed route for this trip.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

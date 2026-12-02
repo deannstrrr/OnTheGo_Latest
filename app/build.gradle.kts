@@ -1,3 +1,5 @@
+import java.net.URI
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -14,7 +16,27 @@ val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 fun backendSetting(name: String): String =
-    (project.findProperty(name) as String?) ?: localProps.getProperty(name) ?: ""
+    ((project.findProperty(name) as String?) ?: localProps.getProperty(name) ?: "").trim()
+
+val backendUrl = backendSetting("onthego.backendUrl").trimEnd('/')
+val clientKey = backendSetting("onthego.publishableKey")
+require(backendUrl.isEmpty() == clientKey.isEmpty()) {
+    "Set the backend URL and public client key together."
+}
+if (backendUrl.isNotEmpty()) {
+    val uri = URI(backendUrl)
+    require(uri.scheme == "https" && uri.host != null && uri.rawUserInfo == null &&
+        uri.rawPath.isEmpty() && uri.rawQuery == null && uri.rawFragment == null) {
+        "Use the HTTPS origin of the Supabase project."
+    }
+    val publishable = clientKey.matches(Regex("sb_publishable_[A-Za-z0-9_-]+"))
+    val legacyAnon = clientKey.matches(Regex("[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+")) &&
+        runCatching {
+            val payload = String(Base64.getUrlDecoder().decode(clientKey.split('.')[1]), Charsets.UTF_8)
+            groovy.json.JsonSlurper().parseText(payload).let { it is Map<*, *> && it["role"] == "anon" }
+        }.getOrDefault(false)
+    require(publishable || legacyAnon) { "Use a Supabase publishable or legacy anon key." }
+}
 
 android {
     namespace = "com.onthego.qc"
@@ -24,11 +46,14 @@ android {
         applicationId = "com.onthego.qc"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
-        buildConfigField("String", "BACKEND_URL", "\"${backendSetting("onthego.backendUrl")}\"")
-        buildConfigField("String", "BACKEND_PUBLISHABLE_KEY", "\"${backendSetting("onthego.publishableKey")}\"")
+        versionCode = 5
+        versionName = "1.0.2"
+        buildConfigField("String", "BACKEND_URL", "\"${backendUrl}\"")
+        buildConfigField("String", "BACKEND_PUBLISHABLE_KEY", "\"${clientKey}\"")
     }
+
+    sourceSets.getByName("test").java.srcDir(rootProject.file("tests"))
+    testOptions.unitTests.all { it.workingDir = rootProject.projectDir }
 
     buildFeatures {
         compose = true
@@ -42,6 +67,7 @@ android {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
