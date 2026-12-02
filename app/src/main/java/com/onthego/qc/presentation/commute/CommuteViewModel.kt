@@ -272,7 +272,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 val bus: ModeResult<BusWalkEstimate> = when (result) {
                     is ModeResult.Ready -> result.value?.let { ModeResult.Ready(it) }
-                        ?: ModeResult.Unavailable("No Q City Bus stops near both your location and campus.")
+                        ?: ModeResult.Unavailable("No Q City Bus itinerary could be built for this trip.")
                     is ModeResult.Unavailable -> result
                     ModeResult.Loading -> ModeResult.Loading
                 }

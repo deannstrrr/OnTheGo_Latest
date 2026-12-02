@@ -46,8 +46,8 @@ android {
         applicationId = "com.onthego.qc"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.1"
+        versionCode = 5
+        versionName = "1.0.2"
         buildConfigField("String", "BACKEND_URL", "\"${backendUrl}\"")
         buildConfigField("String", "BACKEND_PUBLISHABLE_KEY", "\"${clientKey}\"")
     }

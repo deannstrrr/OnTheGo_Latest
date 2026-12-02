@@ -19,6 +19,28 @@ class ReleaseChecks {
         check(com.onthego.qc.data.commute.worthTakingTransit(walk, 2000.0, 19 * 60.0, 1800.0))
     }
 
+    @Test fun reportedTripKeepsSingleRideAlternatives() {
+        val walk = WalkResult(2000.0, 1440.0, emptyList())
+        fun route(id: String, mode: TravelMode, minutes: Int, metres: Double, rides: Int) =
+            com.onthego.qc.data.commute.RouteOption(
+                id, mode, id, minutes, 0, metres,
+                List(rides) {
+                    com.onthego.qc.data.commute.RouteLeg(mode, id, "", emptyList(), 500.0, minutes * 60.0 / rides)
+                }, emptyList(), true, emptySet(),
+            )
+        val options = com.onthego.qc.data.commute.buildRouteOptions(
+            "CIIT Interweave", walk, emptyList(), null, Ranking.FASTEST, Double.POSITIVE_INFINITY,
+            road = listOf(
+                route("T210", TravelMode.JEEPNEY, 31, 1700.0, 1),
+                route("Bus 3", TravelMode.BUS, 36, 1900.0, 1),
+                route("Bus 6 + 3", TravelMode.BUS, 67, 1400.0, 2),
+            ), roadDelayPercent = 0,
+        )
+        check(options.first().mode == TravelMode.WALK)
+        check(options.filter { it.transitAlternative }.map { it.id } == listOf("T210", "Bus 3"))
+        check(options.none { it.id == "Bus 6 + 3" })
+    }
+
     @Test fun domainSmokeScripts() {
         listOf(
             "BusAdaptive", "BusGeography", "BusReference", "Engine", "Geography",

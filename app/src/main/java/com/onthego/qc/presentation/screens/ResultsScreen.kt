@@ -125,7 +125,8 @@ private fun ResultsTopBar(search: SearchState?, onBack: () -> Unit) {
 @Composable
 private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Modifier, onOpenRoute: (RouteOption) -> Unit) {
     val options = vm.options
-    val eligible = options.filter { it.withinLimit }
+    val eligible = options.filter { it.withinLimit && !it.transitAlternative }
+    val alternatives = options.filter { it.transitAlternative }
     val over = options.filterNot { it.withinLimit }
     LazyColumn(
         modifier,
@@ -150,7 +151,15 @@ private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Mod
         if (search.running && eligible.size < 2) {
             items(2 - eligible.size, key = { "skeleton-$it" }) { RouteCardSkeleton() }
         }
-        if (!search.running && eligible.isEmpty()) {
+        if (alternatives.isNotEmpty()) {
+            item(key = "h-alternatives") {
+                SectionHeader("Public vehicle alternatives", Modifier.padding(top = Space.sm), subtitle = "One ride with less walking and a longer travel time")
+            }
+            items(alternatives, key = { it.id }) { option ->
+                RouteCard(option, onClick = { onOpenRoute(option) }, modifier = Modifier.animateItem(), selected = vm.selectedId == option.id)
+            }
+        }
+        if (!search.running && eligible.isEmpty() && alternatives.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
                     Icons.Default.SearchOff,

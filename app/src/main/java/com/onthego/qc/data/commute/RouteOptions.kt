@@ -14,7 +14,7 @@ data class NavigationLeg(val instruction: String, val points: List<GeoPoint>, va
 
 enum class TravelMode(val label: String) { WALK("Walk"), RAIL("Rail"), BUS("Bus"), JEEPNEY("Jeepney"), MODERN_PUV("Modern PUV"), UV_EXPRESS("UV Express") }
 
-enum class RouteBadge { BEST, FASTEST, CHEAPEST, EXPERIMENTAL, OVER_LIMIT }
+enum class RouteBadge { BEST, FASTEST, CHEAPEST, EXPERIMENTAL, OVER_LIMIT, TRANSIT_ALTERNATIVE }
 
 /** One leg of a route option. `schematic` legs draw stop-to-stop lines, not real track/road geometry. */
 data class RouteLeg(
@@ -43,6 +43,7 @@ data class RouteOption(
     val badges: Set<RouteBadge>,
 ) {
     val withinLimit: Boolean get() = RouteBadge.OVER_LIMIT !in badges
+    val transitAlternative: Boolean get() = RouteBadge.TRANSIT_ALTERNATIVE in badges
     val experimental: Boolean get() = RouteBadge.EXPERIMENTAL in badges
 }
 
@@ -191,6 +192,25 @@ internal fun buildRouteOptions(
     // Preserve different named services even if they use the same vehicle type.
     fun serviceKey(option: RouteOption) = option.mode to option.title
     val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> serviceKey(option) }
+    val alternatives = if (direct == null) emptyList() else {
+        val representedModes = eligible.map { it.mode }.toSet()
+        val candidates = adjusted.filter { (option, estimate) ->
+            option.mode !in representedModes && option.mode != TravelMode.WALK &&
+                option.legs.count { it.mode != TravelMode.WALK } == 1 &&
+                estimate.walkingMetres <= maxWalkingMetres &&
+                direct.metres - estimate.walkingMetres >= 100.0 &&
+                estimate.seconds - direct.seconds in 0.0..900.0
+        }
+        rankJourneys(candidates.map { it.second }, ranking, maxWalkingMetres)
+            .mapNotNull { byId[it.id] }.distinctBy { it.mode }.map { option ->
+                val extraMinutes = (option.minutes - minutesOf(direct.seconds)).coerceAtLeast(0)
+                val savedWalking = distanceLabel(direct.metres - option.walkingMetres)
+                option.copy(
+                    badges = option.badges + RouteBadge.TRANSIT_ALTERNATIVE,
+                    notes = listOf("Compared with walking: $extraMinutes min longer and $savedWalking less walking.") + option.notes,
+                )
+            }
+    }
     val recommendable = eligible.filter { !it.experimental && it.navigable }
     val best = recommendable.firstOrNull()?.id
     val fastest = recommendable.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
@@ -204,7 +224,7 @@ internal fun buildRouteOptions(
             if (option.id == cheapest) badges += RouteBadge.CHEAPEST
         }
         option.copy(badges = badges)
-    } + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { serviceKey(it) == serviceKey(candidate) } }.distinctBy { option -> serviceKey(option) }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
+    } + alternatives + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { serviceKey(it) == serviceKey(candidate) } }.distinctBy { option -> serviceKey(option) }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
 }
 
 fun distanceLabel(metres: Double): String =
