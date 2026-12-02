@@ -422,3 +422,196 @@ EDGE	fv_2249	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [un
 EDGE	fv_2252	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	fv_2252	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1724	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	fv_2114	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	747	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+# Historical alternatives; current service and loading areas unconfirmed.
+NODE	hist_725430_LTFRB_850	Regalado / Dahlia Intersection, Quezon City	14.6999	121.068
+NODE	hist_725430_LTFRB_837	Commonwealth Avenue, Quezon City	14.7065	121.07
+NODE	hist_725430_LTFRB_840	Commonwealth Avenue / Dona Carmen Intersection, Quezon City	14.7051	121.082
+NODE	hist_725430_LTFRB_990	Commonwealth Avenue, Quezon City	14.6982	121.087
+NODE	hist_725430_LTFRB_987	Commonwealth Avenue / Kalayaan A Intersection, Quezon City	14.6913	121.087
+NODE	hist_725430_LTFRB_991	Commonwealth Avenue / Llang-Llang, Quezon City	14.685	121.086
+NODE	hist_725430_LTFRB_994	Commonwealth Avenue / Capitol Homes Drive Intersection, Quezon City	14.6776	121.083
+NODE	hist_725430_LTFRB_997	Commonwealth Avenue, Quezon City	14.6714	121.079
+NODE	hist_725430_LTFRB_1000	General Hospital, Commonwealth Avenue, Quezon City	14.6671	121.073
+NODE	hist_725430_LTFRB_1003	St Peter Chapels, Commonwealth Avenue, Quezon City	14.6631	121.067
+NODE	hist_725430_LTFRB_1006	Commonwealth Avenue, Quezon City	14.6589	121.061
+NODE	hist_725430_LTFRB_1009	Commonwealth Avenue / University Avenue Intersection, Quezon City	14.6547	121.055
+NODE	hist_725430_LTFRB_1012	Agricultural Training Institute, Elliptical Rd, Quezon City	14.6543	121.049
+NODE	hist_725430_LTFRB_2247	National Kidney and Transplant Institute, East Ave, Quezon City, Manila	14.6467	121.048
+NODE	hist_725430_LTFRB_2250	East Ave, Quezon City, Manila	14.6399	121.047
+NODE	hist_725430_LTFRB_2116	Epifanio de los Santos Avenue / East Avenue Intersection, Quezon City, Manila	14.6329	121.045
+NODE	hist_725430_LTFRB_2113	Scout Ybardolaza / Scout Fernandez Intersection, Quezon City, Manila	14.6317	121.039
+NODE	hist_725430_LTFRB_2111	Judge Damien Jimenez / Kamuning Rd, Quezon City, Manila	14.6286	121.039
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_837	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	936	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_840	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	15	2504	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_990	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	22	3717	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_987	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	27	4637	1615	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_991	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	33	5511	1772	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	39	6608	1969	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	45	7589	2146	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	50	8554	2320	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	56	9503	2490	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	62	10460	2663	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	67	11418	2835	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	73	12334	3000	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	80	13534	3216	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	85	14468	3384	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	91	15455	3562	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	97	16456	3742	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_850	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	100	16870	3817	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_840	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	9	1568	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_990	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	16	2781	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_987	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	22	3701	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_991	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	27	4574	1603	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	33	5672	1801	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	39	6653	1978	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	45	7618	2151	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	51	8567	2322	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	56	9524	2494	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	62	10482	2667	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	67	11398	2832	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	74	12597	3048	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	80	13532	3216	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	86	14518	3393	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	92	15520	3574	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_837	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	94	15934	3648	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_990	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	7	1213	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_987	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	13	2133	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_991	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	3006	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	25	4104	1519	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	5085	1695	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	36	6050	1869	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	42	6998	2040	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	47	7956	2212	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	53	8914	2384	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	59	9829	2549	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	66	11029	2765	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	71	11964	2933	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	77	12950	3111	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	83	13952	3291	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_840	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	85	14366	3366	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_987	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	921	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_991	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	11	1794	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2891	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	23	3872	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	29	4837	1651	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	35	5786	1821	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6744	1994	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	46	7701	2166	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	52	8617	2331	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	59	9817	2547	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	64	10751	2715	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	70	11738	2893	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	76	12740	3073	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_990	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	78	13153	3148	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_991	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	873	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1971	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2951	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	24	3916	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	29	4865	1656	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	35	5823	1828	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6780	2000	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	46	7696	2165	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	53	8896	2381	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	59	9831	2550	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	64	10817	2727	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	70	11819	2907	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_987	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	73	12233	2982	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_994	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	7	1097	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	13	2078	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	3043	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	24	3992	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	4950	1671	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	35	5907	1843	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6823	2008	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	48	8023	2224	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	53	8957	2392	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	59	9944	2570	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	65	10946	2750	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_991	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	67	11359	2825	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_997	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	981	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1946	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2895	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	23	3852	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	29	4810	1646	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	35	5726	1811	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6926	2027	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	47	7860	2195	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	53	8847	2372	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	59	9848	2553	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_994	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	61	10262	2627	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_1000	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	965	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1914	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2871	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	23	3829	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	29	4745	1634	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	36	5945	1850	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6879	2018	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	47	7866	2196	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	53	8867	2376	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_997	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	55	9281	2451	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_1003	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	949	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1907	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2864	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	23	3780	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	4980	1676	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	35	5914	1845	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	41	6901	2022	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	47	7903	2202	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1000	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	50	8316	2277	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_1006	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	958	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1915	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	17	2831	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	24	4031	1506	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	4965	1674	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	36	5952	1851	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	42	6954	2032	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1003	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	44	7367	2106	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_1009	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	958	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1873	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	19	3073	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	24	4008	1501	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	4994	1679	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	36	5996	1859	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1006	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	38	6410	1934	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_1012	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	916	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	13	2116	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	3050	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	24	4037	1507	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	30	5038	1687	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1009	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	33	5452	1761	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1012	hist_725430_LTFRB_2247	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	7	1200	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1012	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	13	2134	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1012	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	19	3121	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1012	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	25	4123	1522	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_1012	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	27	4536	1597	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2247	hist_725430_LTFRB_2250	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	934	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2247	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1921	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2247	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	18	2923	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2247	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	20	3336	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2250	hist_725430_LTFRB_2116	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	986	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2250	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	12	1988	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2250	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	15	2402	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2116	hist_725430_LTFRB_2113	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	6	1002	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2116	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	9	1415	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_725430_LTFRB_2113	hist_725430_LTFRB_2111	JEEPNEY	Cubao–Arayat–Fairview toward Cubao [unverified]	3	414	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	hist_726345_LTFRB_1011	Elliptical Rd / Commonwealth Avenue Intersection, Quezon City	14.6527	121.052
+NODE	hist_726345_LTFRB_1014	Elliptical Rd / North Avenue Intersection, Quezon City	14.6514	121.047
+NODE	hist_726345_LTFRB_2249	East Ave, Quezon City, Manila	14.6422	121.047
+NODE	hist_726345_LTFRB_2252	East Ave, Quezon City, Manila	14.635	121.046
+NODE	hist_726345_LTFRB_2114	Scout Ybardolaza / Timog Ave Intersection, Quezon City, Manila	14.634	121.04
+NODE	hist_726345_LTFRB_2111	Judge Damien Jimenez / Kamuning Rd, Quezon City, Manila	14.6286	121.039
+EDGE	hist_726345_LTFRB_1011	hist_726345_LTFRB_1014	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	6	1002	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1011	hist_726345_LTFRB_2249	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	14	2270	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1011	hist_726345_LTFRB_2252	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	19	3255	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1011	hist_726345_LTFRB_2114	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	25	4232	1542	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1011	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	30	4979	1676	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1014	hist_726345_LTFRB_2249	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	8	1268	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1014	hist_726345_LTFRB_2252	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	14	2253	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1014	hist_726345_LTFRB_2114	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	19	3230	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_1014	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	24	3977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2249	hist_726345_LTFRB_2252	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	6	985	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2249	hist_726345_LTFRB_2114	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	12	1962	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2249	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	16	2709	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2252	hist_726345_LTFRB_2114	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	6	977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2252	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	11	1724	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	hist_726345_LTFRB_2114	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	5	747	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
