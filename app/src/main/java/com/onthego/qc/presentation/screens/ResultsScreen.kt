@@ -178,7 +178,7 @@ private fun ResultsList(vm: CommuteViewModel, search: SearchState, modifier: Mod
 /** Side-by-side view of every mode: time bar, fare, and why a mode is missing. */
 @Composable
 private fun ComparisonCard(search: SearchState, options: List<RouteOption>) {
-    val byMode = options.associateBy { it.mode }
+    val byMode = options.groupBy { it.mode }.mapValues { (_, ranked) -> ranked.first() }
     val longest = options.maxOfOrNull { it.minutes }?.coerceAtLeast(1) ?: 1
     OtgCard(Modifier.fillMaxWidth().animateContentSize()) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.lg)) {

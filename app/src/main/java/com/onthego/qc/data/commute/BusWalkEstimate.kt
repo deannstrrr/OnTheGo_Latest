@@ -11,27 +11,34 @@ data class BusWalkEstimate(val candidate: BusCandidate, val access: WalkResult, 
 class BusLookup(private val context: Context) {
     private var cached: Map<Pair<Int,Int>,BusPoint>? = null
     private var cachedAt = 0L
-    private val queryResults = mutableMapOf<String, BusPoint?>()
     @Synchronized fun points(): Map<Pair<Int,Int>,BusPoint> {
         val now = android.os.SystemClock.elapsedRealtime()
         cached?.let { if (now-cachedAt < 900000L) return it }
-    queryResults.clear()
-    require(Geocoder.isPresent()) { "Address lookup unavailable" }
-    val geo = Geocoder(context, Locale("en", "PH"))
-    val points = mutableMapOf<Pair<Int,Int>,BusPoint>()
-    for (r in directions()) for ((i,name) in r.stops.withIndex()) {
-        val lookupName = name
-        val point = queryResults.getOrPut(lookupName) {
-            @Suppress("DEPRECATION")
-            val address = try { geo.getFromLocationName("$lookupName, Quezon City, Philippines", 1)?.firstOrNull() } catch (e: Exception) { null }
-            address?.takeIf {
-                it.hasLatitude() && it.hasLongitude() && it.countryCode.equals("PH", true) &&
-                    it.latitude in 14.55..14.80 && it.longitude in 120.95..121.16
-            }?.let { BusPoint(it.latitude, it.longitude) }
+        require(Geocoder.isPresent()) { "Address lookup unavailable" }
+        val geocoder = Geocoder(context, Locale("en", "PH"))
+        val points = mutableMapOf<Pair<Int, Int>, BusPoint>()
+        val queryResults = mutableMapOf<String, BusPoint?>()
+        for (route in directions()) for ((index, name) in route.stops.withIndex()) {
+            if (name !in queryResults) {
+                @Suppress("DEPRECATION")
+                val address = try {
+                    geocoder.getFromLocationName("$name, Quezon City, Philippines", 1)?.firstOrNull()
+                } catch (e: java.io.IOException) {
+                    null
+                }
+                queryResults[name] = address?.takeIf {
+                    it.hasLatitude() && it.hasLongitude() && it.countryCode.equals("PH", true) &&
+                        it.latitude in 14.55..14.80 && it.longitude in 120.95..121.16
+                }?.let { BusPoint(it.latitude, it.longitude) }
+            }
+            queryResults[name]?.let { points[route.directionKey to index] = it }
         }
-        if (point != null) points[r.directionKey to i] = point
-    }
-        return points.toMap().also { if (it.isNotEmpty()) { cached = it; cachedAt = android.os.SystemClock.elapsedRealtime() } }
+        return points.toMap().also {
+            if (it.isNotEmpty()) {
+                cached = it
+                cachedAt = android.os.SystemClock.elapsedRealtime()
+            }
+        }
     }
     fun directions(): List<BusReference> {
         val today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Manila"))
@@ -46,10 +53,23 @@ class BusLookup(private val context: Context) {
 }
 fun buildBusWalkEstimate(discovery: BusDiscovery, start: GeoPoint, end: GeoPoint, walk: (GeoPoint, GeoPoint) -> WalkResult): BusWalkEstimate? {
     val points = discovery.points
-    val c = discovery.candidates.firstOrNull() ?: return null
-    val a = points.getValue(c.route.directionKey to c.from); val b = points.getValue(c.route.directionKey to c.to)
-    val access = walk(start, GeoPoint(a.lat,a.lon)); val exit = walk(GeoPoint(b.lat,b.lon),end)
-    return BusWalkEstimate(c,access,exit,busScenario(c,access.seconds,exit.seconds,access.metres+exit.metres))
+    val shortlist = discovery.candidates.sortedBy { candidate ->
+        (candidate.access + candidate.exit) / 1.3 + busScenario(candidate, 0.0, 0.0, 0.0).seconds
+    }.take(4)
+    for (candidate in shortlist) {
+        val board = points.getValue(candidate.route.directionKey to candidate.from)
+        val alight = points.getValue(candidate.route.directionKey to candidate.to)
+        try {
+            val access = walk(start, GeoPoint(board.lat, board.lon))
+            val exit = walk(GeoPoint(alight.lat, alight.lon), end)
+            return BusWalkEstimate(candidate, access, exit, busScenario(candidate, access.seconds, exit.seconds, access.metres + exit.metres))
+        } catch (problem: com.onthego.qc.data.remote.RoutingProblem.NoRoute) {
+            continue
+        } catch (problem: com.onthego.qc.data.remote.RoutingProblem.OutOfArea) {
+            continue
+        }
+    }
+    return null
 }
 
 internal fun buildBusTransferOptions(

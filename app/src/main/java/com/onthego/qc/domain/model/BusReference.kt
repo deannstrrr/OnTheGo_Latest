@@ -49,6 +49,7 @@ object BusReferences {
     private fun BusReference.publishedReverse() = copy(stops = stops.reversed(), inbound = true)
     // Each reverse below was checked against the separate inbound column in the procurement document.
     val directions = routes + listOf(
+        routes[0].publishedReverse().copy(source = "https://quezoncity.gov.ph/wp-content/uploads/2022/11/REVISED-TOR-ROUTE-01.pdf"),
         routes[1].publishedReverse(), routes[2].publishedReverse(),
         route4, route4.publishedReverse(), route5, route5.publishedReverse(),
         route6, route6.publishedReverse(), route7, route7.publishedReverse(), route8,

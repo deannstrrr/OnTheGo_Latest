@@ -25,7 +25,7 @@ Keep the OpenRouteService key in Supabase secrets, and keep the Supabase server 
 
 ## Routing coverage and limits
 
-- Q City Bus planning uses published stop orders for all eight numbered corridors. Routes 2–8 have direction-specific stop sequences. Route 1 currently has a single direction in the app. The app can propose a continuous ride or one short Q City Bus transfer. Route 4 uses the Gate 2 parking stop during the city's November 12–December 31, 2026 advisory.
+- Q City Bus planning uses published stop orders for all eight numbered corridors. All eight have direction-specific stop sequences. The app can propose a continuous ride or one short Q City Bus transfer. Route 4 uses the Gate 2 parking stop during the city's November 12–December 31, 2026 advisory.
 - MRT-3, LRT-1 and LRT-2 use the existing rail references. T210 and 303 remain experimental corridors with estimated fares, wait and approximate boarding zones. Their current operations are unconfirmed. The [data review](data-research/VERSION_1_COVERAGE.md) explains what remains in the historical inventory.
 - Walking geometry comes from the existing Supabase routing proxy. Navigation can replace the active walking path after repeated accurate off-path GPS fixes. Transit steps use planned stops and manual confirmation. Experimental vehicle scenarios provide manual guidance.
 - Stop coordinates returned by Android Geocoder are approximate. A 100 m zone is a planning aid. Use the designated loading area and verify the vehicle direction before boarding.

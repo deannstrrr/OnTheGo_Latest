@@ -8,7 +8,7 @@ The [official QC program guide](https://quezoncity.gov.ph/qcitizen-guides/quezon
 
 | Corridor | Direction and stop evidence |
 | --- | --- |
-| 1 · QC Hall–Cubao | Existing published trip sequence retained. [Trip tickets](https://quezoncity.gov.ph/wp-content/uploads/2024/10/04.-CAO-24-PS2-1532-LAYOUT.pdf) |
+| 1 · QC Hall–Cubao | Both directions listed separately. [Terms of reference](https://quezoncity.gov.ph/wp-content/uploads/2022/11/REVISED-TOR-ROUTE-01.pdf), [Trip tickets](https://quezoncity.gov.ph/wp-content/uploads/2024/10/04.-CAO-24-PS2-1532-LAYOUT.pdf) |
 | 2 · QC Hall–Litex | Both directions listed separately. [Terms of reference](https://quezoncity.gov.ph/wp-content/uploads/2025/11/2.-CAO-26-SERVICES-0096-TOR-1.pdf) |
 | 3 · Welcome Rotonda–Aurora Katipunan | Both directions listed separately. [Terms of reference](https://quezoncity.gov.ph/wp-content/uploads/2025/11/2.-CAO-26-SERVICES-0096-TOR-2.pdf) |
 | 4 · QC Hall–General Luis | Both directions and dated Gate 2 change. [Terms of reference](https://quezoncity.gov.ph/wp-content/uploads/2025/11/2.-CAO-26-SERVICES-0096-TOR-3.pdf), [temporary stop advisory](https://quezoncity.gov.ph/q-city-bus-service-advisory-november-12-2026-to-december-31-2026/) |

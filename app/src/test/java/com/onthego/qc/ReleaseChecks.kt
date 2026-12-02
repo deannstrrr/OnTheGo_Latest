@@ -51,7 +51,7 @@ class ReleaseChecks {
         check(road.nodes.all { it.lat in 14.55..14.80 && it.lon in 120.95..121.16 })
         check(RoutingNetwork.parse(assets.resolve("rail_reference.tsv").readText()).nodes.isNotEmpty())
         val directions = BusReferences.directions
-        check(directions.map { it.directionKey }.distinct().size == directions.size)
+        check(directions.map { it.directionKey }.toSet() == ((-8..-1) + (1..8)).toSet())
         check(directions.map { it.number }.toSet() == (1..8).toSet())
         check(directions.all { it.stops.size == it.stops.distinct().size && it.source.startsWith("https://") })
     }
