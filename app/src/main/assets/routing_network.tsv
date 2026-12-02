@@ -250,3 +250,175 @@ EDGE	t223_2253	t223_2256	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza to
 EDGE	t223_2254	t223_2255	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward V. Luna	2	176	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	t223_2254	t223_2256	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward V. Luna	4	569	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	t223_2255	t223_2256	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward V. Luna	3	393	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+# Unverified historical Fairview–Cubao corridor, trip 724737; experimental only.
+NODE	fv_851	Fairlane / Dahlia Intersection, Quezon City	14.6999	121.067
+NODE	fv_848	Regalado / Pontiac Intersection, Quezon City	14.7044	121.069
+NODE	fv_839	Commonwealth Avenue / Winston Intersection, Quezon City	14.7052	121.078
+NODE	fv_842	Commonwealth Avenue / IBP Road Intersection, Quezon City	14.6997	121.087
+NODE	fv_988	Commonwealth Avenue, Quezon City	14.6939	121.087
+NODE	fv_985	Batasan Road / Commonwealth Avenue Intersection, Quezon City	14.6868	121.087
+NODE	fv_993	Our Lady of Mercy School, 14.680409, 121.084434	14.6804	121.084
+NODE	fv_996	Commonwealth Avenue, Quezon City	14.6731	121.08
+NODE	fv_999	Commonwealth Avenue, Quezon City	14.6684	121.075
+NODE	fv_1002	Commonwealth Avenue, Quezon City	14.6647	121.07
+NODE	fv_1005	Social Science Institute, Commonwealth Avenue, Quezon City	14.6605	121.063
+NODE	fv_1008	University of The Phillippines - Ayala Land Technohub, Commonwealth Avenue, Quezon City	14.6563	121.057
+NODE	fv_1011	Elliptical Rd / Commonwealth Avenue Intersection, Quezon City	14.6527	121.052
+NODE	fv_1014	Elliptical Rd / North Avenue Intersection, Quezon City	14.6514	121.047
+NODE	fv_2249	East Ave, Quezon City, Manila	14.6422	121.047
+NODE	fv_2252	East Ave, Quezon City, Manila	14.635	121.046
+NODE	fv_2114	Scout Ybardolaza / Timog Ave Intersection, Quezon City, Manila	14.634	121.04
+NODE	fv_2111	Judge Damien Jimenez / Kamuning Rd, Quezon City, Manila	14.6286	121.039
+EDGE	fv_851	fv_848	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	757	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_839	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	13	2117	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_842	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	21	3646	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_988	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	26	4420	1576	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_985	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	32	5367	1746	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	38	6342	1922	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	44	7457	2122	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	50	8372	2287	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	55	9190	2434	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	61	10254	2626	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	66	11212	2798	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	71	12020	2944	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	77	13022	3124	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	85	14290	3352	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	90	15275	3530	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	96	16253	3705	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_851	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	100	16999	3840	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_839	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	8	1360	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_842	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2889	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_988	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	22	3663	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_985	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	27	4610	1610	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	33	5585	1785	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	39	6700	1986	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	45	7615	2151	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	50	8433	2298	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	56	9498	2490	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	62	10455	2662	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	67	11264	2807	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	73	12266	2988	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	80	13534	3216	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	86	14518	3393	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	91	15496	3569	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_848	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	96	16242	3704	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_842	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	9	1529	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_988	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	14	2303	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_985	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	19	3250	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	25	4225	1541	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	32	5340	1741	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	37	6255	1906	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	42	7073	2053	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	48	8138	2245	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	54	9095	2417	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	59	9904	2563	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	65	10906	2743	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	72	12174	2971	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	78	13158	3149	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	84	14136	3324	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_839	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	88	14882	3459	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_988	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	774	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_985	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1721	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2696	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	23	3811	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	29	4726	1631	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	34	5544	1778	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	40	6609	1970	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	46	7566	2142	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	50	8375	2287	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	56	9377	2468	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	64	10645	2696	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	69	11629	2873	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	75	12607	3049	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_842	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	80	13353	3184	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_985	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	947	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	12	1922	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	18	3037	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	24	3952	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	29	4770	1639	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	35	5835	1830	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	41	6792	2003	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	46	7601	2148	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	52	8603	2328	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	59	9871	2557	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	65	10855	2734	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	70	11833	2910	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_988	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	75	12579	3044	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_993	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	975	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	13	2090	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	18	3005	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	23	3822	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	29	4887	1660	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	35	5845	1832	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	40	6653	1978	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	46	7655	2158	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	53	8923	2386	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	59	9908	2563	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	65	10885	2739	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_985	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	69	11632	2874	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_996	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	7	1115	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	12	2030	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2848	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	24	3913	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	29	4870	1657	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	34	5679	1802	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	40	6681	1983	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	47	7948	2211	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	53	8933	2388	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	59	9911	2564	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_993	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	63	10657	2698	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_999	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	915	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1732	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2797	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	23	3755	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	28	4563	1601	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	34	5565	1782	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	41	6833	2010	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	47	7818	2187	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	53	8795	2363	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_996	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	57	9542	2498	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_1002	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	818	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	12	1883	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2840	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	22	3649	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	28	4651	1617	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	35	5918	1845	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	41	6903	2023	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	47	7881	2199	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_999	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	51	8627	2333	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_1005	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	7	1065	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	12	2023	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2831	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	23	3833	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	31	5101	1698	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	36	6086	1875	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	42	7063	2051	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1002	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	46	7810	2186	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_1008	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	958	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1766	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	17	2768	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	24	4036	1506	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	30	5021	1684	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	36	5998	1860	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1005	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	40	6745	1994	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_1011	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	808	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1810	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	19	3078	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	24	4063	1511	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	30	5040	1687	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1008	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	35	5787	1822	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1011	fv_1014	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	1002	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1011	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	14	2270	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1011	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	19	3255	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1011	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	25	4232	1542	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1011	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	30	4979	1676	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1014	fv_2249	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	8	1268	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1014	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	14	2253	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1014	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	19	3230	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_1014	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	24	3977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2249	fv_2252	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	985	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2249	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	12	1962	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2249	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	16	2709	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2252	fv_2114	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	6	977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2252	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	11	1724	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	fv_2114	fv_2111	JEEPNEY	Fairview (Dahlia)–Cubao (Arayat) toward Cubao [unverified]	5	747	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
