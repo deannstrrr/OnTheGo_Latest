@@ -3,6 +3,9 @@ on:
   push:
     branches: [phase9-routing]
   workflow_dispatch:
+concurrency:
+  group: android-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -15,4 +18,16 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - run: bash gradlew :app:assembleDebug :app:testDebugUnitTest --stacktrace
+      - name: Validate Android build
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if bash gradlew :app:assembleDebug :app:testDebugUnitTest --stacktrace 2>&1 | tee validation.log; then
+              exit 0
+            fi
+            if ! grep -qE '429|Too Many Requests' validation.log || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 60))"
+          done
