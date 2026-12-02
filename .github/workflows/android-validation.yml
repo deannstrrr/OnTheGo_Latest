@@ -16,3 +16,9 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - run: bash gradlew :app:assembleDebug :app:testDebugUnitTest --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OnTheGo-debug-${{ github.sha }}
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
