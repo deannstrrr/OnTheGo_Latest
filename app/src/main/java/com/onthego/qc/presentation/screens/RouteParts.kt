@@ -145,5 +145,6 @@ fun RouteOption.mapPins(campusName: String): List<MapPin> = buildList {
 private fun colorFor(mode: com.onthego.qc.data.commute.TravelMode) = when (mode) {
     com.onthego.qc.data.commute.TravelMode.WALK -> com.onthego.qc.core.theme.ModeColors.Walk
     com.onthego.qc.data.commute.TravelMode.RAIL -> com.onthego.qc.core.theme.ModeColors.Rail
+    com.onthego.qc.data.commute.TravelMode.JEEPNEY, com.onthego.qc.data.commute.TravelMode.MODERN_PUV, com.onthego.qc.data.commute.TravelMode.UV_EXPRESS,
     com.onthego.qc.data.commute.TravelMode.BUS -> com.onthego.qc.core.theme.ModeColors.Bus
 }
