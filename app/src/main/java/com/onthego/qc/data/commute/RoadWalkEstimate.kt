@@ -140,5 +140,54 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
             RouteOption("transfer_${a.service}_${a.from}_${a.to}_${b.service}_${b.from}_${b.to}", am, "${serviceLabel(a.service)} + ${serviceLabel(b.service)}", kotlin.math.ceil((access.seconds + (transfer?.seconds ?: 0.0) + exit.seconds + (a.minutes+b.minutes)*60 + 600)/60).toInt(), requireNotNull(a.fareCentavos)+requireNotNull(b.fareCentavos), access.metres+(transfer?.metres ?: 0.0)+exit.metres, legs, listOf("Experimental transfer; current operation unconfirmed. Confirm designated loading areas and direction within approximate 100 m zones. Fares, waits and vehicle paths are estimated."), false, setOf(RouteBadge.EXPERIMENTAL))
         } catch (e: RoutingProblem.NoRoute) { null } catch (e: RoutingProblem.OutOfArea) { null }
     }
-    return direct + combined
+    // Bounded three-vehicle search: retain a small diverse frontier per boarding
+    // location and only request real walking paths for the final shortlist.
+    val byBoard = edges.groupBy { it.from }
+    val nearbyBoards = mutableMapOf<String, List<String>>()
+    fun boardsNear(id: String): List<String> = nearbyBoards.getOrPut(id) {
+        byBoard.keys.filter { point(id)!!.distanceToAsDouble(point(it)!!) <= 350 }
+    }
+    fun serviceKey(e: com.onthego.qc.domain.model.Leg) = e.service.substringBefore(" toward ")
+    data class Chain(val rides: List<com.onthego.qc.domain.model.Leg>, val score: Double)
+    val firstRides = edges.filter { point(it.from)!!.distanceToAsDouble(origin) <= accessRadius }
+        .map { Chain(listOf(it), point(it.from)!!.distanceToAsDouble(origin) + (it.minutes + 5)*75) }
+        .groupBy { it.rides.last().to }.values.flatMap { group -> group.sortedBy { it.score }.distinctBy { serviceKey(it.rides.first()) }.take(3) }
+    fun extend(chain: Chain, final: Boolean): List<Chain> {
+        val last = chain.rides.last()
+        return boardsNear(last.to).flatMap { board ->
+            byBoard.getValue(board).mapNotNull { e ->
+                if (chain.rides.any { serviceKey(it) == serviceKey(e) || it.from == e.to || it.to == e.to }) return@mapNotNull null
+                val exit = point(e.to)!!.distanceToAsDouble(end)
+                if (final && exit > exitRadius) return@mapNotNull null
+                val gap = point(last.to)!!.distanceToAsDouble(point(board)!!)
+                Chain(chain.rides + e, chain.score + gap + (e.minutes + 8)*75 + if (final) exit else 0.0)
+            }
+        }
+    }
+    val middle = firstRides.flatMap { extend(it, false) }
+        .groupBy { it.rides.last().to }.values.flatMap { group -> group.sortedBy { it.score }.distinctBy { it.rides.map { e -> serviceKey(e) } }.take(3) }
+    val three = middle.flatMap { extend(it, true) }.sortedBy { it.score }
+        .distinctBy { it.rides.map { e -> serviceKey(e) } }.take(2).mapNotNull { chain ->
+        try {
+            val rides = chain.rides
+            val access = cachedWalk(origin, point(rides.first().from)!!)
+            val exit = cachedWalk(point(rides.last().to)!!, end)
+            val legs = mutableListOf(RouteLeg(TravelMode.WALK, "Walk toward ${nodes.getValue(rides.first().from).label}", distanceLabel(access.metres), access.points, access.metres, access.seconds))
+            for ((i, e) in rides.withIndex()) {
+                if (i > 0) {
+                    val a = point(rides[i-1].to)!!
+                    val b = point(e.from)!!
+                    if (a.distanceToAsDouble(b) > 10) {
+                        val w = cachedWalk(a,b)
+                        if (w.metres > 600) return@mapNotNull null
+                        legs.add(RouteLeg(TravelMode.WALK, "Transfer toward ${nodes.getValue(e.from).label}", distanceLabel(w.metres), w.points, w.metres, w.seconds))
+                    }
+                }
+                legs.add(RouteLeg(TravelMode.valueOf(e.mode), "Look for ${serviceLabel(e.service)} near ${nodes.getValue(e.from).label}; alight near ${nodes.getValue(e.to).label}", "Estimated 5 min wait", corridorPoints(e.from,e.to), e.metres.toDouble(), e.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
+            }
+            legs.add(RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds))
+            RouteOption("three_" + rides.joinToString("_") { it.from + "_" + it.to + "_" + it.service }, TravelMode.valueOf(rides.first().mode), rides.joinToString(" + ") { serviceLabel(it.service) }, kotlin.math.ceil(legs.sumOf { it.seconds }/60).toInt(), rides.sumOf { requireNotNull(it.fareCentavos) }, legs.filter { it.mode == TravelMode.WALK }.sumOf { it.metres }, legs, listOf("Experimental two-transfer journey. Confirm current services and designated loading areas; fares, waits and paths are estimated."), false, setOf(RouteBadge.EXPERIMENTAL))
+        } catch (e: RoutingProblem.NoRoute) { null } catch (e: RoutingProblem.OutOfArea) { null }
+    }
+    return direct + combined + three
 }
