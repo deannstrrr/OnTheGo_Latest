@@ -44,10 +44,14 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
                 if (access > accessRadius || exit > exitRadius || edge.metres <= 0) null
                 else Triple(edge, start, finish) to (access + exit)
             }
-        val candidatesByTime = candidates.sortedBy { it.second + it.first.first.minutes * 75 }.take(3)
-        val candidatesByWalking = candidates.sortedBy { it.second }.take(3)
+        // Let distinct services compete, rather than letting one corridor monopolize the shortlist.
+        val groups = candidates.groupBy { it.first.first.service }.values
+        val serviceWinners = groups.map { group -> group.minBy { it.second + it.first.first.minutes * 75 } }
+            .sortedBy { it.second + it.first.first.minutes * 75 }.take(4)
+        val candidatesByTime = candidates.sortedBy { it.second + it.first.first.minutes * 75 }.take(2)
+        val candidatesByWalking = candidates.sortedBy { it.second }.take(2)
         val candidatesByRide = candidates.sortedByDescending { it.first.first.metres }.take(2)
-        val shortlist = (candidatesByTime + candidatesByWalking + candidatesByRide).distinctBy { it.first.first }
+        val shortlist = (serviceWinners + candidatesByWalking + candidatesByTime + candidatesByRide).distinctBy { it.first.first }.take(8)
         val options = shortlist.mapNotNull { candidate ->
         try {
         val (edge, start, finish) = candidate.first
