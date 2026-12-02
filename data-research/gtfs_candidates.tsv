@@ -1,0 +1,9 @@
+route_id	mode	service	evidence_origin	approval
+LTFRB_PUJ1514	JEEPNEY	Pantranco - Project 2 & 3 via Timog Kamuning	Sakay historical LTFRB GTFS	HOLD
+LTFRB_PUJ1515	JEEPNEY	Pantranco - Project 2 & 3 via Timog Kamuning	Sakay historical LTFRB GTFS	HOLD
+LTFRB_PUJ1853	JEEPNEY	Project 2 & 3 - Welcome Rotonda via E Rodriguez	Sakay historical LTFRB GTFS	HOLD
+LTFRB_PUJ1854	JEEPNEY	Project 2 & 3 - Welcome Rotonda via E Rodriguez	Sakay historical LTFRB GTFS	HOLD
+LTFRB_PUJ1334	JEEPNEY	Espana Rotonda - Project 2 & 3 via Timog	Sakay historical LTFRB GTFS	HOLD
+LTFRB_PUJ1335	JEEPNEY	Espana Rotonda - Project 2 & 3 via Timog	Sakay historical LTFRB GTFS	HOLD
+295	MODERN_PUV	Pantranco - Project 2 & 3	Busmaps metro-manila GTFS; classification pending	HOLD
+303	MODERN_PUV	Cubao Diamond - Roces Super Palengke	Busmaps metro-manila GTFS; classification pending	HOLD
