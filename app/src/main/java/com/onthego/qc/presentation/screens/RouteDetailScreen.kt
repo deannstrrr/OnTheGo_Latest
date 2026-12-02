@@ -98,6 +98,8 @@ fun RouteDetailContent(
     var narrator by remember { mutableStateOf<TextToSpeech?>(null) }
     var replay by remember(option.id) { mutableStateOf(0) }
     var completed by remember(option.id) { mutableStateOf(false) }
+    var proximityMessage by remember(option.id, manualStep) { mutableStateOf("") }
+    var nearSamples by remember(option.id, manualStep) { mutableStateOf(0) }
     DisposableEffect(context) {
         val engine = TextToSpeech(context.applicationContext) { status ->
             voiceReady = status == TextToSpeech.SUCCESS
@@ -105,12 +107,13 @@ fun RouteDetailContent(
         narrator = engine
         onDispose { engine.stop(); engine.shutdown(); narrator = null; voiceReady = false }
     }
-    LaunchedEffect(option.id, guiding, voiceEnabled, voiceReady, manualStep, replay, completed) {
+    LaunchedEffect(option.id, guiding, voiceEnabled, voiceReady, manualStep, replay, completed, proximityMessage) {
         val engine = narrator
         if (!guiding || !voiceEnabled) engine?.stop()
         else if (voiceReady && engine != null) {
             val step = option.legs.getOrNull(manualStep)
             val message = if (completed) "Journey guide complete. Confirm you have arrived at $campusName."
+                else if (proximityMessage.isNotEmpty()) proximityMessage
                 else if (step != null) "Step ${manualStep + 1} of ${option.legs.size}. ${step.title}. ${step.detail}."
                 else ""
             if (message.isNotBlank()) engine.speak(message, TextToSpeech.QUEUE_FLUSH, null, "guide-${manualStep}-${replay}")
@@ -120,7 +123,34 @@ fun RouteDetailContent(
         if (tracking) {
             while (true) {
                 guideFix = readCurrentLocation(context) as? LocationFix.Found
-                delay(10000)
+                delay(5000)
+            }
+        }
+    }
+    LaunchedEffect(option.id, guiding, tracking, manualStep, completed) {
+        if (!guiding || !tracking || completed) return@LaunchedEffect
+        nearSamples = 0
+        while (true) {
+            delay(5000)
+            val fix = guideFix
+            val step = option.legs.getOrNull(manualStep) ?: break
+            val target = step.points.lastOrNull() ?: break
+            if (fix == null || fix.accuracyMetres > 35) {
+                nearSamples = 0
+                continue
+            }
+            val distance = fix.point.distanceToAsDouble(target)
+            if (step.mode != TravelMode.WALK) {
+                if (distance <= 200 && proximityMessage.isEmpty()) {
+                    proximityMessage = "Approaching your estimated alighting area. Check your surroundings and prepare to get off safely. Confirm before advancing."
+                }
+                continue
+            }
+            nearSamples = if (distance <= 40) nearSamples + 1 else 0
+            if (nearSamples >= 2 && proximityMessage.isEmpty()) {
+                proximityMessage = if (manualStep == option.legs.lastIndex)
+                    "You are near your destination. Confirm arrival and tap Finish."
+                else "You are near the next boarding area. Confirm the correct vehicle and tap Next step when ready."
             }
         }
     }
@@ -177,6 +207,7 @@ fun RouteDetailContent(
                             }
                             if (!voiceReady) Text("Voice engine unavailable or loading. Written guidance remains available.")
                             if (completed) Text("Journey guide complete.")
+                            if (proximityMessage.isNotEmpty()) Text(proximityMessage, style = MaterialTheme.typography.bodyMedium)
                         }
                         androidx.compose.material3.OutlinedButton(onClick = { tracking = !tracking; if (!tracking) guideFix = null }) { Text(if (tracking) "Stop GPS updates" else "Show my GPS location") }
                         if (tracking) {
@@ -241,7 +272,7 @@ fun RouteDetailContent(
                 }
                 PrimaryButton(
                     text = if (guiding) "Stop voice guide" else "Start voice guide",
-                    onClick = { if (guiding) { guiding = false; tracking = false } else { manualStep = 0; completed = false; guiding = true; tracking = true } },
+                    onClick = { if (guiding) { guiding = false; tracking = false; proximityMessage = ""; guideFix = null } else { manualStep = 0; proximityMessage = ""; completed = false; guiding = true; tracking = true } },
                     enabled = option.legs.isNotEmpty(),
                     icon = Icons.Default.Navigation,
                     modifier = Modifier.weight(1f),
