@@ -48,3 +48,59 @@ EDGE	t210_2122	t210_2118	JEEPNEY	T210 toward Pantranco	8	1222	1500	true	true	htt
 EDGE	t210_2122	t210_2119	JEEPNEY	T210 toward Pantranco	6	947	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
 EDGE	t210_2122	t210_2120	JEEPNEY	T210 toward Pantranco	4	545	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
 EDGE	t210_2122	t210_2121	JEEPNEY	T210 toward Pantranco	2	275	1500	true	true	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw54-pantranco~proj2~3viatimogkamuning
+# 303 eastbound experimental corridor; see data-research/M303_REVIEW.md
+NODE	m303_2103	Roces / South AA	14.6312	121.022
+NODE	m303_2102	Roces / Scout Reyes	14.6305	121.026
+NODE	m303_2101	Roces / Marathon	14.6295	121.03
+NODE	m303_4500	Kamuning / L. Siangio	14.6274	121.034
+NODE	m303_4499	L. Siangio / K-3rd	14.6262	121.035
+NODE	m303_4497	Teodoro Gener / K-1st	14.6274	121.037
+NODE	m303_4439	Ermin Garcia / Judge Jimenez	14.6255	121.04
+NODE	m303_4440	Ermin Garcia / Sgt. Catolos	14.6261	121.041
+NODE	m303_4436	Maryland / New York	14.6245	121.047
+NODE	m303_4435	Monte de Piedad / Sgt. Catolos	14.6229	121.049
+EDGE	m303_2103	m303_2102	MODERN_PUV	303 toward Cubao (Diamond)	3	525	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_2101	MODERN_PUV	303 toward Cubao (Diamond)	6	1059	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4500	MODERN_PUV	303 toward Cubao (Diamond)	10	1646	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4499	MODERN_PUV	303 toward Cubao (Diamond)	11	1852	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4497	MODERN_PUV	303 toward Cubao (Diamond)	13	2156	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	15	2619	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	16	2771	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	21	3574	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2103	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	23	3909	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_2101	MODERN_PUV	303 toward Cubao (Diamond)	3	534	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4500	MODERN_PUV	303 toward Cubao (Diamond)	7	1122	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4499	MODERN_PUV	303 toward Cubao (Diamond)	8	1327	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4497	MODERN_PUV	303 toward Cubao (Diamond)	10	1631	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	12	2094	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	14	2246	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	18	3050	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2102	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	20	3385	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4500	MODERN_PUV	303 toward Cubao (Diamond)	4	588	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4499	MODERN_PUV	303 toward Cubao (Diamond)	5	794	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4497	MODERN_PUV	303 toward Cubao (Diamond)	7	1098	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	10	1561	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	11	1713	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	15	2516	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_2101	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	17	2851	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4499	MODERN_PUV	303 toward Cubao (Diamond)	2	206	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4497	MODERN_PUV	303 toward Cubao (Diamond)	4	510	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	6	973	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	7	1125	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	12	1929	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4500	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	14	2264	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4499	m303_4497	MODERN_PUV	303 toward Cubao (Diamond)	2	304	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4499	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	5	767	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4499	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	6	919	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4499	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	10	1723	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4499	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	12	2058	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4497	m303_4439	MODERN_PUV	303 toward Cubao (Diamond)	3	463	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4497	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	4	615	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4497	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	8	1419	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4497	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	10	1754	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4439	m303_4440	MODERN_PUV	303 toward Cubao (Diamond)	2	152	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4439	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	6	956	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4439	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	8	1291	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4440	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	5	804	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4440	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	7	1139	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+EDGE	m303_4436	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	2	336	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
