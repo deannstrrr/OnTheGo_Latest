@@ -104,3 +104,82 @@ EDGE	m303_4439	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	8	1291	1800	true	
 EDGE	m303_4440	m303_4436	MODERN_PUV	303 toward Cubao (Diamond)	5	804	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
 EDGE	m303_4440	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	7	1139	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
 EDGE	m303_4436	m303_4435	MODERN_PUV	303 toward Cubao (Diamond)	2	336	1800	true	true	https://cualbondi.com/ph/r/w11533207/modern-puj-route-303-roces-super-palengke-cubao-diamond/?lang=en
+# T223 historical ordered central QC segment corroborated by OSM relation; approximate stops, estimated fare/time, current operation unconfirmed.
+NODE	t223_2256	V. Luna Hospital, V. Luna Ave	14.6366	121.053
+NODE	t223_2255	V. Luna Ave	14.6371	121.05
+NODE	t223_2254	Mapang-akit St	14.638	121.049
+NODE	t223_2253	Matapang / Mapang-akit St Intersection	14.6402	121.05
+NODE	t223_2250	East Ave	14.6399	121.047
+NODE	t223_2251	East Ave / NIA Road Intersection	14.6374	121.046
+NODE	t223_2252	East Ave	14.635	121.046
+NODE	t223_2116	Epifanio de los Santos Avenue / East Avenue Intersection	14.6329	121.045
+NODE	t223_2115	Timog Ave	14.6332	121.042
+NODE	t223_2114	Scout Ybardolaza / Timog Ave Intersection	14.634	121.04
+NODE	t223_2113	Scout Ybardolaza / Scout Fernandez Intersection	14.6317	121.039
+NODE	t223_2111	Judge Damien Jimenez / Kamuning Rd	14.6286	121.039
+EDGE	t223_2256	t223_2255	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	3	393	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2254	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	569	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2253	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	890	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2250	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	8	1280	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2251	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	10	1637	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	12	1957	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	14	2266	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	16	2655	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	18	2935	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	20	3268	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2256	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	22	3681	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2254	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	176	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2253	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	497	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2250	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	886	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2251	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	8	1244	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	10	1564	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	12	1873	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	14	2262	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	16	2542	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	18	2875	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2255	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	20	3288	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2253	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	321	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2250	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	5	710	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2251	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	7	1068	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	9	1388	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	10	1697	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	13	2086	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	14	2365	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	16	2698	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2254	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	19	3112	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2250	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	3	389	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2251	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	5	747	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	7	1067	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	9	1376	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	11	1765	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	13	2045	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	14	2378	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2253	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	17	2791	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2251	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	3	358	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	678	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	986	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	9	1376	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	10	1655	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	12	1988	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2250	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	15	2402	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2252	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	320	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	629	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	1018	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	8	1298	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	10	1631	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2251	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	13	2044	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2252	t223_2116	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	309	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2252	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	5	698	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2252	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	977	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2252	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	8	1310	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2252	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	11	1724	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2116	t223_2115	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	3	389	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2116	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	669	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2116	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	6	1002	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2116	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	9	1415	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2115	t223_2114	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	279	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2115	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	4	612	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2115	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	7	1026	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2114	t223_2113	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	2	333	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2114	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	5	747	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
+EDGE	t223_2113	t223_2111	JEEPNEY	T223 Cubao (Arayat)–V. Luna via Ybardolaza toward Cubao (Arayat)	3	414	1500	true	true	https://cualbondi.com/ph/r/w11610824/jeepney-t223-v-luna-cubaoarayat-via-ybardaloza/?lang=en
