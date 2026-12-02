@@ -1,0 +1,6 @@
+mode	service	published corridor or stop evidence	source	status
+JEEPNEY	Project 2 & 3 - Recto via Kamuning and E. Rodriguez	Kamias / Anonas; Kamias / Kalayaan; Kamuning / Scout Rallos; Kamuning / Judge Jimenez	https://www.transit.land/explore/operators/o-wdw-ltfrb/routes/r-wdw51-proj2~3~rectoviakamuningerodriguez	Stop sequence published; field check pending
+JEEPNEY	T210 Project 2 & 3 - Pantranco via Kamuning	Kamuning and Timog corridor	https://cualbondi.com/ph/a/r106569/quezon-city/?lang=en	Route listed; field check pending
+MODERN_PUV	303 Cubao - Roces Super Palengke	Aurora Boulevard; E. Rodriguez; Judge Jimenez; Kamuning; Tomas Morato; Roces	https://wiki.openstreetmap.org/wiki/Metro_Manila/Jeepney_and_UV_Express_routes	Corridor only; boarding points pending
+MODERN_PUV	204 QMC Loop	Kamias Road and Quezon Memorial Circle vicinity	https://cualbondi.com/ph/como-llegar/our-humble-beginnings/?lang=en	Stop evidence; direction and boarding check pending
+UV_EXPRESS	M01 Buendia - SM Fairview via Quezon Avenue	Quezon City Hall; QMC interchange; Commonwealth corridor	https://busmaps.com/en/philippines/public_transit-line-M01-91656776-19281546?cityId=1697491	Published stops; permitted intermediate boarding and alighting pending
