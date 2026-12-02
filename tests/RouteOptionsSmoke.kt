@@ -46,10 +46,15 @@ fun main() {
     val candidate = BusCandidate(route, 0, 2, 300.0, 400.0)
     val busEstimate = busScenario(candidate, 240.0, 300.0, 700.0)
     val bus = BusWalkEstimate(candidate, walk(300.0, 240.0), walk(400.0, 300.0), busEstimate)
-    options = buildRouteOptions("CIIT Glitch Tower", null, emptyList(), bus, Ranking.FASTEST, Double.POSITIVE_INFINITY)
+    options = buildRouteOptions("CIIT Glitch Tower", null, emptyList(), bus, Ranking.FASTEST, Double.POSITIVE_INFINITY, roadDelayPercent = 0)
     check(options.single().id == "BUS" && options.single().experimental && !options.single().navigable, "bus flags")
     check(options.single().minutes == kotlin.math.ceil(busEstimate.seconds / 60).toInt(), "bus minutes")
 
+    check(RouteBadge.BEST !in options.single().badges, "experimental bus never best")
+    val delayed = buildRouteOptions("CIIT Glitch Tower", null, emptyList(), bus, Ranking.FASTEST, Double.POSITIVE_INFINITY, roadDelayPercent = 35).single()
+    check(delayed.minutes >= options.single().minutes, "congestion increases ETA")
+    check(delayed.legs.first().seconds == options.single().legs.first().seconds, "walking unchanged")
+    check(delayed.legs[1].seconds > options.single().legs[1].seconds, "road leg delayed")
     // Nothing returned: no options.
     check(buildRouteOptions("x", null, emptyList(), null, Ranking.FASTEST, 1000.0).isEmpty(), "empty")
 
@@ -62,8 +67,8 @@ fun main() {
 
     // Blocking problems only when every mode failed for the same systemic reason.
     val offline = ModeResult.Unavailable("x", RoutingProblem.Offline)
-    check(SearchState(Campus.INTERWEAVE, offline, offline, offline).blockingProblem == RoutingProblem.Offline, "offline blocks")
-    check(SearchState(Campus.INTERWEAVE, ModeResult.Ready(longWalk), offline, offline).blockingProblem == null, "partial success does not block")
+    check(SearchState(Campus.INTERWEAVE, offline, offline, offline, offline).blockingProblem == RoutingProblem.Offline, "offline blocks")
+    check(SearchState(Campus.INTERWEAVE, ModeResult.Ready(longWalk), offline, offline, offline).blockingProblem == null, "partial success does not block")
     check(SearchState(Campus.INTERWEAVE).blockingProblem == null && SearchState(Campus.INTERWEAVE).running, "loading state")
     check(RoutingProblem.RateLimited(42).userMessage().contains("a minute"), "rate limit message")
     check(RoutingProblem.ServiceBusy(7200).userMessage().contains("2 hours"), "busy message")
