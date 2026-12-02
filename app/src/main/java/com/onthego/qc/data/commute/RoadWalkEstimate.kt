@@ -87,8 +87,16 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
     fun point(id: String): GeoPoint? = nodes[id]?.let { GeoPoint(it.lat, it.lon) }
     data class Transfer(val first: com.onthego.qc.domain.model.Leg, val second: com.onthego.qc.domain.model.Leg, val score: Double)
     val arrivals = edges.filter { point(it.to)?.distanceToAsDouble(end)?.let { d -> d <= exitRadius } == true }
+    // Group by boarding node so proximity is evaluated once per distinct transfer location.
+    val arrivalsByBoard = arrivals.groupBy { it.from }
+    val nearbyArrivals = mutableMapOf<String, List<com.onthego.qc.domain.model.Leg>>()
     val transfers = edges.filter { point(it.from)?.distanceToAsDouble(origin)?.let { d -> d <= accessRadius } == true }.flatMap { a ->
-        arrivals.mapNotNull { b ->
+        val nearby = nearbyArrivals.getOrPut(a.to) {
+            val alight = point(a.to)!!
+            arrivalsByBoard.filterKeys { id -> alight.distanceToAsDouble(point(id)!!) <= 350 }
+                .values.flatten()
+        }
+        nearby.mapNotNull { b ->
             if (a.service.substringBefore(" toward ") == b.service.substringBefore(" toward ") || a.from == b.to) return@mapNotNull null
             val gap = point(a.to)!!.distanceToAsDouble(point(b.from)!!)
             if (gap > 350) null else Transfer(a, b, point(a.from)!!.distanceToAsDouble(origin) + gap + point(b.to)!!.distanceToAsDouble(end) + (a.minutes + b.minutes + 5)*75)
