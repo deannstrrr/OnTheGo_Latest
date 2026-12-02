@@ -27,6 +27,7 @@ data class RouteLeg(
     val schematic: Boolean = false,
     /** Reference photo places to show for this leg (see ReferenceKeys). */
     val photoKeys: List<String> = emptyList(),
+    val waitSeconds: Double = 0.0,
 )
 
 data class RouteOption(
@@ -136,15 +137,15 @@ internal fun buildRouteOptions(
                 RouteLeg(
                     TravelMode.BUS,
                     "Route ${c.route.number}: ${c.route.stops[c.from]} → ${c.route.stops[c.to]}",
-                    "$stopsBetween ${if (stopsBetween == 1) "stop" else "stops"} • includes about 10 min wait",
-                    busPoints, busPoints.zipWithNext().sumOf { (x, y) -> x.distanceToAsDouble(y) }, rideSeconds, schematic = true,
+                    "$stopsBetween ${if (stopsBetween == 1) "stop" else "stops"} • estimated wait 10 min · ride ${minutesOf((rideSeconds-600).coerceAtLeast(0.0))} min",
+                    busPoints, c.rideMetres ?: busPoints.zipWithNext().sumOf { (x, y) -> x.distanceToAsDouble(y) }, rideSeconds, schematic = true, waitSeconds = 600.0,
                     photoKeys = listOf(ReferenceKeys.qCityBus(c.route.number), ReferenceKeys.busStop(c.route.stops[c.to])),
                 ),
                 RouteLeg(TravelMode.WALK, "Walk to $campusName", distanceLabel(b.exit.metres), b.exit.points, b.exit.metres, b.exit.seconds, photoKeys = campusKeys),
             ),
             notes = listOf(
                 "Bus stop positions come from address lookup and are approximate.",
-                "Assumes a 10-minute wait and 5 minutes between published stops. Not live arrivals.",
+                "Assumes a 10-minute wait, 18 km/h baseline speed, 30 seconds per stop and approximate corridor distance (20% allowance); not measured road distance or live arrivals.",
                 "Free under the Q City Bus program. Check the city's latest service advisory.",
                 "Step-by-step guidance is not available for bus routes yet.",
             ),
@@ -161,9 +162,9 @@ internal fun buildRouteOptions(
         val roadLegs = setOf(TravelMode.BUS, TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS)
         val delay = roadDelayPercent.coerceIn(0, 100)
         if (option.mode !in roadLegs || delay == 0) option to estimate else {
-            val legs = option.legs.map { leg -> if (leg.mode in roadLegs) leg.copy(seconds = leg.seconds * (1 + delay / 100.0)) else leg }
+            val legs = option.legs.map { leg -> if (leg.mode in roadLegs) leg.copy(seconds = leg.waitSeconds + (leg.seconds - leg.waitSeconds).coerceAtLeast(0.0) * (1 + delay / 100.0), detail = leg.detail + " · +$delay% ride delay") else leg }
             val seconds = legs.sumOf { it.seconds }
-            option.copy(minutes = minutesOf(seconds), legs = legs, notes = option.notes + "Includes $delay% estimated road-leg delay (including wait); time-of-day assumption, not live traffic.") to
+            option.copy(minutes = minutesOf(seconds), legs = legs, notes = option.notes + "Includes $delay% estimated vehicle travel delay (excluding wait); time-of-day assumption, not live traffic.") to
                 JourneyEstimate(option.id, seconds, option.walkingMetres, option.fareCentavos)
         }
     }
