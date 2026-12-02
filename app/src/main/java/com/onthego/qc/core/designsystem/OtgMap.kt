@@ -27,6 +27,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 import org.osmdroid.views.overlay.TilesOverlay
 
@@ -34,7 +35,7 @@ data class MapPath(val points: List<GeoPoint>, val color: Color, val dashed: Boo
 
 enum class PinKind { USER, ORIGIN, DESTINATION, STOP }
 
-data class MapPin(val point: GeoPoint, val kind: PinKind, val title: String? = null, val color: Color? = null)
+data class MapPin(val point: GeoPoint, val kind: PinKind, val title: String? = null, val color: Color? = null, val radiusMetres: Double = 0.0)
 
 /** Default framing over Kamuning, Quezon City; not a surveyed campus point. */
 val KamuningFrame = GeoPoint(14.6357, 121.0395)
@@ -101,6 +102,16 @@ fun OtgMap(
             view.tag = signature
             view.overlayManager.tilesOverlay.setColorFilter(if (dark) TilesOverlay.INVERT_COLORS else null)
             view.overlays.clear()
+            pins.filter { it.radiusMetres > 0 }.forEach { pin ->
+                val tint = pin.color ?: Color(0xFF4285F4)
+                view.overlays.add(Polygon(view).apply {
+                    points = Polygon.pointsAsCircle(pin.point, pin.radiusMetres)
+                    fillPaint.color = tint.copy(alpha = 0.16f).toArgb()
+                    outlinePaint.color = tint.copy(alpha = 0.85f).toArgb()
+                    outlinePaint.strokeWidth = 2f * density
+                    infoWindow = null
+                })
+            }
             paths.filter { it.points.size >= 2 }.forEach { path ->
                 // White casing under each line keeps routes legible on busy tiles.
                 view.overlays.add(Polyline(view).apply {
