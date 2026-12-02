@@ -8,7 +8,7 @@ data class BusPoint(val lat: Double, val lon: Double) {
         return 6371000 * 2 * asin(sqrt(a.coerceIn(0.0,1.0)))
     }
 }
-data class BusCandidate(val route: BusReference, val from: Int, val to: Int, val access: Double, val exit: Double)
+data class BusCandidate(val route: BusReference, val from: Int, val to: Int, val access: Double, val exit: Double, val rideMetres: Double? = null)
 fun busCandidates(origin: BusPoint, campus: BusPoint, routes: List<BusReference>, points: Map<Pair<Int,Int>,BusPoint>, radius: Double = 1500.0): List<BusCandidate> {
     if (!origin.valid() || !campus.valid() || !radius.isFinite() || radius < 0) return emptyList()
     return routes.flatMap { r -> r.stops.indices.flatMap stops@{ i ->
@@ -17,7 +17,7 @@ fun busCandidates(origin: BusPoint, campus: BusPoint, routes: List<BusReference>
         (i+1 until r.stops.size).mapNotNull { j ->
             val b = points[r.number to j]?.takeIf { it.valid() } ?: return@mapNotNull null
             val exit = campus.distance(b)
-            if (access <= radius && exit <= radius && a.distance(b) > 50) BusCandidate(r,i,j,access,exit) else null
+            if (access <= radius && exit <= radius && a.distance(b) > 50) BusCandidate(r,i,j,access,exit,(i..j).mapNotNull { points[r.number to it]?.takeIf { p -> p.valid() } }.zipWithNext().sumOf { (x,y) -> x.distance(y) } * 1.2) else null
         }
     } }.sortedBy { it.access + it.exit }
 }
@@ -26,7 +26,7 @@ fun busCandidates(origin: BusPoint, campus: BusPoint, routes: List<BusReference>
 fun busScenario(c: BusCandidate, accessSeconds: Double, exitSeconds: Double, walkingMetres: Double): JourneyEstimate {
     require(c.from >= 0 && c.to < c.route.stops.size && c.to > c.from)
     require(accessSeconds.isFinite() && exitSeconds.isFinite() && accessSeconds >= 0 && exitSeconds >= 0 && walkingMetres.isFinite() && walkingMetres >= 0)
-    val road = (c.to-c.from)*300.0
+    val road = c.rideMetres?.let { it / (18.0 / 3.6) + (c.to-c.from)*30.0 } ?: (c.to-c.from)*300.0
     return JourneyEstimate("BUS", accessSeconds+exitSeconds+600.0+road, walkingMetres, 0, road)
 }
 
