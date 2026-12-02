@@ -8,6 +8,10 @@ import org.osmdroid.util.GeoPoint
 internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoint,
     campus: String, walk: (GeoPoint, GeoPoint) -> WalkResult): List<RouteOption> {
     val nodes = network.nodes.associateBy { it.id }
+    // Search adjacent corridors as well as campus streets; actual walking paths
+    // and the user's total walking preference determine final eligibility.
+    val accessRadius = 2200.0
+    val exitRadius = 1800.0
     // Ordered corridor anchors, not surveyed road geometry. Keep schematic styling.
     val corridors = listOf(
         listOf("t210_2110", "t210_2111", "t210_2118", "t210_2119", "t210_2120", "t210_2121", "t210_2122"),
@@ -32,7 +36,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
                 val finish = GeoPoint(b.lat, b.lon)
                 val access = origin.distanceToAsDouble(start)
                 val exit = end.distanceToAsDouble(finish)
-                if (access > 1500 || exit > 1500 || edge.metres <= 0) null
+                if (access > accessRadius || exit > exitRadius || edge.metres <= 0) null
                 else Triple(edge, start, finish) to (access + exit)
             }
         val candidatesByTime = candidates.sortedBy { it.second + it.first.first.minutes * 75 }.take(3)
@@ -63,8 +67,8 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
     val edges = network.edges.filter { it.verified && it.available && it.fareCentavos != null && it.metres > 0 }
     fun point(id: String): GeoPoint? = nodes[id]?.let { GeoPoint(it.lat, it.lon) }
     data class Transfer(val first: com.onthego.qc.domain.model.Leg, val second: com.onthego.qc.domain.model.Leg, val score: Double)
-    val arrivals = edges.filter { point(it.to)?.distanceToAsDouble(end)?.let { d -> d <= 1500 } == true }
-    val transfers = edges.filter { point(it.from)?.distanceToAsDouble(origin)?.let { d -> d <= 1500 } == true }.flatMap { a ->
+    val arrivals = edges.filter { point(it.to)?.distanceToAsDouble(end)?.let { d -> d <= exitRadius } == true }
+    val transfers = edges.filter { point(it.from)?.distanceToAsDouble(origin)?.let { d -> d <= accessRadius } == true }.flatMap { a ->
         arrivals.mapNotNull { b ->
             if (a.service.substringBefore(" toward ") == b.service.substringBefore(" toward ") || a.from == b.to) return@mapNotNull null
             val gap = point(a.to)!!.distanceToAsDouble(point(b.from)!!)
