@@ -12,7 +12,7 @@ import kotlin.math.ceil
 /** A leg as followed during guidance. */
 data class NavigationLeg(val instruction: String, val points: List<GeoPoint>, val metres: Double, val seconds: Double, val walking: Boolean, val photoKeys: List<String> = emptyList())
 
-enum class TravelMode(val label: String) { WALK("Walk"), RAIL("Rail"), BUS("Bus") }
+enum class TravelMode(val label: String) { WALK("Walk"), RAIL("Rail"), BUS("Bus"), JEEPNEY("Jeepney"), MODERN_PUV("Modern PUV"), UV_EXPRESS("UV Express") }
 
 enum class RouteBadge { BEST, FASTEST, CHEAPEST, EXPERIMENTAL, OVER_LIMIT }
 
@@ -59,6 +59,7 @@ internal fun buildRouteOptions(
     ranking: Ranking,
     maxWalkingMetres: Double,
     campusPhotoKey: String = "",
+    road: List<RouteOption> = emptyList(),
 ): List<RouteOption> {
     val campusKeys = listOf(campusPhotoKey).filter { it.isNotEmpty() }
     val raw = mutableListOf<Pair<RouteOption, JourneyEstimate>>()
@@ -152,6 +153,7 @@ internal fun buildRouteOptions(
         raw += option to b.estimate
     }
 
+    road.forEach { option -> raw += option to JourneyEstimate(option.id, option.legs.sumOf { it.seconds }, option.walkingMetres, option.fareCentavos) }
     // A transit detour that takes longer, costs at least as much and requires
     // at least as much walking as the direct walk offers no practical benefit.
     val practical = raw.filter { (option, estimate) ->
