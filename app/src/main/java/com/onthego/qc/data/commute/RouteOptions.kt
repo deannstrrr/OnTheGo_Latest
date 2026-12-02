@@ -41,6 +41,7 @@ data class RouteOption(
     val notes: List<String>,
     val navigable: Boolean,
     val badges: Set<RouteBadge>,
+    val equivalentJourneys: List<RouteOption> = emptyList(),
 ) {
     val withinLimit: Boolean get() = RouteBadge.OVER_LIMIT !in badges
     val transitAlternative: Boolean get() = RouteBadge.TRANSIT_ALTERNATIVE in badges
@@ -193,11 +194,9 @@ internal fun buildRouteOptions(
     fun serviceKey(option: RouteOption) = option.mode to option.title
     // Collapse near-equivalent single-ride journeys even when historical
     // service names differ. Keep distinct modes, directions and corridors.
-    fun equivalent(a: RouteOption, b: RouteOption): Boolean {
-        val x = a.legs.filter { it.mode != TravelMode.WALK }.singleOrNull() ?: return false
-        val y = b.legs.filter { it.mode != TravelMode.WALK }.singleOrNull() ?: return false
+    fun equivalentLeg(x: RouteLeg, y: RouteLeg): Boolean {
         if (x.mode != y.mode || x.mode !in setOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS)) return false
-        if (a.experimental != b.experimental || x.points.size < 2 || y.points.size < 2) return false
+        if (x.points.size < 2 || y.points.size < 2) return false
         if (x.points.first().distanceToAsDouble(y.points.first()) > 350 ||
             x.points.last().distanceToAsDouble(y.points.last()) > 250) return false
         fun samples(points: List<GeoPoint>): List<GeoPoint> = points.zipWithNext().flatMap { (p,q) ->
@@ -213,14 +212,28 @@ internal fun buildRouteOptions(
             p.count { u -> q.any { v -> u.distanceToAsDouble(v) <= 150 } }.toDouble()/p.size
         return overlap(xs,ys) >= 0.8 && overlap(ys,xs) >= 0.8
     }
+    fun equivalent(a: RouteOption, b: RouteOption): Boolean {
+        if (a.experimental != b.experimental) return false
+        val x = a.legs.filter { it.mode != TravelMode.WALK }
+        val y = b.legs.filter { it.mode != TravelMode.WALK }
+        return x.isNotEmpty() && x.size == y.size && x.zip(y).all { (p,q) -> equivalentLeg(p,q) }
+    }
     fun collapse(options: List<RouteOption>): List<RouteOption> {
         val kept = mutableListOf<RouteOption>()
         for (option in options) {
-            if (kept.none { equivalent(it, option) }) kept.add(option)
+            val index = kept.indexOfFirst { equivalent(it, option) }
+            if (index < 0) kept.add(option)
+            else {
+                val primary = kept[index]
+                val variants = (primary.equivalentJourneys + option).distinctBy { it.id }
+                kept[index] = primary.copy(equivalentJourneys = variants,
+                    notes = primary.notes.filterNot { it.startsWith("Similar journey options:") } +
+                        ("Similar journey options: " + variants.map { "${it.title} (${it.minutes} min, ${fareLabel(it.fareCentavos)}, ${distanceLabel(it.walkingMetres)} walk)" }.distinct().joinToString("; ") + ". These may use different boarding locations; confirm the service and direction before boarding."))
+            }
         }
         return kept
     }
-    val eligible = collapse(eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> serviceKey(option) })
+    val eligible = collapse(eligibleOrder.mapNotNull { byId[it] }).distinctBy { option -> serviceKey(option) }
     val alternatives = if (direct == null) emptyList() else {
         val representedModes = eligible.map { it.mode }.toSet()
         val candidates = adjusted.filter { (option, estimate) ->
