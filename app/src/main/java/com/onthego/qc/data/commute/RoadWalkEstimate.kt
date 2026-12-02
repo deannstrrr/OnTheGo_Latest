@@ -20,6 +20,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
     // Ordered corridor anchors, not surveyed road geometry. Keep schematic styling.
     val corridors = listOf(
         listOf("t210_2110", "t210_2111", "t210_2118", "t210_2119", "t210_2120", "t210_2121", "t210_2122"),
+        listOf("t223_2256", "t223_2255", "t223_2254", "t223_2253", "t223_2250", "t223_2251", "t223_2252", "t223_2116", "t223_2115", "t223_2114", "t223_2113", "t223_2111"),
         listOf("m303_2103", "m303_2102", "m303_2101", "m303_4500", "m303_4499", "m303_4497", "m303_4439", "m303_4440", "m303_4436", "m303_4435")
     )
     fun corridorPoints(from: String, to: String): List<GeoPoint> {
