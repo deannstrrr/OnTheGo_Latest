@@ -615,3 +615,889 @@ EDGE	hist_726345_LTFRB_2249	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC to
 EDGE	hist_726345_LTFRB_2252	hist_726345_LTFRB_2114	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	6	977	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	hist_726345_LTFRB_2252	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	11	1724	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
 EDGE	hist_726345_LTFRB_2114	hist_726345_LTFRB_2111	JEEPNEY	Cubao Arayat–QMC toward Cubao [unverified]	5	747	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+# Historical expansion: contiguous QC-labelled stop runs; unverified current operation.
+NODE	exp_724630_3	Quirino Highway, Quezon City	14.6625	121.001
+NODE	exp_724630_5	Quirino Highway near Maximina Intersection, Quezon City	14.6648	121.004
+NODE	exp_724630_7	Quirino Highway / 127 Interior Intersection, Quezon City	14.6667	121.007
+NODE	exp_724630_9	Baesa Road / Faith Intersection, Quirino Highway, Quezon City	14.6699	121.006
+NODE	exp_724630_11	Baesa Road, Quirino Highway, Quezon City	14.6732	121.005
+NODE	exp_724630_13	Baesa Road / Reparo Road Intersection, Quirino Highway, Quezon City	14.6756	121.004
+NODE	exp_724630_15	Baesa Educational Foundation, Baesa Road, Quirino Highway, Quezon City	14.6777	121.006
+NODE	exp_724630_17	Baesa Road / Julieta Street Intersection, Quirino Highway, Quezon City	14.6789	121.007
+NODE	exp_724630_19	Immaculate Mother Learning Center, Baesa Road, Quirino Highway, Quezon City	14.6802	121.009
+NODE	exp_724630_21	St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City	14.6814	121.01
+EDGE	exp_724630_3	exp_724630_5	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	4	494	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_7	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	7	975	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_9	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	9	1436	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_11	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	12	1912	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_13	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	15	2278	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	17	2662	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	19	2894	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	21	3207	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_3	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	23	3433	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_7	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	4	480	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_9	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	6	941	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_11	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	9	1418	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_13	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	12	1784	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	14	2167	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	16	2399	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	18	2712	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_5	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	20	2938	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_9	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	3	461	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_11	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	6	938	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_13	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	9	1303	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	11	1687	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	13	1919	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	15	2232	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_7	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	17	2458	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_11	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	3	476	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_13	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	6	842	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	8	1226	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	10	1458	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	12	1771	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_9	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	14	1997	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_11	exp_724630_13	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	3	366	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_11	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	5	750	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_11	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	7	982	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_11	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	9	1294	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_11	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	11	1521	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_13	exp_724630_15	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	3	384	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_13	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	5	616	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_13	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	7	929	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_13	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	9	1155	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_15	exp_724630_17	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	2	232	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_15	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	4	545	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_15	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	6	771	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_17	exp_724630_19	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	3	313	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_17	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	4	539	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724630_19	exp_724630_21	JEEPNEY	Balintawak–PUC via Baesa toward St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City [unverified]	2	226	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_724831_2	Quirino Highway, Quezon City	14.7246	121.041
+NODE	exp_724831_3	Novaliches Seventh Day Adventist Church, Quirino Highway, Quezon City, Manila	14.7266	121.041
+EDGE	exp_724831_2	exp_724831_3	JEEPNEY	Lagro–Novaliches toward Novaliches Seventh Day Adventist Church, Quirino Highway, Quezon City, Manila [unverified]	2	267	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_724831_5	Quirino Highway, Quezon City	14.7297	121.044
+NODE	exp_724831_6	St Luke's Epiiscopal Church, Quirino Highway, Quezon City	14.7307	121.045
+EDGE	exp_724831_5	exp_724831_6	JEEPNEY	Lagro–Novaliches toward St Luke's Epiiscopal Church, Quirino Highway, Quezon City [unverified]	2	186	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_724831_11	Belfast / Bulalakaw Intersection, Quezon City	14.7328	121.056
+NODE	exp_724831_13	Belfast / Bishop Avenue Intersection, Quezon City	14.7287	121.057
+NODE	exp_724831_15	Mindanao Avenue, Quezon City	14.7284	121.06
+NODE	exp_724831_17	Regalado Highway / SM Fairview Intersection, Quezon City	14.7334	121.061
+NODE	exp_724831_19	Quirino Highway, Quezon City	14.7353	121.062
+NODE	exp_724831_21	Ascencion Avenue / Caridad Intersection, Quezon City	14.7334	121.067
+NODE	exp_724831_23	Lagro Elementary School, Ascencion Avenue, Quezon City	14.7297	121.067
+NODE	exp_724831_25	Ascencion Avenue / La Naval Intersection, Quezon City	14.7268	121.067
+NODE	exp_724831_27	Ascencion Avenue, Quezon City	14.7246	121.067
+NODE	exp_724831_29	Ascencion Avenue / Bristol Street Intersection, Quezon City	14.7215	121.067
+NODE	exp_724831_30	Lagro Dulo Park, Ascencion Avenue, Quezon City	14.7188	121.067
+EDGE	exp_724831_11	exp_724831_13	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	4	675	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_15	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	8	1295	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_17	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	12	1982	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_19	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	14	2307	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_21	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	19	3120	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	22	3614	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	25	4084	1515	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	27	4378	1568	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	30	4792	1642	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_11	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	32	5152	1707	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_15	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	4	620	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_17	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	8	1306	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_19	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	10	1632	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_21	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	15	2445	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	18	2939	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	21	3409	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	23	3702	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	26	4116	1521	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_13	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	28	4476	1586	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_17	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	5	687	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_19	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	7	1012	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_21	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	11	1825	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	14	2319	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	17	2789	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	20	3083	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	22	3496	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_15	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	24	3857	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_19	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	3	325	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_21	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	7	1139	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	10	1632	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	13	2102	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	15	2396	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	18	2810	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_17	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	20	3170	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_21	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	5	813	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	8	1307	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	11	1777	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	13	2071	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	16	2484	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_19	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	18	2844	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_21	exp_724831_23	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	4	494	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_21	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	7	964	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_21	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	9	1257	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_21	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	11	1671	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_21	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	13	2031	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_23	exp_724831_25	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	3	470	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_23	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	6	764	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_23	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	8	1177	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_23	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	10	1538	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_25	exp_724831_27	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	3	294	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_25	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	5	707	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_25	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	7	1067	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_27	exp_724831_29	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	3	414	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_27	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	5	774	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724831_29	exp_724831_30	JEEPNEY	Lagro–Novaliches toward Lagro Dulo Park, Ascencion Avenue, Quezon City [unverified]	3	360	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_724870_0	Congressional Avenue / Abra Intersection Quezon City	14.6588	121.02
+NODE	exp_724870_2	Congressional Avenue, Quezon City	14.6625	121.02
+NODE	exp_724870_4	Congressional Avenue, Quezon City	14.6645	121.025
+NODE	exp_724870_6	Congressional Avenue, Quezon City	14.6658	121.031
+NODE	exp_724870_8	Congressional Avenue, Quezon City	14.6677	121.034
+NODE	exp_724870_10	Congressional Avenue / Jupiter Intersection, Quezon City	14.6705	121.037
+NODE	exp_724870_12	Starbucks, Congressional Avenue, Quezon City	14.6715	121.041
+NODE	exp_724870_14	Congressional Avenue Extension, Quezon City	14.6725	121.046
+NODE	exp_724870_16	Tandang Sora / Congressional Avenue Extension Intersection, Quezon City	14.6733	121.049
+NODE	exp_724870_17	Congressional Avenue Extension, Quezon City	14.6737	121.051
+EDGE	exp_724870_0	exp_724870_2	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	4	494	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_4	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	8	1196	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	12	1990	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	15	2454	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	18	2999	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	22	3533	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	26	4193	1535	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	28	4596	1607	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_0	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	30	4860	1655	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_4	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	5	703	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	9	1497	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	12	1960	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	15	2506	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	19	3040	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	23	3699	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	25	4102	1518	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_2	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	27	4366	1566	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	5	794	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	8	1257	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	11	1803	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	15	2337	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	18	2996	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	21	3400	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_4	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	23	3663	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	3	463	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	7	1009	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	10	1543	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	14	2202	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	17	2606	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_6	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	18	2869	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_8	exp_724870_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	4	546	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_8	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	7	1080	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_8	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	11	1739	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_8	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	14	2143	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_8	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	15	2406	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_10	exp_724870_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	4	534	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_10	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	8	1193	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_10	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	10	1597	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_10	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	12	1860	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_12	exp_724870_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	4	659	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_12	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	7	1063	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_12	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	9	1326	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_14	exp_724870_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	3	403	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_14	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	5	667	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_724870_16	exp_724870_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue Extension, Quezon City [unverified]	2	264	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725209_0	Banawe Avenue, Quezon City	14.6375	121.001
+NODE	exp_725209_2	Banawe Avenue, Quezon City	14.6344	121.002
+NODE	exp_725209_4	Banawe Avenue, Quezon City	14.6313	121.002
+NODE	exp_725209_5	Banawe Avenue, Quezon City	14.63	121.003
+EDGE	exp_725209_0	exp_725209_2	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	3	450	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_0	exp_725209_4	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	6	863	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_0	exp_725209_5	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	7	1080	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_2	exp_725209_4	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	3	414	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_2	exp_725209_5	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	5	630	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_4	exp_725209_5	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	2	216	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725209_7	Banawe Avenue / Maria Clara Intersection, Quezon City	14.6275	121.004
+NODE	exp_725209_9	Banawe Avenue, Quezon City	14.6255	121.006
+NODE	exp_725209_10	Banawe Avenue / P. Florentino Intersection, Quezon City	14.6244	121.007
+EDGE	exp_725209_7	exp_725209_9	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / P. Florentino Intersection, Quezon City [unverified]	3	371	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_7	exp_725209_10	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / P. Florentino Intersection, Quezon City [unverified]	4	567	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725209_9	exp_725209_10	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / P. Florentino Intersection, Quezon City [unverified]	2	195	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725662_0	San Pedro Bautisa / Bernardo Intersection, Quezon City	14.6347	121.014
+NODE	exp_725662_2	San Pedro Bautisa / C. Santos Intersection, Quezon City	14.637	121.013
+NODE	exp_725662_4	San Pedro Bautisa / Felipe Street Intersection, Quezon City	14.6392	121.014
+NODE	exp_725662_6	Del Monte Avenue / Malac Intersection, Quezon City	14.6398	121.012
+NODE	exp_725662_8	Inaman / Corumi Intersection, Quezon City	14.6409	121.01
+NODE	exp_725662_10	Gasan / Corumi Intersection, Quezon City	14.6433	121.009
+NODE	exp_725662_12	Kaingin Road, Quezon City	14.646	121.008
+NODE	exp_725662_14	Kaingin Road, Quezon City	14.6486	121.01
+NODE	exp_725662_16	Kaingin Road, Quezon City	14.6518	121.01
+NODE	exp_725662_18	Kaingin Road, Quezon City	14.6542	121.011
+NODE	exp_725662_20	Old Samson Road, Quezon City	14.6559	121.01
+NODE	exp_725662_22	Old Samson Road, Quezon City	14.6565	121.007
+NODE	exp_725662_23	Old Samson Road, Quezon City	14.6566	121.006
+EDGE	exp_725662_0	exp_725662_2	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	352	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_4	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	5	698	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_6	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1065	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_8	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	10	1498	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_10	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	13	1864	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	16	2280	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	18	2713	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	21	3140	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	23	3509	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	26	3989	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	29	4388	1570	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_0	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	30	4518	1593	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_4	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	346	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_6	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	5	712	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_8	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1145	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_10	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	10	1511	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	13	1928	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	16	2360	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	19	2787	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	21	3156	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	24	3636	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	27	4036	1506	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_2	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	28	4165	1530	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_6	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	366	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_8	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	799	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_10	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1165	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1582	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	14	2015	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	16	2442	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	19	2810	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	22	3290	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	24	3690	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_4	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	25	3820	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_8	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	433	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_10	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	799	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1215	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1648	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	14	2075	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	16	2444	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	19	2924	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	22	3323	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_6	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	23	3453	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_10	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	366	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	782	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1215	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1642	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	14	2011	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	17	2491	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	19	2890	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_8	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	20	3020	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_12	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	417	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	849	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	9	1276	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1645	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	14	2125	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	17	2525	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_10	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	18	2654	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_14	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	433	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	860	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	8	1229	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1709	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	14	2108	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_12	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	15	2238	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_14	exp_725662_16	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	427	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_14	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	796	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_14	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	9	1276	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_14	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	11	1675	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_14	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	12	1805	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_16	exp_725662_18	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	369	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_16	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	849	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_16	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	9	1248	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_16	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	9	1378	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_18	exp_725662_20	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	480	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_18	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	6	879	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_18	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	7	1009	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_20	exp_725662_22	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	3	399	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_20	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	4	529	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725662_22	exp_725662_23	JEEPNEY	Balintawak–Frisco toward Old Samson Road, Quezon City [unverified]	1	130	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725686_0	Banawe Avenue / P. Florentino Intersection, Quezon City	14.6244	121.007
+NODE	exp_725686_2	Banawe Avenue, Quezon City	14.6265	121.005
+NODE	exp_725686_3	Banawe Avenue / Maria Clara Intersection, Quezon City	14.6275	121.004
+EDGE	exp_725686_0	exp_725686_2	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / Maria Clara Intersection, Quezon City [unverified]	3	381	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_0	exp_725686_3	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / Maria Clara Intersection, Quezon City [unverified]	4	567	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_2	exp_725686_3	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue / Maria Clara Intersection, Quezon City [unverified]	2	186	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725686_5	Banawe Avenue, Quezon City	14.63	121.003
+NODE	exp_725686_7	N. S. Amoranto Sr. Avenue / Banawe Avenue Intersection, Quezon City	14.6327	121.002
+NODE	exp_725686_9	Banawe Avenue, Quezon City	14.636	121.001
+NODE	exp_725686_10	Banawe Avenue, Quezon City	14.6375	121.001
+EDGE	exp_725686_5	exp_725686_7	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	3	403	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_5	exp_725686_9	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	6	879	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_5	exp_725686_10	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	7	1080	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_7	exp_725686_9	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	3	476	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_7	exp_725686_10	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	5	676	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725686_9	exp_725686_10	JEEPNEY	Del Monte–Quezon Avenue via Banawe toward Banawe Avenue, Quezon City [unverified]	2	200	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725790_0	St Francis of Assisi Parish Church, Roxas, Quirino Highway, Quezon City	14.6814	121.01
+NODE	exp_725790_2	Immaculate Mother Learning Center, Baesa Road, Quirino Highway, Quezon City	14.6802	121.009
+NODE	exp_725790_4	Baesa Road / Julieta Street Intersection, Quirino Highway, Quezon City	14.6789	121.007
+NODE	exp_725790_6	Baesa Educational Foundation, Baesa Road, Quirino Highway, Quezon City	14.6777	121.006
+NODE	exp_725790_8	Baesa Road / Reparo Road Intersection, Quirino Highway, Quezon City	14.6756	121.004
+NODE	exp_725790_10	Baesa Road, Quirino Highway, Quezon City	14.6732	121.005
+NODE	exp_725790_12	Baesa Road / Faith Intersection, Quirino Highway, Quezon City	14.6699	121.006
+NODE	exp_725790_14	Quirino Highway / 127 Interior Intersection, Quezon City	14.6667	121.007
+NODE	exp_725790_16	Quirino Highway near Maximina Intersection, Quezon City	14.6648	121.004
+NODE	exp_725790_18	Quirino Highway, Quezon City	14.6625	121.001
+EDGE	exp_725790_0	exp_725790_2	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	2	226	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_4	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	4	539	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_6	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	6	771	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_8	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	9	1155	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_10	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	11	1521	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	14	1997	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	17	2458	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	20	2938	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_0	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	23	3433	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_4	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	3	313	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_6	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	4	545	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_8	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	7	929	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_10	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	9	1294	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	12	1771	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	15	2232	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	18	2712	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_2	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	21	3207	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_6	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	2	232	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_8	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	5	616	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_10	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	7	982	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	10	1458	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	13	1919	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	16	2399	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_4	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	19	2894	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_8	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	3	384	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_10	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	5	750	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	8	1226	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	11	1687	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	14	2167	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_6	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	17	2662	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_8	exp_725790_10	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	3	366	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_8	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	6	842	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_8	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	9	1303	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_8	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	12	1784	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_8	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	15	2278	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_10	exp_725790_12	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	3	476	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_10	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	6	938	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_10	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	9	1418	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_10	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	12	1912	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_12	exp_725790_14	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	3	461	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_12	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	6	941	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_12	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	9	1436	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_14	exp_725790_16	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	4	480	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_14	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	7	975	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725790_16	exp_725790_18	JEEPNEY	Balintawak–PUC via Baesa toward Quirino Highway, Quezon City [unverified]	4	494	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725920_0	Katipunan Ave, Quezon City, Manila	14.6551	121.074
+NODE	exp_725920_2	Tandang Sora Ave, Quezon City, Manila	14.6591	121.076
+NODE	exp_725920_4	Capitol Hills Dr / Tandang Sora Ave Intersection, Quezon City, Manila	14.6632	121.074
+NODE	exp_725920_6	Tandang Sora / Demetria Reynaldo Intersection, Quezon City	14.6645	121.067
+NODE	exp_725920_8	Tandang Sora, Quezon City	14.6659	121.063
+NODE	exp_725920_10	New Era High School, Tandang Sora, Quezon City	14.6674	121.059
+NODE	exp_725920_12	Casanova Drive / Tandang Sora Intersection, Quezon City	14.6692	121.054
+NODE	exp_725920_14	Tandang Sora, Quezon City	14.6713	121.051
+NODE	exp_725920_16	Tandang Sora / Congressional Avenue Extension Intersection, Quezon City	14.6733	121.049
+NODE	exp_725920_18	Tandang Sora / Congressional Avenue Extension Intersection, Quezon City	14.6733	121.049
+NODE	exp_725920_20	City Plaza, Tandang Sora, Quezon City	14.6758	121.045
+NODE	exp_725920_22	Congressional Avenue, Quezon City	14.6766	121.042
+NODE	exp_725920_24	Congressional Avenue / Dona Sotera Intersection, Quezon City	14.6765	121.037
+NODE	exp_725920_26	Life Value Clinic, Congressional Avenue, Quezon City	14.6768	121.034
+NODE	exp_725920_28	St James College, Tanding Sora Avenue, Quezon City	14.6775	121.031
+NODE	exp_725920_30	Jetti Petrol Station, Tanding Sora Avenue, Quezon City	14.6788	121.027
+NODE	exp_725920_32	Tanding Sora Avenue, Quezon City	14.6795	121.023
+NODE	exp_725920_33	Tanding Sora Avenue, Quezon City	14.6798	121.021
+EDGE	exp_725920_0	exp_725920_2	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	660	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_4	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	8	1316	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	14	2265	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2820	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3375	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	24	4074	1513	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	27	4557	1600	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	30	4930	1667	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	33	5458	1762	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	37	6073	1873	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	39	6474	1945	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	43	7127	2063	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	46	7517	2133	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	50	8190	2254	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	53	8735	2352	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	56	9260	2447	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_0	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	58	9521	2494	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_4	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	655	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1605	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2159	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	16	2715	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	21	3414	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	24	3897	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	26	4270	1549	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4797	1644	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	33	5412	1754	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	36	5814	1827	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	39	6467	1944	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	42	6857	2014	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	46	7529	2135	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	49	8074	2233	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	52	8599	2328	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_2	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	54	8861	2375	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	6	950	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	9	1504	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2059	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2759	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3241	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	22	3614	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	25	4142	1526	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4757	1636	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	32	5159	1709	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	36	5811	1826	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	38	6202	1896	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	42	6874	2017	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	45	7419	2115	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	49	7944	2210	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_4	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	50	8205	2257	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	554	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1110	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	11	1809	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	14	2292	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2665	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3192	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	24	3807	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	26	4209	1538	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	30	4861	1655	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	33	5252	1725	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	37	5924	1846	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	40	6469	1944	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	43	6994	2039	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_6	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	45	7256	2086	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	555	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	8	1255	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	11	1737	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2111	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2638	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3253	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	23	3655	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	27	4307	1555	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4698	1626	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	33	5370	1747	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	37	5915	1845	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	40	6440	1939	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_8	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	42	6701	1986	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	5	699	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	8	1182	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1555	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2083	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2698	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3100	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	23	3752	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	26	4142	1526	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	30	4815	1647	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	33	5360	1745	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	37	5885	1839	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_10	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	38	6146	1886	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	483	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	6	856	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	9	1383	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	1998	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	16	2400	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	19	3053	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	22	3443	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	26	4115	1521	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4660	1619	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	32	5185	1713	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_12	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	34	5447	1760	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	3	373	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	6	901	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1516	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	12	1917	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	16	2570	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	19	2960	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	23	3633	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	26	4178	1532	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4703	1626	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_14	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	31	4964	1674	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	527	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1142	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1544	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	14	2197	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	16	2587	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3259	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	24	3804	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	27	4329	1559	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_16	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	29	4591	1606	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	615	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1017	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	11	1669	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2060	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2732	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3277	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	24	3802	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_18	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	25	4063	1511	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	3	402	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1054	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1445	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2117	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2662	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	20	3187	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_20	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	22	3448	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	652	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1043	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	11	1715	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	14	2260	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	17	2785	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_22	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	19	3047	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_24	exp_725920_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	3	390	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_24	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1063	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_24	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	10	1608	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_24	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	14	2133	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_24	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	15	2394	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_26	exp_725920_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	672	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_26	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	8	1217	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_26	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	11	1742	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_26	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	13	2004	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_28	exp_725920_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	545	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_28	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	7	1070	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_28	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	9	1331	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_30	exp_725920_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	4	525	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_30	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	5	786	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725920_32	exp_725920_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Tanding Sora Avenue, Quezon City [unverified]	2	261	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725959_0	Lagro Dulo Park, Ascencion Avenue, Quezon City	14.7188	121.067
+NODE	exp_725959_2	Ascencion Avenue / Reyna Elena Intersection, Quezon City	14.7237	121.067
+NODE	exp_725959_4	Ascencion Avenue / Tatlong Hari Street Intersection, Quezon City	14.7261	121.067
+NODE	exp_725959_6	Lagro Elementary School, Ascencion Avenue, Quezon City	14.7287	121.068
+NODE	exp_725959_8	Ascencion Avenue, Quezon City	14.7314	121.067
+NODE	exp_725959_10	Polytechnic School, Quirino Highway, Quezon City	14.7354	121.066
+NODE	exp_725959_11	Quirino Highway, Quezon City	14.7353	121.062
+EDGE	exp_725959_0	exp_725959_2	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	4	654	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_0	exp_725959_4	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	7	974	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_0	exp_725959_6	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	9	1352	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_0	exp_725959_8	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	12	1764	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_0	exp_725959_10	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	15	2328	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_0	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	18	2844	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_2	exp_725959_4	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	3	320	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_2	exp_725959_6	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	5	698	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_2	exp_725959_8	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	8	1111	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_2	exp_725959_10	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	11	1674	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_2	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	14	2191	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_4	exp_725959_6	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	3	378	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_4	exp_725959_8	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	6	790	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_4	exp_725959_10	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	9	1354	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_4	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	12	1870	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_6	exp_725959_8	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	3	413	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_6	exp_725959_10	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	7	976	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_6	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	9	1493	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_8	exp_725959_10	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	4	563	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_8	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	7	1080	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_725959_10	exp_725959_11	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	3	517	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725959_18	St Luke's Epiiscopal Church, Quirino Highway, Quezon City	14.7307	121.045
+NODE	exp_725959_19	Quirino Highway, Quezon City	14.7297	121.044
+EDGE	exp_725959_18	exp_725959_19	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	2	186	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725959_21	Novaliches Seventh Day Adventist Church, Quirino Highway, Quezon City, Manila	14.7266	121.041
+NODE	exp_725959_22	Quirino Highway, Quezon City	14.7246	121.041
+EDGE	exp_725959_21	exp_725959_22	JEEPNEY	Lagro–Novaliches toward Quirino Highway, Quezon City [unverified]	2	267	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_725959_26	Quirino Highway, Quezon City	14.7206	121.04
+NODE	exp_725959_28	Dumalay, Quezon City	14.7208	121.041
+EDGE	exp_725959_26	exp_725959_28	JEEPNEY	Lagro–Novaliches toward Dumalay, Quezon City [unverified]	3	323	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_726019_0	Tanding Sora Avenue, Quezon City	14.6798	121.021
+NODE	exp_726019_2	Tanding Sora Avenue, Quezon City	14.6791	121.025
+NODE	exp_726019_4	Tanding Sora Avenue / University Lane Intersection, Quezon City	14.6782	121.029
+NODE	exp_726019_6	Mindanao Avenue, Quezon City	14.6747	121.032
+NODE	exp_726019_8	Congressional Avenue / Banlat Road Intersection, Quezon City	14.6768	121.035
+NODE	exp_726019_10	Congressional Avenue, Quezon City	14.6769	121.04
+NODE	exp_726019_12	Congressional Avenue / Golden Intersection, Quezon City	14.6763	121.043
+NODE	exp_726019_14	Tandang Sora / Himlayan Road Intersection, Quezon City	14.6745	121.047
+NODE	exp_726019_16	Congressional Avenue Extension, Quezon City	14.6729	121.048
+NODE	exp_726019_18	Tandang Sora, Quezon City	14.6725	121.05
+NODE	exp_726019_20	Tandang Sora, Quezon City	14.6703	121.052
+NODE	exp_726019_22	Culiat High School, Tandang Sora, Quezon City	14.668	121.056
+NODE	exp_726019_24	Tandang Sora / Manguiat Intersection, Quezon City	14.6668	121.061
+NODE	exp_726019_26	EastWest Bank, Tandang Sora, Quezon City	14.6655	121.065
+NODE	exp_726019_28	Tandang Sora Ave, Quezon City, Manila	14.6644	121.072
+NODE	exp_726019_30	Tandang Sora Ave, Quezon City, Manila	14.6613	121.076
+NODE	exp_726019_32	Magsaysay Ave / Tandang Sora Ave Intersection, Quezon City, Manila	14.6576	121.074
+NODE	exp_726019_33	Katipunan Ave, Quezon City, Manila	14.6551	121.074
+EDGE	exp_726019_0	exp_726019_2	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	525	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_4	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	7	1057	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	11	1727	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	14	2237	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	18	2889	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3286	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	24	3863	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	27	4307	1555	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4614	1611	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	32	5006	1681	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	35	5607	1789	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	39	6272	1909	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	42	6821	2008	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	48	7757	2176	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	52	8423	2296	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	55	9043	2408	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_0	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	57	9377	2468	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_4	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	532	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1202	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	11	1712	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	15	2364	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	17	2761	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3338	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	24	3782	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	26	4089	1516	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	28	4481	1587	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	32	5082	1695	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	36	5747	1815	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	39	6296	1913	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	44	7232	2082	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	48	7898	2202	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	52	8518	2313	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_2	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	54	8852	2373	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_6	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	670	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1180	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	11	1832	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	14	2229	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	18	2807	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	20	3250	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	22	3558	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	25	3949	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4550	1599	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	33	5216	1719	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	36	5764	1818	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	41	6701	1986	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	45	7366	2106	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	49	7987	2218	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_4	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	51	8320	2278	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_8	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	510	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1163	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	10	1559	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	14	2137	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	16	2580	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	19	2888	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3279	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	25	3880	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4546	1598	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	32	5094	1697	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	37	6031	1866	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	41	6696	1985	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	45	7317	2097	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_6	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	47	7650	2157	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_10	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	652	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	7	1049	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	10	1627	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	13	2070	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	15	2377	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	18	2769	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	22	3370	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	25	4036	1506	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4584	1605	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	34	5521	1774	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	38	6186	1894	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	42	6807	2005	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_8	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	44	7140	2065	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_12	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	3	397	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	7	974	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	9	1418	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	12	1725	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	14	2117	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	18	2717	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	22	3383	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	25	3932	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	30	4868	1656	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	34	5534	1776	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	38	6154	1888	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_10	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	40	6488	1948	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_14	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	578	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	7	1021	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	9	1329	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	12	1720	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	15	2321	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	19	2987	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	22	3535	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	28	4472	1585	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	32	5137	1705	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	35	5758	1816	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_12	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	37	6091	1876	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_16	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	3	444	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	5	751	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1142	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	12	1743	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	16	2409	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	19	2957	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	24	3894	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	28	4560	1601	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	32	5180	1712	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_14	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	34	5514	1772	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_18	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	3	307	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	5	699	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	9	1300	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	13	1965	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	16	2514	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3450	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	25	4116	1521	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4736	1633	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_16	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	31	5070	1693	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_20	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	3	391	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	7	992	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	11	1658	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	14	2207	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	19	3143	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	23	3809	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	27	4429	1577	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_18	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	29	4763	1637	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_22	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	601	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1267	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	11	1815	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	17	2752	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3417	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	24	4038	1507	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_20	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	26	4371	1567	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_24	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	666	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1214	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	13	2151	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	17	2817	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	21	3437	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_22	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	23	3770	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_24	exp_726019_26	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	548	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_24	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	9	1485	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_24	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	13	2151	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_24	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	17	2771	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_24	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	19	3105	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_26	exp_726019_28	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	6	936	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_26	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	10	1602	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_26	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	13	2222	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_26	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	15	2556	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_28	exp_726019_30	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	666	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_28	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	8	1286	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_28	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	10	1620	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_30	exp_726019_32	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	4	620	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_30	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	6	954	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726019_32	exp_726019_33	JEEPNEY	Marcos Avenue–Quirino Highway via Tandang Sora toward Katipunan Ave, Quezon City, Manila [unverified]	2	334	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_726086_0	Old Samson Road, Quezon City	14.6566	121.006
+NODE	exp_726086_2	Old Samson Road, Quezon City	14.6563	121.009
+NODE	exp_726086_4	Old Samson Road / Kaingin Road Intersection, Quezon City	14.6555	121.012
+NODE	exp_726086_6	Kaingin Road, Quezon City	14.6531	121.01
+NODE	exp_726086_8	Kaingin Road, Quezon City	14.6505	121.01
+NODE	exp_726086_10	Kaingin Road, Quezon City	14.6474	121.009
+NODE	exp_726086_12	Tuktukan / Corumi Intersection, Quezon City	14.6451	121.009
+NODE	exp_726086_14	Corumi, Quezon City	14.6421	121.009
+NODE	exp_726086_16	Del Monte Avenue / Corumi Intersection, Quezon City	14.6396	121.01
+NODE	exp_726086_18	Del Monte Avenue / Valencia Intersection, Quezon City	14.64	121.014
+NODE	exp_726086_20	San Pedro Bautisa, Quezon City	14.6382	121.013
+NODE	exp_726086_22	San Pedro Bautisa / Caragay Intersection, Quezon City	14.6358	121.014
+NODE	exp_726086_23	San Pedro Bautisa / Bernardo Intersection, Quezon City	14.6347	121.014
+EDGE	exp_726086_0	exp_726086_2	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	389	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_4	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	793	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_6	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1205	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_8	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1551	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_10	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	14	2011	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	16	2414	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	19	2814	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	21	3194	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	24	3713	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	27	4005	1501	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	29	4371	1567	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_0	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	30	4518	1593	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_4	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	403	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_6	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	815	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_8	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1162	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_10	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1621	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	14	2025	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	16	2425	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	19	2804	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	22	3323	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	24	3616	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	26	3982	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_2	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	27	4128	1523	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_6	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	412	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_8	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	5	759	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_10	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1218	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1621	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	14	2022	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	16	2401	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	19	2920	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	21	3212	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	24	3578	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_4	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	25	3725	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_8	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	347	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_10	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	806	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1210	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1610	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	13	1989	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	17	2508	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	19	2801	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	21	3167	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_6	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	22	3313	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_10	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	459	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	863	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	9	1263	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1642	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	14	2161	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	16	2454	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	19	2820	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_8	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	20	2966	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_12	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	403	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	804	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1183	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1702	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	13	1995	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	16	2360	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_10	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	17	2507	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_14	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	400	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	779	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	9	1299	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1591	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	13	1957	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_12	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	14	2104	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_14	exp_726086_16	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	379	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_14	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	898	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_14	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1191	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_14	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	11	1557	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_14	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	12	1703	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_16	exp_726086_18	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	4	519	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_16	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	812	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_16	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	8	1177	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_16	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	9	1324	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_18	exp_726086_20	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	292	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_18	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	5	658	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_18	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	6	805	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_20	exp_726086_22	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	3	366	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_20	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	4	513	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726086_22	exp_726086_23	JEEPNEY	Balintawak–Frisco toward San Pedro Bautisa / Bernardo Intersection, Quezon City [unverified]	2	147	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+NODE	exp_726101_0	Congressional Avenue Extension, Quezon City	14.6737	121.051
+NODE	exp_726101_2	Congressional Avenue Extension, Quezon City	14.6729	121.048
+NODE	exp_726101_4	Visayas Avenue / Congressional Avenue Extension, Quezon City	14.6721	121.044
+NODE	exp_726101_6	Cherry Foodarama, Congressional Avenue, Quezon City	14.6711	121.039
+NODE	exp_726101_8	Congressional Avenue, Quezon City	14.6691	121.035
+NODE	exp_726101_10	Town and Country Gardenville, Congressional Avenue, Quezon City	14.6665	121.032
+NODE	exp_726101_12	Congressional Avenue, Quezon City	14.6652	121.028
+NODE	exp_726101_14	Shorhorn / Congressional Avenue, Quezon City	14.6636	121.022
+NODE	exp_726101_16	Congressional Avenue / Cagayan Intersection Quezon City	14.6607	121.02
+NODE	exp_726101_17	Congressional Avenue / Abra Intersection Quezon City	14.6588	121.02
+EDGE	exp_726101_0	exp_726101_2	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	3	403	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_4	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	6	931	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	10	1590	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	14	2179	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	17	2710	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	20	3265	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	25	4069	1512	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	28	4606	1609	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_0	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	30	4860	1655	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_4	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	527	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	8	1187	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	11	1776	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	14	2307	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	18	2862	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	22	3666	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	26	4203	1537	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_2	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	27	4456	1582	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_6	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	659	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	8	1248	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	11	1779	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	15	2334	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	19	3138	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	22	3675	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_4	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	24	3929	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_8	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	589	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	7	1120	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	11	1675	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	15	2479	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	19	3016	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_6	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	20	3270	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_8	exp_726101_10	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	531	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_8	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	7	1086	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_8	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	12	1890	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_8	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	15	2427	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_8	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	17	2681	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_10	exp_726101_12	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	555	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_10	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	8	1359	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_10	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	12	1896	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_10	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	13	2150	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_12	exp_726101_14	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	5	804	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_12	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	8	1341	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_12	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	10	1595	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_14	exp_726101_16	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	4	537	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_14	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	5	791	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
+EDGE	exp_726101_16	exp_726101_17	JEEPNEY	Muñoz–Luzon toward Congressional Avenue / Abra Intersection Quezon City [unverified]	2	254	1500	true	true	https://github.com/sakayph/gtfs/blob/master/stop_times.txt
