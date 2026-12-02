@@ -161,7 +161,7 @@ internal fun buildRouteOptions(
     val adjusted = raw.map { (option, estimate) ->
         val roadLegs = setOf(TravelMode.BUS, TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS)
         val delay = roadDelayPercent.coerceIn(0, 100)
-        if (option.mode !in roadLegs || delay == 0) option to estimate else {
+        if (option.legs.none { it.mode in roadLegs } || delay == 0) option to estimate else {
             val legs = option.legs.map { leg -> if (leg.mode in roadLegs) leg.copy(seconds = leg.waitSeconds + (leg.seconds - leg.waitSeconds).coerceAtLeast(0.0) * (1 + delay / 100.0), detail = leg.detail + " · +$delay% ride delay") else leg }
             val seconds = legs.sumOf { it.seconds }
             option.copy(minutes = minutesOf(seconds), legs = legs, notes = option.notes + "Includes $delay% estimated vehicle travel delay (excluding wait); time-of-day assumption, not live traffic.") to
@@ -175,7 +175,7 @@ internal fun buildRouteOptions(
     val eligibleOrder = rankJourneys(practical.map { it.second }, ranking, maxWalkingMetres).map { it.id }
     val overOrder = rankJourneys(practical.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
     val byId = adjusted.associate { it.first.id to it.first }
-    val eligible = eligibleOrder.mapNotNull { byId[it] }
+    val eligible = eligibleOrder.mapNotNull { byId[it] }.distinctBy { option -> option.legs.filter { it.mode != TravelMode.WALK }.map { it.mode } }
     val recommendable = eligible.filter { !it.experimental && it.navigable }
     val best = recommendable.firstOrNull()?.id
     val fastest = recommendable.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
@@ -189,7 +189,7 @@ internal fun buildRouteOptions(
             if (option.id == cheapest) badges += RouteBadge.CHEAPEST
         }
         option.copy(badges = badges)
-    } + overOrder.mapNotNull { byId[it] }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
+    } + overOrder.mapNotNull { byId[it] }.filter { candidate -> eligible.none { it.legs.filter { l -> l.mode != TravelMode.WALK }.map { l -> l.mode } == candidate.legs.filter { l -> l.mode != TravelMode.WALK }.map { l -> l.mode } } }.distinctBy { option -> option.legs.filter { it.mode != TravelMode.WALK }.map { it.mode } }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
 }
 
 fun distanceLabel(metres: Double): String =
