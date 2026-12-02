@@ -19,6 +19,7 @@ import com.onthego.qc.data.commute.RouteOption
 import com.onthego.qc.data.commute.TravelMode
 import com.onthego.qc.data.commute.buildBusWalkEstimate
 import com.onthego.qc.data.commute.buildRailWalkPreview
+import com.onthego.qc.data.commute.roadOptions
 import com.onthego.qc.data.commute.buildRouteOptions
 import com.onthego.qc.data.location.LocationFix
 import com.onthego.qc.data.location.hasLocationPermission
@@ -67,19 +68,21 @@ data class SearchState(
     val walk: ModeResult<WalkResult> = ModeResult.Loading,
     val rail: ModeResult<List<RailWalkPreview>> = ModeResult.Loading,
     val bus: ModeResult<BusWalkEstimate> = ModeResult.Loading,
+    val road: ModeResult<List<RouteOption>> = ModeResult.Loading,
 ) {
-    val running: Boolean get() = listOf(walk, rail, bus).any { it is ModeResult.Loading }
+    val running: Boolean get() = listOf(walk, rail, bus, road).any { it is ModeResult.Loading }
     fun of(mode: TravelMode): ModeResult<*> = when (mode) {
         TravelMode.WALK -> walk
         TravelMode.RAIL -> rail
         TravelMode.BUS -> bus
+        TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS -> road
     }
 
     /** A problem that blocks every mode (offline, quota, misconfiguration), if any. */
     val blockingProblem: RoutingProblem?
         get() {
             if (running) return null
-            val problems = listOf(walk, rail, bus).map { (it as? ModeResult.Unavailable)?.problem }
+            val problems = listOf(walk, rail, bus, road).map { (it as? ModeResult.Unavailable)?.problem }
             if (problems.any { it == null }) return null
             return problems.firstOrNull { it is RoutingProblem.NotConfigured || it is RoutingProblem.Offline || it is RoutingProblem.RateLimited || it is RoutingProblem.ServiceBusy }
         }
@@ -145,6 +148,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             ranking,
             maxWalkingMetres,
             ReferenceKeys.campus(s.campus),
+            (s.road as? ModeResult.Ready)?.value.orEmpty(),
         )
     }
     val selected: RouteOption? get() = options.firstOrNull { it.id == selectedId }
@@ -232,8 +236,15 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             if (end == null) {
                 campusState = CampusState.Failed
                 val reason = "Couldn't find the campus on the map. Check your connection and try again."
-                search = SearchState(target, ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason))
+                search = SearchState(target, ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason), ModeResult.Unavailable(reason))
                 return@launch
+            }
+            launch {
+                val result = attempt {
+                    val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
+                    roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
+                }
+                search = search?.copy(road = result)
             }
             launch {
                 val result = attempt { walkCache.get(origin, end) }
