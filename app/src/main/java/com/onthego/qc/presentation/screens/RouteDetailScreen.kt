@@ -1,0 +1,172 @@
+package com.onthego.qc.presentation.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Navigation
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import com.onthego.qc.core.designsystem.Banner
+import com.onthego.qc.core.designsystem.EmptyState
+import com.onthego.qc.core.designsystem.ModeChain
+import com.onthego.qc.core.designsystem.OtgMap
+import com.onthego.qc.core.designsystem.PrimaryButton
+import com.onthego.qc.core.designsystem.Stat
+import com.onthego.qc.core.designsystem.Tone
+import com.onthego.qc.core.theme.Space
+import com.onthego.qc.data.commute.RouteOption
+import com.onthego.qc.data.commute.TravelMode
+import com.onthego.qc.data.commute.distanceLabel
+import com.onthego.qc.data.commute.fareLabel
+import com.onthego.qc.presentation.commute.CommuteViewModel
+
+@Composable
+fun RouteDetailScreen(vm: CommuteViewModel, onBack: () -> Unit, onStartNavigation: () -> Unit) {
+    val option = vm.selected
+    if (option == null) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            EmptyState(Icons.Default.Navigation, "Route no longer available", "Run the search again to refresh your options.", actionLabel = "Back to results", onAction = onBack)
+        }
+        return
+    }
+    RouteDetailContent(vm, option, onStartNavigation, showBack = true, onBack = onBack)
+}
+
+/** Map on top (outside the scroll area), details below, actions pinned at the bottom. */
+@Composable
+fun RouteDetailContent(
+    vm: CommuteViewModel,
+    option: RouteOption,
+    onStartNavigation: () -> Unit,
+    showBack: Boolean,
+    onBack: () -> Unit,
+) {
+    val campusName = vm.search?.campus?.title.orEmpty()
+    var saved by remember(option.id) { mutableStateOf(false) }
+    var notesOpen by remember(option.id) { mutableStateOf(false) }
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+        val mapHeight = (maxHeight * 0.4f).coerceIn(200.dp, 420.dp)
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().height(mapHeight)) {
+                OtgMap(option.mapPaths(), option.mapPins(campusName), Modifier.fillMaxSize())
+                if (showBack) {
+                    Surface(
+                        onClick = onBack,
+                        modifier = Modifier.statusBarsPadding().padding(Space.md).size(44.dp),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surface,
+                        shadowElevation = 4.dp,
+                    ) {
+                        Box(contentAlignment = Alignment.Center) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    }
+                }
+            }
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Space.page, vertical = Space.xl),
+                verticalArrangement = Arrangement.spacedBy(Space.xl),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                    RouteBadges(option)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(option.title, style = MaterialTheme.typography.headlineSmall)
+                            Text("Arrive around ${arrivalLabel(option.minutes)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        ModeChain(option.legs.map { it.mode }, size = 28.dp)
+                    }
+                }
+                Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceVariant).padding(Space.lg)) {
+                    Stat("Travel time", minutesLabel(option.minutes))
+                    Stat("Fare", fareLabel(option.fareCentavos))
+                    Stat("Walking", distanceLabel(option.walkingMetres))
+                }
+                if (option.mode == TravelMode.BUS) {
+                    Banner("Bus stop positions are approximate. Step-by-step guidance and saving aren't available for bus routes yet.", tone = Tone.Warning, title = "Experimental estimate")
+                }
+                LegTimeline(option, campusName)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Column {
+                    Row(
+                        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
+                            .padding(vertical = Space.xs),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Good to know", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        androidx.compose.material3.IconButton(onClick = { notesOpen = !notesOpen }) {
+                            Icon(if (notesOpen) Icons.Default.ExpandLess else Icons.Default.ExpandMore, if (notesOpen) "Hide notes" else "Show notes")
+                        }
+                    }
+                    if (notesOpen) {
+                        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                            option.notes.forEach { note ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                                    Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            Text("Map data © OpenStreetMap contributors", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(
+                Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Space.page, vertical = Space.md),
+                horizontalArrangement = Arrangement.spacedBy(Space.md),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val canSave = option.mode != TravelMode.BUS
+                if (saved) {
+                    FilledIconButton(onClick = {}, modifier = Modifier.size(54.dp), colors = IconButtonDefaults.filledIconButtonColors()) {
+                        Icon(Icons.Default.Bookmark, "Saved")
+                    }
+                } else {
+                    OutlinedIconButton(onClick = { saved = vm.saveSelected(option) }, enabled = canSave, modifier = Modifier.size(54.dp)) {
+                        Icon(Icons.Default.BookmarkBorder, "Save route")
+                    }
+                }
+                PrimaryButton(
+                    text = if (option.navigable) "Start" else "Guidance unavailable",
+                    onClick = { vm.startNavigation(option); onStartNavigation() },
+                    enabled = option.navigable,
+                    icon = Icons.Default.Navigation,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}

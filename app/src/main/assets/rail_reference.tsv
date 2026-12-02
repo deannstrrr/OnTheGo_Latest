@@ -1,0 +1,14 @@
+# Approximate station reference points; not entrances or routing nodes.
+NODE	mrt_north	MRT-3 North Avenue	14.652444	121.032167
+NODE	lrt_balintawak	LRT-1 Balintawak	14.6574	121.004
+NODE	lrt_fpj	LRT-1 Fernando Poe Jr.	14.6575	121.022
+NODE	lrt_anonas	LRT-2 Anonas	14.628000	121.064694
+NODE	lrt_katipunan	LRT-2 Katipunan	14.6310972	121.0729583
+# Additional approximate references: themetromap.com station pages; GMA Kamuning Wikipedia.
+NODE	mrt_quezon	MRT-3 Quezon Avenue	14.6425	121.0387
+NODE	mrt_kamuning	MRT-3 GMA-Kamuning	14.6351444	121.0433611
+NODE	mrt_cubao	MRT-3 Araneta-Cubao	14.6195	121.0511
+NODE	mrt_santolan	MRT-3 Santolan-Annapolis	14.6080	121.0564
+NODE	lrt_gilmore	LRT-2 Gilmore	14.6135	121.0341
+NODE	lrt_betty	LRT-2 Betty Go-Belmonte	14.6186	121.0427
+NODE	lrt_cubao	LRT-2 Araneta Center-Cubao	14.6227	121.0526

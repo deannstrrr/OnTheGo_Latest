@@ -1,0 +1,2 @@
+# Phase 7.1 — multimodal integration test pilot
+Adds a separate synthetic transfer network in the existing simulation screen. Existing simple simulation and online planner remain unchanged. No real stops, service, transfer paths or fares have been verified. The production network remains empty. Synthetic Fastest: 23/24 min, PHP56; Cheapest: 45/47 min, PHP35 (Interweave/Glitch Tower). Eight offline checks passed. Android build not performed. No additional Directions calls.

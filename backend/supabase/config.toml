@@ -1,0 +1,18 @@
+# Minimal Supabase CLI config for the OnTheGo routing backend.
+# Run `supabase link --project-ref <ref>` before deploying.
+
+[auth]
+# The app signs each install in anonymously; no email, password or personal data.
+enable_anonymous_sign_ins = true
+
+[auth.rate_limit]
+# Anonymous sign-ins per hour per IP address.
+anonymous_users = 30
+
+[functions.walk-route]
+# The function verifies the session itself (works with both legacy and asymmetric JWT signing keys).
+verify_jwt = false
+
+[functions.sync-reference-images]
+# Protected by the x-sync-secret header instead of a user session.
+verify_jwt = false

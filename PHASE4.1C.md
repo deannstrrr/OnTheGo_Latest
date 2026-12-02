@@ -1,0 +1,1 @@
+Phase 4.1C: three historical corridor candidates, not active service assertions. Existing schema unchanged; seed inserts are idempotent. No verified stops, signboards or fares added. See source URLs in directory. Full Android build not tested.

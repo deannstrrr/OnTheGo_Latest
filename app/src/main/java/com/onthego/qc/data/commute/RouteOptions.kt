@@ -1,0 +1,177 @@
+package com.onthego.qc.data.commute
+
+import com.onthego.qc.data.reference.ReferenceKeys
+import com.onthego.qc.data.remote.WalkResult
+import com.onthego.qc.domain.model.JourneyEstimate
+import com.onthego.qc.domain.model.Ranking
+import com.onthego.qc.domain.model.rankJourneys
+import org.osmdroid.util.GeoPoint
+import kotlin.math.abs
+import kotlin.math.ceil
+
+/** A leg as followed during guidance. */
+data class NavigationLeg(val instruction: String, val points: List<GeoPoint>, val metres: Double, val seconds: Double, val walking: Boolean, val photoKeys: List<String> = emptyList())
+
+enum class TravelMode(val label: String) { WALK("Walk"), RAIL("Rail"), BUS("Bus") }
+
+enum class RouteBadge { BEST, FASTEST, CHEAPEST, EXPERIMENTAL, OVER_LIMIT }
+
+/** One leg of a route option. `schematic` legs draw stop-to-stop lines, not real track/road geometry. */
+data class RouteLeg(
+    val mode: TravelMode,
+    val title: String,
+    val detail: String,
+    val points: List<GeoPoint>,
+    val metres: Double,
+    val seconds: Double,
+    val schematic: Boolean = false,
+    /** Reference photo places to show for this leg (see ReferenceKeys). */
+    val photoKeys: List<String> = emptyList(),
+)
+
+data class RouteOption(
+    val id: String,
+    val mode: TravelMode,
+    val title: String,
+    val minutes: Int,
+    val fareCentavos: Int,
+    val walkingMetres: Double,
+    val legs: List<RouteLeg>,
+    val notes: List<String>,
+    val navigable: Boolean,
+    val badges: Set<RouteBadge>,
+) {
+    val withinLimit: Boolean get() = RouteBadge.OVER_LIMIT !in badges
+    val experimental: Boolean get() = RouteBadge.EXPERIMENTAL in badges
+}
+
+private fun minutesOf(seconds: Double) = ceil(seconds / 60.0).toInt()
+
+/**
+ * Turns raw estimates into ranked, display-ready options.
+ * Eligible options (within the walking limit) come first in ranking order, then options over the limit.
+ */
+internal fun buildRouteOptions(
+    campusName: String,
+    direct: WalkResult?,
+    rail: List<RailWalkPreview>,
+    bus: BusWalkEstimate?,
+    ranking: Ranking,
+    maxWalkingMetres: Double,
+    campusPhotoKey: String = "",
+): List<RouteOption> {
+    val campusKeys = listOf(campusPhotoKey).filter { it.isNotEmpty() }
+    val raw = mutableListOf<Pair<RouteOption, JourneyEstimate>>()
+
+    direct?.let { walk ->
+        val option = RouteOption(
+            id = "WALK",
+            mode = TravelMode.WALK,
+            title = "Walk",
+            minutes = minutesOf(walk.seconds),
+            fareCentavos = 0,
+            walkingMetres = walk.metres,
+            legs = listOf(RouteLeg(TravelMode.WALK, "Walk to $campusName", distanceLabel(walk.metres), walk.points, walk.metres, walk.seconds, photoKeys = campusKeys)),
+            notes = listOf(
+                "Walking path from openrouteservice. Campus entrance is not verified.",
+                "No live traffic or crossing information.",
+            ),
+            navigable = true,
+            badges = emptySet(),
+        )
+        raw += option to JourneyEstimate("WALK", walk.seconds, walk.metres, 0)
+    }
+
+    val pickRail = rail.filter { it.access.metres + it.exit.metres <= maxWalkingMetres }.let { rankRailPreviews(it, ranking) }
+        ?: rankRailPreviews(rail, ranking)
+    pickRail?.let { r ->
+        val stations = abs(r.from - r.to)
+        val rideSeconds = (5 + 3 * stations) * 60.0
+        val walking = r.access.metres + r.exit.metres
+        val option = RouteOption(
+            id = "RAIL",
+            mode = TravelMode.RAIL,
+            title = r.line.label,
+            minutes = r.minutes,
+            fareCentavos = r.fare,
+            walkingMetres = walking,
+            legs = listOf(
+                RouteLeg(TravelMode.WALK, "Walk to ${r.board.label}", distanceLabel(r.access.metres), r.access.points, r.access.metres, r.access.seconds, photoKeys = listOf(ReferenceKeys.station(r.board.label))),
+                RouteLeg(
+                    TravelMode.RAIL,
+                    "${r.line.label}: ${r.line.stations[r.from]} → ${r.line.stations[r.to]}",
+                    "$stations ${if (stations == 1) "stop" else "stops"} • includes about 5 min wait",
+                    r.railPoints, r.railMetres, rideSeconds, schematic = true,
+                    photoKeys = listOf(ReferenceKeys.route(r.line.name.lowercase() + "-qc"), ReferenceKeys.station(r.alight.label)),
+                ),
+                RouteLeg(TravelMode.WALK, "Walk to $campusName", distanceLabel(r.exit.metres), r.exit.points, r.exit.metres, r.exit.seconds, photoKeys = campusKeys),
+            ),
+            notes = listOf(
+                "Ride time assumes a 5-minute wait plus 3 minutes per station. Not timetable data.",
+                "Regular single-journey fare. Student and senior discounts may apply at the station.",
+                "The line on the map shows station order, not the actual track.",
+            ),
+            navigable = true,
+            badges = emptySet(),
+        )
+        raw += option to JourneyEstimate("RAIL", r.minutes * 60.0, walking, r.fare)
+    }
+
+    bus?.let { b ->
+        val c = b.candidate
+        val stopsBetween = c.to - c.from
+        val rideSeconds = b.estimate.seconds - b.access.seconds - b.exit.seconds
+        val busPoints = listOfNotNull(b.access.points.lastOrNull(), b.exit.points.firstOrNull())
+        val option = RouteOption(
+            id = "BUS",
+            mode = TravelMode.BUS,
+            title = "Q City Bus ${c.route.number}",
+            minutes = minutesOf(b.estimate.seconds),
+            fareCentavos = 0,
+            walkingMetres = b.estimate.walkingMetres,
+            legs = listOf(
+                RouteLeg(TravelMode.WALK, "Walk to ${c.route.stops[c.from]}", distanceLabel(b.access.metres), b.access.points, b.access.metres, b.access.seconds, photoKeys = listOf(ReferenceKeys.busStop(c.route.stops[c.from]))),
+                RouteLeg(
+                    TravelMode.BUS,
+                    "Route ${c.route.number}: ${c.route.stops[c.from]} → ${c.route.stops[c.to]}",
+                    "$stopsBetween ${if (stopsBetween == 1) "stop" else "stops"} • includes about 10 min wait",
+                    busPoints, busPoints.zipWithNext().sumOf { (x, y) -> x.distanceToAsDouble(y) }, rideSeconds, schematic = true,
+                    photoKeys = listOf(ReferenceKeys.qCityBus(c.route.number), ReferenceKeys.busStop(c.route.stops[c.to])),
+                ),
+                RouteLeg(TravelMode.WALK, "Walk to $campusName", distanceLabel(b.exit.metres), b.exit.points, b.exit.metres, b.exit.seconds, photoKeys = campusKeys),
+            ),
+            notes = listOf(
+                "Bus stop positions come from address lookup and are approximate.",
+                "Assumes a 10-minute wait and 5 minutes between published stops. Not live arrivals.",
+                "Free under the Q City Bus program. Check the city's latest service advisory.",
+                "Step-by-step guidance is not available for bus routes yet.",
+            ),
+            navigable = false,
+            badges = setOf(RouteBadge.EXPERIMENTAL),
+        )
+        raw += option to b.estimate
+    }
+
+    val eligibleOrder = rankJourneys(raw.map { it.second }, ranking, maxWalkingMetres).map { it.id }
+    val overOrder = rankJourneys(raw.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
+    val byId = raw.associate { it.first.id to it.first }
+    val eligible = eligibleOrder.mapNotNull { byId[it] }
+    val fastest = eligible.minWithOrNull(compareBy<RouteOption> { it.minutes }.thenBy { it.fareCentavos })?.id
+    val cheapest = eligible.minWithOrNull(compareBy<RouteOption> { it.fareCentavos }.thenBy { it.minutes })?.id
+
+    return eligible.mapIndexed { index, option ->
+        val badges = option.badges.toMutableSet()
+        if (index == 0) badges += RouteBadge.BEST
+        else {
+            if (option.id == fastest) badges += RouteBadge.FASTEST
+            if (option.id == cheapest) badges += RouteBadge.CHEAPEST
+        }
+        option.copy(badges = badges)
+    } + overOrder.mapNotNull { byId[it] }.map { it.copy(badges = it.badges + RouteBadge.OVER_LIMIT) }
+}
+
+fun distanceLabel(metres: Double): String =
+    if (metres < 1000) "${(metres / 10).toInt() * 10} m" else String.format(java.util.Locale.US, "%.1f km", metres / 1000)
+
+fun fareLabel(centavos: Int): String =
+    if (centavos == 0) "Free" else String.format(java.util.Locale.US, "₱%.2f", centavos / 100.0)

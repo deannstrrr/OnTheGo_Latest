@@ -1,0 +1,12 @@
+# Synthetic test data only; not geographic or transport evidence.
+NODE	origin	Demo origin	14.63	121.04
+NODE	fast	Demo paid stop	14.631	121.04
+NODE	cheap	Demo free stop	14.632	121.04
+NODE	ciit1	CIIT Interweave	14.633	121.04
+NODE	ciit2	CIIT Glitch Tower	14.634	121.04
+EDGE	origin	fast	WALK	Demo walk	5	300	0	true	true	https://example.invalid/simulation
+EDGE	origin	cheap	WALK	Demo walk	10	600	0	true	true	https://example.invalid/simulation
+EDGE	fast	ciit1	BUS	Demo paid service	10	1000	2500	true	true	https://example.invalid/simulation
+EDGE	fast	ciit2	BUS	Demo paid service	12	1200	2500	true	true	https://example.invalid/simulation
+EDGE	cheap	ciit1	BUS	Demo free service	25	1500	0	true	true	https://example.invalid/simulation
+EDGE	cheap	ciit2	BUS	Demo free service	28	1700	0	true	true	https://example.invalid/simulation

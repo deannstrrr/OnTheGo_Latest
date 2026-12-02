@@ -1,0 +1,1 @@
+Location hotfix: GPS and network providers, recent cached fix explicitly labeled, permission/retry control, stale fix removal, blue location marker and initial centering. No Directions API changes. Android build and device testing required.

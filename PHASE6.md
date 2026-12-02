@@ -1,0 +1,1 @@
+Phase 6 navigation preview: selected online journey, manual leg confirmation, foreground GPS marker, endpoint proximity, planned remaining leg totals. No new Directions requests. No automatic rerouting, turn-by-turn, background tracking, live ETA or verified transportation additions. Android build/device testing pending.

@@ -1,0 +1,1 @@
+Phase 7 pilot: local saved estimate summaries, navigation-start history, persistent ranking and walking preferences. Up to 50 records per list. No exact origin, geometry or API key persisted by the new feature. No route replay or completed-trip detection. No new API requests or dependencies. Android build/device testing pending. Transit and traffic integration remain outstanding.

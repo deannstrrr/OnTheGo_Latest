@@ -1,0 +1,9 @@
+local.properties
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+backend/supabase/.temp/
+backend/supabase/.env
+node_modules/

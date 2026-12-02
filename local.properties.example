@@ -1,0 +1,3 @@
+# Copy to local.properties (do not commit). Android Studio adds sdk.dir automatically.
+onthego.backendUrl=https://<your-project-ref>.supabase.co
+onthego.publishableKey=<Supabase publishable key, sb_publishable_... (public client key, NOT the openrouteservice key)>

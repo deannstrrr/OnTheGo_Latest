@@ -1,0 +1,2 @@
+# Phase 4.3B.2 — railway reference extension
+Regular single journey fares only. LRT-1: https://ppp.gov.ph/wp-content/uploads/2014/08/LRT1_2025-Fare-Matrix-16.25_SJT.pdf ; LRT-2: https://www.lrta.gov.ph/wp-content/uploads/2025/06/Citizens-Charter-Handbook-2025-2nd-Edition.pdf . Discount notice: https://www.lrta.gov.ph/tickets-and-fares/ . MRT-3 inherited from previous release. No live prices, no new coordinates, no transfer routing or campus walking links. Production graph unchanged. Android build not verified.

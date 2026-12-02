@@ -1,0 +1,2 @@
+# Railway reference pilot
+Adds selectable MRT-3 station pairs, ordered stops in both directions and a single regular fare per trip. Source: https://www.dotrmrt3.gov.ph/fare-matrix.pdf . Promotional discounts are not computed. No live availability or walking paths inferred. Five geographic references retained; production graph unchanged. Other lines and campus routing remain incomplete. Run tests/RailPilotSmoke.kt with RailPilot.kt using kotlinc. Android build not tested.

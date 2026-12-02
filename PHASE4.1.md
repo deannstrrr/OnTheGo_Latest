@@ -1,0 +1,1 @@
+Phase 4.1A: eight official Q City Bus corridors and two outbound procurement stop references. Existing Room schema retained; seed is idempotent. No routing edges activated: coordinates, current schedules, walking access and eligibility remain unverified. Replace project or only TransitDatabase.kt and TransitScreen.kt if ranking update already installed. Android build not tested.

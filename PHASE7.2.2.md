@@ -1,0 +1,1 @@
+Experimental automatic bus comparison in online Find commute. One nearest outbound pair, two additional walking requests maximum (11 total). Geocoded stops not validated. Scenario assumes 10 min wait and 5 min per stop interval; not live ETA. Bus is excluded from navigation and saved recommendations. Existing reference panels remain. No backend changes.

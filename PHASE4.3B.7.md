@@ -1,0 +1,2 @@
+# Phase 4.3B.7 — API conservation
+Session-only exact-coordinate walking cache, 15 minute TTL, 64 entries; cleared on key change or consent withdrawal. Ranking changes reuse evaluated candidates and retain key. HTTP 429 stops current preview. No automatic retry. Existing busy guard retained. Origin/destination changes reset screen state. No verified production activation, interchange, or boundary validation added. Android build and live API testing pending.
