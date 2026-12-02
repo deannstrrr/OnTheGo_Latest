@@ -159,7 +159,7 @@ private fun AppNavHost(nav: NavHostController, vm: CommuteViewModel, wide: Boole
             if (legs == null) {
                 androidx.compose.runtime.LaunchedEffect(Unit) { nav.popBackStack() }
             } else {
-                NavigationScreen(legs, vm.search?.campus?.title.orEmpty(), onEnd = { vm.endNavigation(); nav.popBackStack() })
+                NavigationScreen(legs, vm.search?.campus?.title.orEmpty(), vm::rerouteWalking, onEnd = { vm.endNavigation(); nav.popBackStack() })
             }
         }
         composable(Routes.TRIPS) { TripsScreen(onPlan = { nav.navigateTopLevel(Routes.HOME) }) }

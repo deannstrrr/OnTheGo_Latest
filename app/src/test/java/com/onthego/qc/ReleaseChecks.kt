@@ -1,0 +1,58 @@
+package com.onthego.qc
+
+import com.onthego.qc.data.commute.outsideWalkingPath
+import com.onthego.qc.domain.model.*
+import java.io.File
+import org.junit.Test
+import org.osmdroid.util.GeoPoint
+
+class ReleaseChecks {
+    @Test fun domainSmokeScripts() {
+        listOf(
+            "BusAdaptive", "BusGeography", "BusReference", "Engine", "Geography",
+            "JourneyPolicy", "Multimodal", "OnlineChoice", "RailLine", "RailNetwork", "RailPilot", "RouteOptions",
+        ).forEach { name ->
+            val entry = Class.forName("${name}SmokeKt").declaredMethods.single { it.name == "main" && it.parameterCount == 0 }
+            entry.invoke(null)
+        }
+    }
+
+    @Test fun directionalBusTransferKeepsWholeRides() {
+        val first = BusReference(4, listOf("First", "Intermediate", "Hub"), "")
+        val second = BusReference(6, listOf("Hub", "Final"), "", inbound = true)
+        val origin = BusPoint(14.700, 121.040)
+        val hub = BusPoint(14.665, 121.050)
+        val campus = BusPoint(14.630, 121.040)
+        val points = mapOf(
+            (4 to 0) to origin, (4 to 1) to BusPoint(14.682, 121.045), (4 to 2) to hub,
+            (-6 to 0) to hub, (-6 to 1) to campus,
+        )
+        val result = busTransfers(origin, campus, listOf(first, second), points).single()
+        check(result.first.from == 0 && result.first.to == 2)
+        check(result.second.from == 0 && result.second.to == 1)
+        check(result.gapMetres == 0.0)
+        check(busTransfers(campus, origin, listOf(first, second), points).isEmpty())
+    }
+
+    @Test fun walkingDeviationUsesSegmentsAndAccuracy() {
+        val path = listOf(GeoPoint(14.63, 121.04), GeoPoint(14.64, 121.04))
+        check(!outsideWalkingPath(GeoPoint(14.635, 121.04), path, 10.0))
+        check(outsideWalkingPath(GeoPoint(14.635, 121.041), path, 10.0))
+        check(!outsideWalkingPath(GeoPoint(14.635, 121.0405), path, 30.0))
+        check(!outsideWalkingPath(GeoPoint(14.635, 121.041), emptyList(), 10.0))
+    }
+
+    @Test fun packagedDatasetHasUniqueDirectionalEdges() {
+        val assets = File("src/main/assets").takeIf { it.isDirectory } ?: File("app/src/main/assets")
+        val road = RoutingNetwork.parse(assets.resolve("routing_network.tsv").readText())
+        check(road.nodes.isNotEmpty())
+        check(road.edges.size == road.edges.distinctBy { Triple(it.from, it.to, it.service) }.size)
+        check(road.edges.all { it.metres > 0 && it.fareCentavos != null && it.service.isNotBlank() })
+        check(road.nodes.all { it.lat in 14.55..14.80 && it.lon in 120.95..121.16 })
+        check(RoutingNetwork.parse(assets.resolve("rail_reference.tsv").readText()).nodes.isNotEmpty())
+        val directions = BusReferences.directions
+        check(directions.map { it.directionKey }.distinct().size == directions.size)
+        check(directions.map { it.number }.toSet() == (1..8).toSet())
+        check(directions.all { it.stops.size == it.stops.distinct().size && it.source.startsWith("https://") })
+    }
+}

@@ -1,6 +1,7 @@
 package com.onthego.qc.data.commute
 
 import com.onthego.qc.domain.model.RoutingNetwork
+import com.onthego.qc.data.remote.RoutingProblem
 import com.onthego.qc.data.remote.WalkResult
 import org.osmdroid.util.GeoPoint
 
@@ -71,7 +72,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
                 RouteLeg(mode, "Look for ${serviceLabel(edge.service)} near $board; ask to alight near $alight", "Estimated 5 min wait", corridorPoints(edge.from, edge.to), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
                 RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds)),
             listOf("Corroborated corridor, not confirmed current operation. Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map connects approximate corridor anchors, not actual road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
-        } catch (e: java.io.IOException) { null }
+        } catch (e: RoutingProblem.NoRoute) { null } catch (e: RoutingProblem.OutOfArea) { null }
         }
         options
     }
@@ -108,7 +109,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
             legs.add(RouteLeg(bm, "Look for ${serviceLabel(b.service)}; alight near ${nodes.getValue(b.to).label}", "Estimated 5 min wait", corridorPoints(b.from, b.to), b.metres.toDouble(), b.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
             legs.add(RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds))
             RouteOption("transfer_${a.service}_${a.from}_${a.to}_${b.service}_${b.from}_${b.to}", am, "${serviceLabel(a.service)} + ${serviceLabel(b.service)}", kotlin.math.ceil((access.seconds + (transfer?.seconds ?: 0.0) + exit.seconds + (a.minutes+b.minutes)*60 + 600)/60).toInt(), requireNotNull(a.fareCentavos)+requireNotNull(b.fareCentavos), access.metres+(transfer?.metres ?: 0.0)+exit.metres, legs, listOf("Experimental transfer; current operation unconfirmed. Confirm designated loading areas and direction within approximate 100 m zones. Fares, waits and vehicle paths are estimated."), false, setOf(RouteBadge.EXPERIMENTAL))
-        } catch (e: java.io.IOException) { null }
+        } catch (e: RoutingProblem.NoRoute) { null } catch (e: RoutingProblem.OutOfArea) { null }
     }
     return direct + combined
 }

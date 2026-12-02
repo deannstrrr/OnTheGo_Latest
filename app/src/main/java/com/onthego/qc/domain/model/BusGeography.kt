@@ -12,12 +12,12 @@ data class BusCandidate(val route: BusReference, val from: Int, val to: Int, val
 fun busCandidates(origin: BusPoint, campus: BusPoint, routes: List<BusReference>, points: Map<Pair<Int,Int>,BusPoint>, radius: Double = 1500.0): List<BusCandidate> {
     if (!origin.valid() || !campus.valid() || !radius.isFinite() || radius < 0) return emptyList()
     return routes.flatMap { r -> r.stops.indices.flatMap stops@{ i ->
-        val a = points[r.number to i]?.takeIf { it.valid() } ?: return@stops emptyList<BusCandidate>()
+        val a = points[r.directionKey to i]?.takeIf { it.valid() } ?: return@stops emptyList<BusCandidate>()
         val access = origin.distance(a)
         (i+1 until r.stops.size).mapNotNull { j ->
-            val b = points[r.number to j]?.takeIf { it.valid() } ?: return@mapNotNull null
+            val b = points[r.directionKey to j]?.takeIf { it.valid() } ?: return@mapNotNull null
             val exit = campus.distance(b)
-            if (access <= radius && exit <= radius && a.distance(b) > 50) BusCandidate(r,i,j,access,exit,(i..j).mapNotNull { points[r.number to it]?.takeIf { p -> p.valid() } }.zipWithNext().sumOf { (x,y) -> x.distance(y) } * 1.2) else null
+            if (access <= radius && exit <= radius && a.distance(b) > 50) BusCandidate(r,i,j,access,exit,busCorridorMetres(r, i, j, points)) else null
         }
     } }.sortedBy { it.access + it.exit }
 }
@@ -31,13 +31,18 @@ fun busScenario(c: BusCandidate, accessSeconds: Double, exitSeconds: Double, wal
 }
 
  data class BusDiscovery(val points: Map<Pair<Int,Int>,BusPoint>, val radius: Double, val candidates: List<BusCandidate>, val nearestAccess: Double?, val nearestExit: Double?) {
-    fun status(): String = "${points.size}/${BusReferences.routes.sumOf { it.stops.size }} approximate stop lookups returned. ${candidates.size} outbound candidate pairs within ${radius/1000} km at each end. Nearest possible boarding: ${nearestAccess?.toInt()?.let { "$it m" } ?: "unknown"}; nearest possible alighting: ${nearestExit?.toInt()?.let { "$it m" } ?: "unknown"}."
+    fun status(): String = "${points.size}/${BusReferences.directions.sumOf { it.stops.size }} approximate stop lookups returned. ${candidates.size} directional candidate pairs within ${radius/1000} km at each end. Nearest possible boarding: ${nearestAccess?.toInt()?.let { "$it m" } ?: "unknown"}; nearest possible alighting: ${nearestExit?.toInt()?.let { "$it m" } ?: "unknown"}."
 }
 fun discoverBusPairs(origin: BusPoint, campus: BusPoint, routes: List<BusReference>, points: Map<Pair<Int,Int>,BusPoint>): BusDiscovery {
     val radii = listOf(1500.0,2500.0,4000.0)
     val attempts = radii.map { it to busCandidates(origin,campus,routes,points,it) }
     val (radius,candidates) = attempts.firstOrNull { it.second.isNotEmpty() } ?: attempts.last()
-    val access = routes.flatMap { r -> (0 until r.stops.lastIndex).mapNotNull { points[r.number to it]?.takeIf { p -> p.valid() } } }.minOfOrNull { origin.distance(it) }
-    val exit = routes.flatMap { r -> (1 until r.stops.size).mapNotNull { points[r.number to it]?.takeIf { p -> p.valid() } } }.minOfOrNull { campus.distance(it) }
+    val access = routes.flatMap { r -> (0 until r.stops.lastIndex).mapNotNull { points[r.directionKey to it]?.takeIf { p -> p.valid() } } }.minOfOrNull { origin.distance(it) }
+    val exit = routes.flatMap { r -> (1 until r.stops.size).mapNotNull { points[r.directionKey to it]?.takeIf { p -> p.valid() } } }.minOfOrNull { campus.distance(it) }
     return BusDiscovery(points,radius,candidates,access,exit)
 }
+
+
+internal fun busCorridorMetres(route: BusReference, from: Int, to: Int, points: Map<Pair<Int, Int>, BusPoint>) =
+    (from..to).mapNotNull { points[route.directionKey to it]?.takeIf { point -> point.valid() } }
+        .zipWithNext().sumOf { (a, b) -> a.distance(b) } * 1.2

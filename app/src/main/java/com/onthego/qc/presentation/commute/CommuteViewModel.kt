@@ -17,6 +17,7 @@ import com.onthego.qc.data.commute.BusWalkEstimate
 import com.onthego.qc.data.commute.RailWalkPreview
 import com.onthego.qc.data.commute.RouteOption
 import com.onthego.qc.data.commute.TravelMode
+import com.onthego.qc.data.commute.buildBusTransferOptions
 import com.onthego.qc.data.commute.buildBusWalkEstimate
 import com.onthego.qc.data.commute.buildRailWalkPreview
 import com.onthego.qc.data.commute.roadOptions
@@ -69,6 +70,7 @@ data class SearchState(
     val rail: ModeResult<List<RailWalkPreview>> = ModeResult.Loading,
     val bus: ModeResult<BusWalkEstimate> = ModeResult.Loading,
     val road: ModeResult<List<RouteOption>> = ModeResult.Loading,
+    val busTransfers: List<RouteOption> = emptyList(),
 ) {
     val running: Boolean get() = listOf(walk, rail, bus, road).any { it is ModeResult.Loading }
     fun of(mode: TravelMode): ModeResult<*> = when (mode) {
@@ -148,7 +150,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             ranking,
             maxWalkingMetres,
             ReferenceKeys.campus(s.campus),
-            (s.road as? ModeResult.Ready)?.value.orEmpty(),
+            (s.road as? ModeResult.Ready)?.value.orEmpty() + s.busTransfers,
         )
     }
     val selected: RouteOption? get() = options.firstOrNull { it.id == selectedId }
@@ -242,7 +244,7 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
             launch {
                 val result = attempt {
                     val network = getApplication<Application>().assets.open("routing_network.tsv").bufferedReader().use { RoutingNetwork.parse(it.readText()) }
-                    // Only manually reviewed production links are eligible under ROAD_SOURCE_APPROVAL.md.
+                    // Historical inventory stays outside the runtime network.
                     roadOptions(network, origin, end, target.title) { a, b -> walkCache.get(a, b) }
                 }
                 search = search?.copy(road = if (result is ModeResult.Ready && result.value.isEmpty()) ModeResult.Unavailable("No reviewed road service available for this trip yet.") else result)
@@ -270,6 +272,10 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
                     ModeResult.Loading -> ModeResult.Loading
                 }
                 search = search?.copy(bus = bus)
+                val transfers = attempt {
+                    buildBusTransferOptions(busLookup, origin, end, target.title, walkCache::get)
+                }
+                if (transfers is ModeResult.Ready) search = search?.copy(busTransfers = transfers.value)
             }
         }
     }
@@ -297,6 +303,15 @@ class CommuteViewModel(app: Application) : AndroidViewModel(app) {
         library.add("history", option.toRecord(target))
         navigation = option.legs.map { NavigationLeg(it.title, it.points, it.metres, it.seconds, it.mode == TravelMode.WALK, it.photoKeys) }
         refreshPhotos() // renews the image token for long trips (manifest stays cached)
+    }
+
+    suspend fun rerouteWalking(leg: NavigationLeg, from: GeoPoint): NavigationLeg? {
+        if (!leg.walking) return null
+        val end = leg.points.lastOrNull() ?: return null
+        return when (val result = attempt { walkCache.get(from, end) }) {
+            is ModeResult.Ready -> result.value.let { leg.copy(points = it.points, metres = it.metres, seconds = it.seconds) }
+            else -> null
+        }
     }
 
     fun endNavigation() {

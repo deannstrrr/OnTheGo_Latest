@@ -133,10 +133,10 @@ internal fun buildRouteOptions(
             fareCentavos = 0,
             walkingMetres = b.estimate.walkingMetres,
             legs = listOf(
-                RouteLeg(TravelMode.WALK, "Walk to ${c.route.stops[c.from]}", distanceLabel(b.access.metres), b.access.points, b.access.metres, b.access.seconds, photoKeys = listOf(ReferenceKeys.busStop(c.route.stops[c.from]))),
+                RouteLeg(TravelMode.WALK, "Walk to ${c.route.stops[c.from]} (approx. 100 m zone)", distanceLabel(b.access.metres), b.access.points, b.access.metres, b.access.seconds, photoKeys = listOf(ReferenceKeys.busStop(c.route.stops[c.from]))),
                 RouteLeg(
                     TravelMode.BUS,
-                    "Route ${c.route.number}: ${c.route.stops[c.from]} → ${c.route.stops[c.to]}",
+                    "Q City Bus ${c.route.number} toward ${c.route.stops.last()}: ${c.route.stops[c.from]} → ${c.route.stops[c.to]}",
                     "$stopsBetween ${if (stopsBetween == 1) "stop" else "stops"} • estimated wait 10 min · ride ${minutesOf((rideSeconds-600).coerceAtLeast(0.0))} min",
                     busPoints, c.rideMetres ?: busPoints.zipWithNext().sumOf { (x, y) -> x.distanceToAsDouble(y) }, rideSeconds, schematic = true, waitSeconds = 600.0,
                     photoKeys = listOf(ReferenceKeys.qCityBus(c.route.number), ReferenceKeys.busStop(c.route.stops[c.to])),

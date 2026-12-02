@@ -63,20 +63,30 @@ import com.onthego.qc.core.theme.ModeColors
 import com.onthego.qc.core.theme.Space
 import com.onthego.qc.data.commute.NavigationLeg
 import com.onthego.qc.data.commute.distanceLabel
+import com.onthego.qc.data.commute.outsideWalkingPath
 import org.osmdroid.util.GeoPoint
 import kotlin.math.ceil
 
 private enum class GpsStatus { Waiting, Cached, Live, NoPermission, ProvidersOff, Unavailable, Expired }
 
-/** Leg-by-leg guidance with a foreground GPS marker. Steps advance on user confirmation; no rerouting. */
+/** Leg-by-leg guidance with foreground GPS and walking path recovery. */
 @Composable
-fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -> Unit) {
+fun NavigationScreen(legs: List<NavigationLeg>, destination: String, rerouteWalking: suspend (NavigationLeg, GeoPoint) -> NavigationLeg?, onEnd: () -> Unit) {
     val context = LocalContextCompat()
     var index by remember(legs) { mutableIntStateOf(0) }
     var fix by remember(legs) { mutableStateOf<Location?>(null) }
     var status by remember { mutableStateOf(GpsStatus.Waiting) }
     var retry by remember { mutableIntStateOf(0) }
-    val leg = legs.getOrNull(index)
+    val plannedLeg = legs.getOrNull(index)
+    var replacement by remember(legs, index) { mutableStateOf<NavigationLeg?>(null) }
+    var rerouteStatus by remember(legs, index) { mutableStateOf<String?>(null) }
+    var lastAttempt by remember(legs, index) { mutableStateOf<Long?>(null) }
+    var deviation by remember(legs, index) { mutableStateOf<GeoPoint?>(null) }
+    var offPathFixes by remember(legs, index) { mutableIntStateOf(0) }
+    val leg = replacement ?: plannedLeg
+    val guidedLegs = if (replacement == null) legs else legs.mapIndexed { i, original ->
+        if (i == index) leg ?: original else original
+    }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { retry++ }
 
     DisposableEffect(legs, index, retry) {
@@ -118,6 +128,31 @@ fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -
         if (fix === current) { fix = null; status = GpsStatus.Expired }
     }
 
+    LaunchedEffect(legs, index, deviation) {
+        val start = deviation ?: return@LaunchedEffect
+        val current = leg ?: return@LaunchedEffect
+        lastAttempt = android.os.SystemClock.elapsedRealtime()
+        rerouteStatus = "Updating walking path…"
+        val updated = rerouteWalking(current, start)
+        if (updated != null) replacement = updated
+        rerouteStatus = if (updated == null) "Couldn't update the walking path. Follow the map or try again from a safe location." else "Walking path updated"
+        deviation = null
+    }
+
+    LaunchedEffect(fix, leg) {
+        val current = fix ?: return@LaunchedEffect
+        if (leg?.walking != true || status != GpsStatus.Live || !current.hasAccuracy() || current.accuracy > 30) return@LaunchedEffect
+        if (deviation != null || lastAttempt?.let { android.os.SystemClock.elapsedRealtime() - it < 60_000 } == true) return@LaunchedEffect
+        val point = GeoPoint(current.latitude, current.longitude)
+        if (outsideWalkingPath(point, leg.points, current.accuracy.toDouble())) {
+            offPathFixes++
+            if (offPathFixes >= 3) {
+                offPathFixes = 0
+                deviation = point
+            }
+        } else offPathFixes = 0
+    }
+
     if (leg == null) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(Space.page), verticalArrangement = Arrangement.Center) {
             EmptyState(Icons.Default.Flag, "You've arrived", "Trip to $destination complete.", tone = Tone.Success, actionLabel = "Done", onAction = onEnd)
@@ -127,7 +162,7 @@ fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -
 
     val location = fix
     val userPoint = location?.let { GeoPoint(it.latitude, it.longitude) }
-    val paths = legs.mapIndexed { i, l ->
+    val paths = guidedLegs.mapIndexed { i, l ->
         val base = if (l.walking) ModeColors.Walk else ModeColors.Rail
         MapPath(l.points, if (i == index) base else base.copy(alpha = 0.35f), dashed = !l.walking)
     }
@@ -135,11 +170,11 @@ fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -
         leg.points.lastOrNull()?.let { add(MapPin(it, if (index == legs.lastIndex) PinKind.DESTINATION else PinKind.STOP, "Step end", if (leg.walking) ModeColors.Walk else ModeColors.Rail)) }
         userPoint?.let { add(MapPin(it, PinKind.USER, "You")) }
     }
-    val distance = userPoint?.distanceToAsDouble(leg.points.last())
+    val distance = userPoint?.let { point -> leg.points.lastOrNull()?.let(point::distanceToAsDouble) }
     val near = location != null && location.hasAccuracy() && location.accuracy <= 30 && distance != null && distance <= 40 && status == GpsStatus.Live
 
     Box(Modifier.fillMaxSize()) {
-        OtgMap(paths, pins, Modifier.fillMaxSize(), fitPaddingDp = 64, cameraKey = index)
+        OtgMap(paths, pins, Modifier.fillMaxSize(), fitPaddingDp = 64, cameraKey = index to replacement)
         Surface(
             onClick = onEnd,
             modifier = Modifier.statusBarsPadding().padding(Space.md).size(44.dp),
@@ -162,14 +197,15 @@ fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -
                 LinearProgressIndicator(progress = { (index + 1f) / legs.size }, modifier = Modifier.fillMaxWidth())
                 Text(leg.instruction, style = MaterialTheme.typography.headlineSmall)
                 ReferencePhotoStrip(leg.photoKeys, height = 96.dp)
-                val remainingSeconds = legs.drop(index).sumOf { it.seconds }
-                val remainingMetres = legs.drop(index).sumOf { it.metres }
+                val remainingSeconds = guidedLegs.drop(index).sumOf { it.seconds }
+                val remainingMetres = guidedLegs.drop(index).sumOf { it.metres }
                 Text(
                     "${ceil(remainingSeconds / 60).toInt()} min • ${distanceLabel(remainingMetres)} left (planned)" +
                         (distance?.let { " • ${distanceLabel(it)} to step end" } ?: ""),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                rerouteStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 if (near) Banner("You're near the end of this step. Confirm when you're there.", tone = Tone.Success)
                 if (status == GpsStatus.NoPermission || status == GpsStatus.ProvidersOff || status == GpsStatus.Unavailable) {
                     Banner(
@@ -196,7 +232,7 @@ fun NavigationScreen(legs: List<NavigationLeg>, destination: String, onEnd: () -
                     )
                 }
                 Text(
-                    "Guidance follows planned paths only: no rerouting or live traffic. Check entrances and crossings yourself.",
+                    "Walking paths can update when GPS detects a deviation. Confirm stops, entrances and crossings along the way.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
