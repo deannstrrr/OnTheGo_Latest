@@ -60,6 +60,7 @@ internal fun buildRouteOptions(
     maxWalkingMetres: Double,
     campusPhotoKey: String = "",
     road: List<RouteOption> = emptyList(),
+    roadDelayPercent: Int = estimatedRoadDelayPercent(),
 ): List<RouteOption> {
     val campusKeys = listOf(campusPhotoKey).filter { it.isNotEmpty() }
     val raw = mutableListOf<Pair<RouteOption, JourneyEstimate>>()
@@ -156,13 +157,23 @@ internal fun buildRouteOptions(
     road.forEach { option -> raw += option to JourneyEstimate(option.id, option.legs.sumOf { it.seconds }, option.walkingMetres, option.fareCentavos) }
     // A transit detour that takes longer, costs at least as much and requires
     // at least as much walking as the direct walk offers no practical benefit.
-    val practical = raw.filter { (option, estimate) ->
+    val adjusted = raw.map { (option, estimate) ->
+        val roadLegs = setOf(TravelMode.BUS, TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS)
+        val delay = roadDelayPercent.coerceIn(0, 100)
+        if (option.mode !in roadLegs || delay == 0) option to estimate else {
+            val legs = option.legs.map { leg -> if (leg.mode in roadLegs) leg.copy(seconds = leg.seconds * (1 + delay / 100.0)) else leg }
+            val seconds = legs.sumOf { it.seconds }
+            option.copy(minutes = minutesOf(seconds), legs = legs, notes = option.notes + "Includes $delay% estimated road-leg delay (including wait); time-of-day assumption, not live traffic.") to
+                JourneyEstimate(option.id, seconds, option.walkingMetres, option.fareCentavos)
+        }
+    }
+    val practical = adjusted.filter { (option, estimate) ->
         option.mode == TravelMode.WALK || direct == null ||
             estimate.seconds < direct.seconds || estimate.walkingMetres < direct.metres
     }
     val eligibleOrder = rankJourneys(practical.map { it.second }, ranking, maxWalkingMetres).map { it.id }
     val overOrder = rankJourneys(practical.map { it.second }, ranking, Double.POSITIVE_INFINITY).map { it.id }.filterNot { it in eligibleOrder }
-    val byId = raw.associate { it.first.id to it.first }
+    val byId = adjusted.associate { it.first.id to it.first }
     val eligible = eligibleOrder.mapNotNull { byId[it] }
     val recommendable = eligible.filter { !it.experimental && it.navigable }
     val best = recommendable.firstOrNull()?.id
