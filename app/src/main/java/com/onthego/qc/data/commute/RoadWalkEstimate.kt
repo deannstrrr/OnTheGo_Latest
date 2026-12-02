@@ -22,6 +22,10 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         listOf("t210_2110", "t210_2111", "t210_2118", "t210_2119", "t210_2120", "t210_2121", "t210_2122"),
         listOf("t223_2256", "t223_2255", "t223_2254", "t223_2253", "t223_2250", "t223_2251", "t223_2252", "t223_2116", "t223_2115", "t223_2114", "t223_2113", "t223_2111"),
         listOf("m303_2103", "m303_2102", "m303_2101", "m303_4500", "m303_4499", "m303_4497", "m303_4439", "m303_4440", "m303_4436", "m303_4435")
+,
+        listOf("fv_851", "fv_848", "fv_839", "fv_842", "fv_988", "fv_985", "fv_993", "fv_996", "fv_999", "fv_1002", "fv_1005", "fv_1008", "fv_1011", "fv_1014", "fv_2249", "fv_2252", "fv_2114", "fv_2111"),
+        listOf("hist_725430_LTFRB_850", "hist_725430_LTFRB_837", "hist_725430_LTFRB_840", "hist_725430_LTFRB_990", "hist_725430_LTFRB_987", "hist_725430_LTFRB_991", "hist_725430_LTFRB_994", "hist_725430_LTFRB_997", "hist_725430_LTFRB_1000", "hist_725430_LTFRB_1003", "hist_725430_LTFRB_1006", "hist_725430_LTFRB_1009", "hist_725430_LTFRB_1012", "hist_725430_LTFRB_2247", "hist_725430_LTFRB_2250", "hist_725430_LTFRB_2116", "hist_725430_LTFRB_2113", "hist_725430_LTFRB_2111"),
+        listOf("hist_726345_LTFRB_1011", "hist_726345_LTFRB_1014", "hist_726345_LTFRB_2249", "hist_726345_LTFRB_2252", "hist_726345_LTFRB_2114", "hist_726345_LTFRB_2111")
     )
     fun corridorPoints(from: String, to: String): List<GeoPoint> {
         val order = corridors.firstOrNull { from in it && to in it }
@@ -72,7 +76,7 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
             listOf(RouteLeg(TravelMode.WALK, "Walk toward $board (approx. 100 m radius)", distanceLabel(access.metres), access.points, access.metres, access.seconds),
                 RouteLeg(mode, "Look for ${serviceLabel(edge.service)} near $board; ask to alight near $alight", "Estimated 5 min wait", corridorPoints(edge.from, edge.to), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
                 RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds)),
-            listOf("Corroborated corridor, not confirmed current operation. Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map connects approximate corridor anchors, not actual road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
+            listOf((if (edge.service.contains("[unverified]")) "Historical single-source corridor; current operation unverified. " else "Corroborated corridor, not confirmed current operation. ") + "Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map connects approximate corridor anchors, not actual road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
         } catch (e: RoutingProblem.NoRoute) { null } catch (e: RoutingProblem.OutOfArea) { null }
         }
         options
