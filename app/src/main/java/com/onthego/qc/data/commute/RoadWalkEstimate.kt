@@ -27,6 +27,11 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         return ids.mapNotNull { nodes[it]?.let { n -> GeoPoint(n.lat, n.lon) } }
     }
     // Keep separate candidate pools for time, walking and ride coverage.
+    fun serviceLabel(service: String): String = when {
+        service.startsWith("T210 toward ") -> "Jeepney T210: Project 2 & 3–Pantranco via Kamuning/Timog | toward " + service.substringAfter(" toward ")
+        service.startsWith("303 toward ") || service.startsWith("M303 toward ") -> "Modern PUV 303: Roces Super Palengke–Cubao (Diamond) | toward " + service.substringAfter(" toward ")
+        else -> service
+    }
     val direct = listOf(TravelMode.JEEPNEY, TravelMode.MODERN_PUV, TravelMode.UV_EXPRESS).flatMap { mode ->
         val candidates = network.edges.filter { it.mode == mode.name && it.verified && it.available && it.fareCentavos != null }
             .mapNotNull edgeLoop@{ edge ->
@@ -52,10 +57,10 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
         val alight = nodes.getValue(edge.to).label
         val ride = edge.minutes * 60.0
         val wait = 300.0
-        RouteOption("${mode.name}_${edge.from}_${edge.to}", mode, edge.service, kotlin.math.ceil((access.seconds + ride + wait + exit.seconds)/60).toInt(),
+        RouteOption("${mode.name}_${edge.from}_${edge.to}", mode, serviceLabel(edge.service), kotlin.math.ceil((access.seconds + ride + wait + exit.seconds)/60).toInt(),
             requireNotNull(edge.fareCentavos), access.metres + exit.metres,
             listOf(RouteLeg(TravelMode.WALK, "Walk toward $board (approx. 100 m radius)", distanceLabel(access.metres), access.points, access.metres, access.seconds),
-                RouteLeg(mode, "Look for ${edge.service} near $board; ask to alight near $alight", "Estimated 5 min wait", corridorPoints(edge.from, edge.to), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
+                RouteLeg(mode, "Look for ${serviceLabel(edge.service)} near $board; ask to alight near $alight", "Estimated 5 min wait", corridorPoints(edge.from, edge.to), edge.metres.toDouble(), ride + wait, schematic = true, waitSeconds = wait),
                 RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds)),
             listOf("Corroborated corridor, not confirmed current operation. Pickup and drop-off zones are approximate (100 m radius); use designated loading areas and confirm direction with driver. Fare and waiting time are assumptions. Map connects approximate corridor anchors, not actual road geometry."), false, setOf(RouteBadge.EXPERIMENTAL))
         } catch (e: java.io.IOException) { null }
@@ -90,11 +95,11 @@ internal fun roadOptions(network: RoutingNetwork, origin: GeoPoint, end: GeoPoin
             val exit = walk(u, end)
             if (transfer != null && transfer.metres > 600) return@mapNotNull null
             val legs = mutableListOf(RouteLeg(TravelMode.WALK, "Walk toward ${nodes.getValue(a.from).label}", distanceLabel(access.metres), access.points, access.metres, access.seconds))
-            legs.add(RouteLeg(am, "Look for ${a.service}; alight near ${nodes.getValue(a.to).label}", "Estimated 5 min wait", corridorPoints(a.from, a.to), a.metres.toDouble(), a.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
+            legs.add(RouteLeg(am, "Look for ${serviceLabel(a.service)}; alight near ${nodes.getValue(a.to).label}", "Estimated 5 min wait", corridorPoints(a.from, a.to), a.metres.toDouble(), a.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
             if (transfer != null) legs.add(RouteLeg(TravelMode.WALK, "Transfer toward ${nodes.getValue(b.from).label}", distanceLabel(transfer.metres), transfer.points, transfer.metres, transfer.seconds))
-            legs.add(RouteLeg(bm, "Look for ${b.service}; alight near ${nodes.getValue(b.to).label}", "Estimated 5 min wait", corridorPoints(b.from, b.to), b.metres.toDouble(), b.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
+            legs.add(RouteLeg(bm, "Look for ${serviceLabel(b.service)}; alight near ${nodes.getValue(b.to).label}", "Estimated 5 min wait", corridorPoints(b.from, b.to), b.metres.toDouble(), b.minutes*60.0+300, schematic = true, waitSeconds = 300.0))
             legs.add(RouteLeg(TravelMode.WALK, "Walk to $campus", distanceLabel(exit.metres), exit.points, exit.metres, exit.seconds))
-            RouteOption("transfer_${a.from}_${a.to}_${b.from}_${b.to}", am, "${a.service} + ${b.service}", kotlin.math.ceil((access.seconds + (transfer?.seconds ?: 0.0) + exit.seconds + (a.minutes+b.minutes)*60 + 600)/60).toInt(), requireNotNull(a.fareCentavos)+requireNotNull(b.fareCentavos), access.metres+(transfer?.metres ?: 0.0)+exit.metres, legs, listOf("Experimental transfer; current operation unconfirmed. Confirm designated loading areas and direction within approximate 100 m zones. Fares, waits and vehicle paths are estimated."), false, setOf(RouteBadge.EXPERIMENTAL))
+            RouteOption("transfer_${a.from}_${a.to}_${b.from}_${b.to}", am, "${serviceLabel(a.service)} + ${serviceLabel(b.service)}", kotlin.math.ceil((access.seconds + (transfer?.seconds ?: 0.0) + exit.seconds + (a.minutes+b.minutes)*60 + 600)/60).toInt(), requireNotNull(a.fareCentavos)+requireNotNull(b.fareCentavos), access.metres+(transfer?.metres ?: 0.0)+exit.metres, legs, listOf("Experimental transfer; current operation unconfirmed. Confirm designated loading areas and direction within approximate 100 m zones. Fares, waits and vehicle paths are estimated."), false, setOf(RouteBadge.EXPERIMENTAL))
         } catch (e: java.io.IOException) { null }
     }
     return direct + combined
