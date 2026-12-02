@@ -135,7 +135,7 @@ fun RouteDetailContent(
             val fix = guideFix
             val step = option.legs.getOrNull(manualStep) ?: break
             val target = step.points.lastOrNull() ?: break
-            if (fix == null || fix.accuracyMetres > 35) {
+            if (fix == null || (fix.accuracyMetres?.toDouble() ?: Double.POSITIVE_INFINITY) > 35.0) {
                 nearSamples = 0
                 continue
             }
